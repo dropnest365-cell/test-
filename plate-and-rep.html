@@ -1,0 +1,721 @@
+<title>Plate &amp; Rep</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one narrow column, a date bar on top, two tabs (Food / Workout). Beet-red accent, macro colours kept separate. */
+:root {
+  --bg: #F3F5F1; --surface: #FFFFFF; --surface-2: #EAEEE8; --ink: #16211C; --muted: #5C6962; --line: #D9E0D9;
+  --accent: #7A2852; --accent-ink: #FFFFFF; --accent-soft: #F4E4EC;
+  --protein: #2F6FCC; --carbs: #B97F0C; --fat: #C8462F; --ok: #2A8452; --warn: #B4531B;
+  --display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "DM Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --r: 14px;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0F1513; --surface: #18211D; --surface-2: #212C27; --ink: #E7EEE9; --muted: #95A49C; --line: #2B3832;
+  --accent: #E890BB; --accent-ink: #2A0E1C; --accent-soft: #3A2230;
+  --protein: #74A6F2; --carbs: #E6B850; --fat: #F07D69; --ok: #5FC48D; --warn: #F0A06A; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0F1513; --surface: #18211D; --surface-2: #212C27; --ink: #E7EEE9; --muted: #95A49C; --line: #2B3832;
+  --accent: #E890BB; --accent-ink: #2A0E1C; --accent-soft: #3A2230;
+  --protein: #74A6F2; --carbs: #E6B850; --fat: #F07D69; --ok: #5FC48D; --warn: #F0A06A; color-scheme: dark }
+
+* { box-sizing: border-box }
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 15px; line-height: 1.45;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 0 48px }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg) }
+.wrap { max-width: 680px; margin: 0 auto; display: flex; flex-direction: column; gap: 18px }
+h1, h2, h3 { font-family: var(--display); margin: 0; text-wrap: balance; letter-spacing: -0.01em }
+h2 { font-size: 1.15rem; font-weight: 800 }
+.num { font-family: var(--mono); font-variant-numeric: tabular-nums }
+.muted { color: var(--muted) }
+.label { font-size: .72rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-weight: 600 }
+button, input, select, textarea { font: inherit; color: inherit }
+button { cursor: pointer }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px }
+
+/* Header */
+header.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg); padding-block: 14px 10px; display: flex; flex-direction: column; gap: 12px; border-bottom: 1px solid var(--line) }
+.brand { display: flex; align-items: center; justify-content: space-between; gap: 12px }
+.brand h1 { font-size: 1.5rem; font-weight: 800 }
+.brand h1 span { color: var(--accent) }
+.datebar { display: flex; align-items: center; gap: 8px }
+.datebar .day { flex: 1; text-align: center; font-weight: 600 }
+.datebar .day small { display: block; font-weight: 400; color: var(--muted); font-size: .8rem }
+.iconbtn { width: 38px; height: 38px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); display: grid; place-items: center; font-size: 1.1rem; line-height: 1 }
+.iconbtn:disabled { opacity: .35; cursor: default }
+.tabs { display: grid; grid-template-columns: 1fr 1fr; background: var(--surface-2); border-radius: 12px; padding: 4px; gap: 4px }
+.tabs button { border: 0; background: transparent; padding: 9px; border-radius: 9px; font-weight: 600; color: var(--muted) }
+.tabs button[aria-selected="true"] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 2px rgba(0,0,0,.08) }
+
+.note { font-size: .85rem; padding: 10px 12px; border-radius: 10px; background: var(--surface-2); color: var(--muted) }
+.note.warn { color: var(--warn) }
+
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 16px }
+.section { display: flex; flex-direction: column; gap: 12px }
+.section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px }
+
+/* Summary */
+.summary { display: grid; grid-template-columns: auto 1fr; gap: 20px; align-items: center }
+.ring { width: 132px; height: 132px; position: relative }
+.ring svg { width: 100%; height: 100% }
+.ring .center { position: absolute; inset: 0; display: grid; place-content: center; text-align: center }
+.ring .center b { font-family: var(--mono); font-size: 1.6rem; font-weight: 500; line-height: 1.1 }
+.ring .center span { font-size: .72rem; color: var(--muted) }
+.macros { display: flex; flex-direction: column; gap: 10px; min-width: 0 }
+.macro .row { display: flex; justify-content: space-between; font-size: .85rem; gap: 8px }
+.macro .row b { font-weight: 600 }
+.bar { height: 8px; border-radius: 6px; background: var(--surface-2); overflow: hidden; margin-top: 4px }
+.bar i { display: block; height: 100%; border-radius: 6px }
+.left-line { font-size: .9rem }
+@media (max-width: 420px) { .summary { grid-template-columns: 1fr; justify-items: center } .macros { width: 100% } }
+
+/* Buttons */
+.btn { border: 1px solid var(--line); background: var(--surface); padding: 10px 14px; border-radius: 11px; font-weight: 600 }
+.btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent) }
+.btn.ghost { background: transparent }
+.btn.small { padding: 6px 10px; font-size: .85rem; border-radius: 9px }
+.btn:disabled { opacity: .5; cursor: default }
+.btnrow { display: flex; flex-wrap: wrap; gap: 8px }
+
+.add-photo { display: flex; align-items: center; gap: 14px; padding: 18px; border: 1.5px dashed var(--accent); border-radius: var(--r); background: var(--accent-soft); cursor: pointer; text-align: left; width: 100% }
+.add-photo .cam { width: 48px; height: 48px; flex: none; border-radius: 12px; background: var(--accent); color: var(--accent-ink); display: grid; place-items: center }
+.add-photo b { display: block; font-family: var(--display); font-size: 1.05rem }
+.add-photo span { font-size: .85rem; color: var(--muted) }
+
+/* Review */
+.review { display: grid; grid-template-columns: 120px 1fr; gap: 14px }
+.review img { width: 120px; height: 120px; object-fit: cover; border-radius: 10px; background: var(--surface-2) }
+@media (max-width: 460px) { .review { grid-template-columns: 1fr } .review img { width: 100%; height: 180px } }
+.fields { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 8px }
+@media (max-width: 460px) { .fields { grid-template-columns: repeat(2, minmax(0,1fr)) } }
+.field { display: flex; flex-direction: column; gap: 4px; min-width: 0 }
+.field input, .field select, textarea, .text-in { width: 100%; border: 1px solid var(--line); background: var(--bg); border-radius: 9px; padding: 8px 10px; min-width: 0 }
+textarea { resize: vertical; min-height: 70px }
+.items { font-size: .85rem; display: flex; flex-direction: column; gap: 4px; margin: 0; padding: 0; list-style: none }
+.items li { display: flex; justify-content: space-between; gap: 10px; border-bottom: 1px dashed var(--line); padding-block: 4px }
+.items li span:first-child { min-width: 0 }
+.pill { display: inline-block; font-size: .72rem; padding: 2px 8px; border-radius: 99px; background: var(--surface-2); color: var(--muted); font-weight: 600 }
+.pill.high { color: var(--ok) } .pill.low { color: var(--warn) }
+.spinner { width: 18px; height: 18px; border: 2px solid var(--line); border-top-color: var(--accent); border-radius: 50%; animation: spin .8s linear infinite; display: inline-block; vertical-align: -4px }
+@keyframes spin { to { transform: rotate(360deg) } }
+@media (prefers-reduced-motion: reduce) { .spinner { animation-duration: 3s } }
+
+/* Meal list */
+.slot h3 { font-size: .95rem; display: flex; justify-content: space-between; gap: 8px; margin-bottom: 8px }
+.meal { display: grid; grid-template-columns: 56px 1fr auto; gap: 12px; align-items: center; padding-block: 10px; border-top: 1px solid var(--line) }
+.meal:first-of-type { border-top: 0 }
+.meal .thumb { width: 56px; height: 56px; border-radius: 10px; object-fit: cover; background: var(--surface-2); display: grid; place-items: center; color: var(--muted); font-size: .7rem }
+.meal .info { min-width: 0 }
+.meal .info b { display: block; overflow-wrap: anywhere }
+.meal .m { font-size: .78rem; color: var(--muted); display: flex; gap: 10px; flex-wrap: wrap }
+.meal .kcal { text-align: right }
+.meal .kcal b { font-family: var(--mono); font-weight: 500 }
+.linkbtn { border: 0; background: none; color: var(--muted); font-size: .78rem; padding: 2px 0; text-decoration: underline }
+.dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; margin-right: 4px }
+
+.empty { text-align: center; padding: 22px 12px; color: var(--muted); font-size: .9rem }
+
+/* Week chart */
+.chart svg { width: 100%; height: auto; display: block }
+.chart text { fill: var(--muted); font-family: var(--mono); font-size: 11px }
+
+/* Workout */
+.weekstrip { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px }
+.weekstrip button { border: 1px solid var(--line); background: var(--surface); border-radius: 10px; padding: 8px 0 6px; display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: .72rem; color: var(--muted) }
+.weekstrip button[aria-current="date"] { border-color: var(--accent); color: var(--ink) }
+.weekstrip .pct { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-family: var(--mono); font-size: .62rem; background: var(--surface-2); color: var(--muted) }
+.weekstrip .pct.full { background: var(--ok); color: var(--surface) }
+.weekstrip .pct.part { background: color-mix(in srgb, var(--ok) 30%, var(--surface-2)); color: var(--ink) }
+.routine-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px }
+.routine-head .days { font-size: .78rem; color: var(--muted) }
+.progress { height: 6px; background: var(--surface-2); border-radius: 4px; overflow: hidden; margin-block: 10px 4px }
+.progress i { display: block; height: 100%; background: var(--ok); transition: width .25s }
+.ex { display: flex; align-items: center; gap: 12px; padding: 10px 4px; border-top: 1px solid var(--line); cursor: pointer }
+.ex input { width: 22px; height: 22px; accent-color: var(--ok); flex: none; margin: 0 }
+.ex .t { flex: 1; min-width: 0 }
+.ex .t b { font-weight: 500; overflow-wrap: anywhere }
+.ex .t small { display: block; color: var(--muted); font-family: var(--mono); font-size: .78rem }
+.ex.done .t b { text-decoration: line-through; color: var(--muted) }
+details.other summary { cursor: pointer; color: var(--muted); font-weight: 600; padding-block: 6px }
+.chips { display: flex; flex-wrap: wrap; gap: 6px }
+.chips label { position: relative }
+.chips input { position: absolute; opacity: 0; inset: 0 }
+.chips span { display: inline-block; padding: 6px 11px; border-radius: 99px; border: 1px solid var(--line); font-size: .82rem; font-weight: 600; color: var(--muted) }
+.chips input:checked + span { background: var(--accent); border-color: var(--accent); color: var(--accent-ink) }
+.chips input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px }
+.stack { display: flex; flex-direction: column; gap: 10px }
+.sample-tag { font-size: .7rem; font-weight: 600; color: var(--warn); text-transform: uppercase; letter-spacing: .06em }
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <h1>Plate <span>&amp;</span> Rep</h1>
+      <button class="iconbtn" id="goalsBtn" aria-label="Daily goals" title="Daily goals">⚙</button>
+    </div>
+    <div class="datebar">
+      <button class="iconbtn" id="prevDay" aria-label="Previous day">‹</button>
+      <div class="day" id="dayLabel"></div>
+      <button class="iconbtn" id="nextDay" aria-label="Next day">›</button>
+    </div>
+    <div class="tabs" role="tablist">
+      <button role="tab" id="tabFood" aria-selected="true">Food</button>
+      <button role="tab" id="tabWork" aria-selected="false">Workout</button>
+    </div>
+  </header>
+
+  <div id="statusNote" class="note" hidden></div>
+
+  <section id="goalsPanel" class="card section" hidden>
+    <div class="section-head"><h2>Daily goals</h2><button class="linkbtn" id="goalsClose">Close</button></div>
+    <div class="fields">
+      <label class="field"><span class="label">Calories</span><input id="gCal" type="number" inputmode="numeric" min="0"></label>
+      <label class="field"><span class="label">Protein g</span><input id="gPro" type="number" inputmode="numeric" min="0"></label>
+      <label class="field"><span class="label">Carbs g</span><input id="gCarb" type="number" inputmode="numeric" min="0"></label>
+      <label class="field"><span class="label">Fat g</span><input id="gFat" type="number" inputmode="numeric" min="0"></label>
+    </div>
+    <div class="btnrow"><button class="btn primary" id="goalsSave">Save goals</button></div>
+  </section>
+
+  <!-- FOOD -->
+  <main id="foodView" class="wrap">
+    <section class="card summary" id="summary"></section>
+
+    <section class="section">
+      <input type="file" id="photoIn" accept="image/*" hidden>
+      <button class="add-photo" id="addPhoto">
+        <span class="cam" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span>
+        <span><b>Add a food photo</b><span id="photoHint">Claude estimates calories, protein, carbs and fat</span></span>
+      </button>
+      <div class="btnrow">
+        <button class="btn small ghost" id="describeBtn">Describe a meal instead</button>
+        <button class="btn small ghost" id="manualBtn">Enter numbers myself</button>
+      </div>
+      <div id="describeBox" class="stack" hidden>
+        <textarea id="describeIn" placeholder="e.g. 2 scrambled eggs, 1 slice whole-wheat toast with butter, black coffee"></textarea>
+        <div class="btnrow"><button class="btn primary small" id="describeGo">Estimate</button><button class="btn small ghost" id="describeCancel">Cancel</button></div>
+      </div>
+      <div id="reviewBox"></div>
+    </section>
+
+    <section class="section" id="mealList"></section>
+
+    <section class="card section chart">
+      <div class="section-head"><h2>Last 7 days</h2><span class="label" id="weekAvg"></span></div>
+      <div id="weekChart"></div>
+    </section>
+  </main>
+
+  <!-- WORKOUT -->
+  <main id="workView" class="wrap" hidden>
+    <section class="card section">
+      <div class="section-head"><h2>This week</h2><span class="label">exercises done</span></div>
+      <div class="weekstrip" id="weekStrip"></div>
+    </section>
+    <section class="section" id="routineList"></section>
+    <section class="card section" id="routineEditor"></section>
+  </main>
+</div>
+
+<script>
+(() => {
+  // ---------- helpers ----------
+  const $ = id => document.getElementById(id);
+  const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const n0 = v => { const x = Number(v); return Number.isFinite(x) && x > 0 ? Math.round(x) : 0; };
+  const pad = n => String(n).padStart(2, "0");
+  const ymd = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+  const parseYmd = s => { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d); };
+  const addDays = (s, k) => { const d = parseYmd(s); d.setDate(d.getDate() + k); return ymd(d); };
+  const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+  const DOW = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+  const SLOTS = [["breakfast", "Breakfast"], ["lunch", "Lunch"], ["dinner", "Dinner"], ["snack", "Snacks"]];
+  const safeImg = s => typeof s === "string" && /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(s) ? s : "";
+  const use = name => (window.claude && window.claude.use) ? window.claude.use(name).catch(() => null) : Promise.resolve(null);
+  const defaultSlot = () => { const h = new Date().getHours(); return h < 11 ? "breakfast" : h < 15 ? "lunch" : h < 18 ? "snack" : "dinner"; };
+
+  // ---------- state ----------
+  const S = {
+    today: ymd(new Date()), date: ymd(new Date()), tab: "food",
+    week: [], routines: [], settings: { calories: 2000, protein: 120, carbs: 220, fat: 65 },
+    sample: null, imgOK: false, pending: null, busy: false, editing: null, local: false, loading: true,
+  };
+
+  // ---------- storage: shared db (private per person) with an on-device fallback ----------
+  let store = null;
+  function localStore() {
+    const KEY = "plate-rep-v1";
+    let all = {};
+    try { all = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch { all = {}; }
+    const subs = new Set();
+    const save = () => { try { localStorage.setItem(KEY, JSON.stringify(all)); } catch {} subs.forEach(f => f()); };
+    const rows = () => Object.entries(all).map(([id, v]) => ({ id, ...v }));
+    const sub = (fn, filter) => { const f = () => fn(rows().filter(filter)); subs.add(f); setTimeout(f, 0); return () => subs.delete(f); };
+    return {
+      watchRange: (from, to, cb) => sub(cb, r => r.date && r.date >= from && r.date <= to),
+      watchRoutines: cb => sub(cb, r => r.kind === "routine"),
+      watchSettings: cb => sub(rs => cb(rs[0] || null), r => r.kind === "settings"),
+      put: async (id, data) => { all[id] = data; save(); },
+      del: async id => { delete all[id]; save(); },
+    };
+  }
+  function dbStore(db, userId) {
+    const col = db.collection("data/users/" + userId);
+    const map = snap => snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    // one write at a time per document; the latest pending value wins
+    const queue = {}, busy = {};
+    async function flush(id) {
+      busy[id] = true;
+      while (queue[id] !== undefined) {
+        const job = queue[id]; delete queue[id];
+        try { job === null ? await col.doc(id).delete() : await col.doc(id).set(job); }
+        catch (e) { showStatus(e && e.code === "quota_exceeded" ? "Storage is full. Delete some old meals to save new ones." : "That change didn't save. Check your connection and try again.", true); }
+      }
+      busy[id] = false;
+    }
+    const enqueue = (id, v) => { queue[id] = v; if (!busy[id]) flush(id); };
+    const onErr = () => showStatus("Lost the connection to your saved data. Reload the page to reconnect.", true);
+    return {
+      watchRange: (from, to, cb) => col.where("date", ">=", from).where("date", "<=", to).onSnapshot(s => cb(map(s), s), onErr),
+      watchRoutines: cb => col.where("kind", "==", "routine").onSnapshot(s => cb(map(s), s), onErr),
+      watchSettings: cb => col.doc("settings").onSnapshot(d => cb(d.exists ? d.data() : null, d), onErr),
+      put: async (id, data) => enqueue(id, data),
+      del: async id => enqueue(id, null),
+    };
+  }
+
+  function showStatus(msg, warn) {
+    const el = $("statusNote");
+    el.textContent = msg || ""; el.hidden = !msg; el.classList.toggle("warn", !!warn);
+  }
+
+  // ---------- subscriptions ----------
+  let unsubWeek = null;
+  function subscribeWeek() {
+    if (unsubWeek) unsubWeek();
+    const from = addDays(S.date, -6), to = S.date;
+    unsubWeek = store.watchRange(from, to, rows => { S.week = rows; S.loading = false; clearLoadTimer(); render(); });
+  }
+  let loadTimer = null;
+  const clearLoadTimer = () => { if (loadTimer) { clearTimeout(loadTimer); loadTimer = null; if (!S.local) showStatus(""); } };
+
+  // ---------- image prep ----------
+  function loadImage(file) {
+    return new Promise((res, rej) => {
+      const url = URL.createObjectURL(file); const img = new Image();
+      img.onload = () => { URL.revokeObjectURL(url); res(img); };
+      img.onerror = () => { URL.revokeObjectURL(url); rej(new Error("decode")); };
+      img.src = url;
+    });
+  }
+  function drawScaled(img, max, cover) {
+    const c = document.createElement("canvas");
+    if (cover) {
+      const s = Math.min(img.naturalWidth, img.naturalHeight);
+      c.width = c.height = max;
+      c.getContext("2d").drawImage(img, (img.naturalWidth - s) / 2, (img.naturalHeight - s) / 2, s, s, 0, 0, max, max);
+    } else {
+      const k = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight));
+      c.width = Math.round(img.naturalWidth * k); c.height = Math.round(img.naturalHeight * k);
+      c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+    }
+    return c;
+  }
+  const toBlob = c => new Promise(r => c.toBlob(r, "image/jpeg", 0.85));
+
+  // ---------- Claude: food ----------
+  const FOOD_PROMPT = `You are a careful nutrition estimator. Estimate the nutrition of the meal shown (in the photo if one is attached, and/or in the description).
+Identify each food item, estimate a realistic portion from visual cues (plate size, utensils, typical servings), then estimate calories and macros.
+Reply with ONLY a JSON object, no other text:
+{"name": "short dish name", "items": [{"name": "item", "portion": "e.g. 1 cup / 150 g", "calories": number, "protein": number, "carbs": number, "fat": number}],
+ "calories": number, "protein": number, "carbs": number, "fat": number, "confidence": "low" | "medium" | "high", "tip": "one short, practical sentence"}
+Macros are grams. Totals must equal the sum of items. If there is no food at all, reply {"error": "short reason"}.`;
+
+  async function analyze({ blob, text, thumb }) {
+    if (!S.sample) return;
+    S.busy = true; S.pending = { thumb, loading: true }; renderReview();
+    try {
+      const input = FOOD_PROMPT + (text ? `\n\nDescription from the person: ${text}` : "\n\nNo description given; use the photo.");
+      const opts = { modelTier: "default" };
+      if (blob) opts.images = [blob];
+      const r = await S.sample.json(input, opts);
+      if (!r || typeof r !== "object" || r.error) throw { code: "not_food", message: (r && r.error) || "No food found" };
+      S.pending = {
+        thumb, name: String(r.name || "Meal").slice(0, 80), slot: defaultSlot(),
+        calories: n0(r.calories), protein: n0(r.protein), carbs: n0(r.carbs), fat: n0(r.fat),
+        items: Array.isArray(r.items) ? r.items.slice(0, 15).map(i => ({ name: String(i.name || "").slice(0, 60), portion: String(i.portion || "").slice(0, 40), calories: n0(i.calories) })) : [],
+        confidence: ["low", "medium", "high"].includes(r.confidence) ? r.confidence : "medium",
+        tip: String(r.tip || "").slice(0, 200), source: blob ? "photo" : "text",
+      };
+    } catch (e) {
+      const code = e && e.code;
+      const msg = code === "not_food" ? `Claude couldn't find food here: ${e.message}. Try another photo or describe the meal.`
+        : code === "not_granted" ? "Photo analysis is turned off for this page. Allow Claude in the page's permissions, or enter numbers yourself."
+        : code === "rate_limited" ? "Claude is busy right now. Wait a minute, then try again."
+        : code === "image_rejected" ? "That image type isn't supported. Try a JPEG or PNG photo."
+        : "The estimate didn't come through. Try again, or enter the numbers yourself.";
+      S.pending = { thumb, error: msg };
+    } finally { S.busy = false; renderReview(); }
+  }
+
+  // ---------- Claude: routine ----------
+  async function parseRoutine({ blob, text }) {
+    const input = `Turn this workout routine into a checklist. ${blob ? "The routine is in the attached image." : ""}
+${text ? "Routine text:\n" + text : ""}
+Reply with ONLY JSON: {"name": "short routine name", "exercises": [{"name": "exercise", "detail": "sets x reps, time or distance, e.g. 3 × 12 or 20 min"}]}.
+Keep the person's order. Use an empty string for detail if none is given.`;
+    const opts = { modelTier: "default" };
+    if (blob) opts.images = [blob];
+    const r = await S.sample.json(input, opts);
+    return {
+      name: String(r?.name || "").slice(0, 60),
+      exercises: (Array.isArray(r?.exercises) ? r.exercises : []).slice(0, 40).map(x => ({ id: uid(), name: String(x.name || "").slice(0, 80), detail: String(x.detail || "").slice(0, 40) })).filter(x => x.name),
+    };
+  }
+
+  // ---------- derived ----------
+  const mealsOn = d => S.week.filter(r => r.kind === "meal" && r.date === d).sort((a, b) => (a.at || 0) - (b.at || 0));
+  const totals = ms => ms.reduce((t, m) => ({ calories: t.calories + n0(m.calories), protein: t.protein + n0(m.protein), carbs: t.carbs + n0(m.carbs), fat: t.fat + n0(m.fat) }), { calories: 0, protein: 0, carbs: 0, fat: 0 });
+  const logFor = (d, rid) => S.week.find(r => r.kind === "wlog" && r.date === d && r.routineId === rid);
+  const scheduled = (r, d) => !r.days || !r.days.length || r.days.includes(parseYmd(d).getDay());
+
+  // ---------- render ----------
+  function render() {
+    const d = parseYmd(S.date);
+    const rel = S.date === S.today ? "Today" : S.date === addDays(S.today, -1) ? "Yesterday" : DOW[d.getDay()];
+    $("dayLabel").innerHTML = `${esc(rel)}<small>${esc(d.toLocaleDateString(undefined, { day: "numeric", month: "long", year: "numeric" }))}</small>`;
+    $("nextDay").disabled = S.date >= S.today;
+    $("tabFood").setAttribute("aria-selected", S.tab === "food");
+    $("tabWork").setAttribute("aria-selected", S.tab === "work");
+    $("foodView").hidden = S.tab !== "food";
+    $("workView").hidden = S.tab !== "work";
+    if (S.tab === "food") { renderSummary(); renderMeals(); renderWeek(); } else { renderWorkout(); }
+  }
+
+  function renderSummary() {
+    const t = totals(mealsOn(S.date)), g = S.settings;
+    const pct = g.calories ? Math.min(t.calories / g.calories, 1) : 0;
+    const over = g.calories && t.calories > g.calories;
+    const C = 2 * Math.PI * 54;
+    const left = g.calories - t.calories;
+    const macro = (k, label, color) => {
+      const goal = n0(g[k]); const w = goal ? Math.min(100, (t[k] / goal) * 100) : 0;
+      return `<div class="macro"><div class="row"><b><span class="dot" style="background:var(${color})"></span>${label}</b><span class="num">${t[k]}${goal ? ` / ${goal}` : ""} g</span></div><div class="bar"><i style="width:${w}%;background:var(${color})"></i></div></div>`;
+    };
+    $("summary").innerHTML = `
+      <div class="ring" role="img" aria-label="${t.calories} of ${g.calories} calories">
+        <svg viewBox="0 0 132 132"><circle cx="66" cy="66" r="54" fill="none" stroke="var(--surface-2)" stroke-width="12"/>
+        <circle cx="66" cy="66" r="54" fill="none" stroke="${over ? "var(--fat)" : "var(--accent)"}" stroke-width="12" stroke-linecap="round"
+          stroke-dasharray="${(pct * C).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 66 66)"/></svg>
+        <div class="center"><b>${t.calories}</b><span>of ${n0(g.calories)} kcal</span></div>
+      </div>
+      <div class="macros">
+        <div class="left-line">${S.loading ? `<span class="spinner"></span> Loading your log…` : over ? `<b class="num" style="color:var(--fat)">${-left}</b> kcal over today's goal` : `<b class="num">${left}</b> kcal left`}</div>
+        ${macro("protein", "Protein", "--protein")}${macro("carbs", "Carbs", "--carbs")}${macro("fat", "Fat", "--fat")}
+      </div>`;
+  }
+
+  function renderReview() {
+    const box = $("reviewBox"), p = S.pending;
+    if (!p) { box.innerHTML = ""; return; }
+    const img = safeImg(p.thumb);
+    const imgEl = img ? `<img src="${img}" alt="Your meal photo">` : "";
+    if (p.loading) { box.innerHTML = `<div class="card review">${imgEl}<div class="stack"><b><span class="spinner"></span> Reading your plate…</b><span class="muted">Identifying foods and estimating portions.</span></div></div>`; return; }
+    if (p.error) { box.innerHTML = `<div class="card stack"><div class="note warn">${esc(p.error)}</div><div class="btnrow"><button class="btn small" data-act="discard">Dismiss</button></div></div>`; return; }
+    const conf = p.confidence ? `<span class="pill ${p.confidence}">${esc(p.confidence)} confidence</span>` : "";
+    box.innerHTML = `
+      <div class="card stack">
+        <div class="section-head"><h2>${p.id ? "Edit meal" : "Check the estimate"}</h2>${conf}</div>
+        <div class="${img ? "review" : ""}">${imgEl}
+          <div class="stack">
+            <div class="fields" style="grid-template-columns:2fr 1fr">
+              <label class="field"><span class="label">Name</span><input id="rvName" value="${esc(p.name)}" maxlength="80"></label>
+              <label class="field"><span class="label">Meal</span><select id="rvSlot">${SLOTS.map(([k, l]) => `<option value="${k}" ${k === p.slot ? "selected" : ""}>${l.replace("Snacks", "Snack")}</option>`).join("")}</select></label>
+            </div>
+            <div class="fields">
+              <label class="field"><span class="label">Calories</span><input id="rvCal" type="number" inputmode="numeric" min="0" value="${p.calories}"></label>
+              <label class="field"><span class="label" style="color:var(--protein)">Protein g</span><input id="rvPro" type="number" inputmode="numeric" min="0" value="${p.protein}"></label>
+              <label class="field"><span class="label" style="color:var(--carbs)">Carbs g</span><input id="rvCarb" type="number" inputmode="numeric" min="0" value="${p.carbs}"></label>
+              <label class="field"><span class="label" style="color:var(--fat)">Fat g</span><input id="rvFat" type="number" inputmode="numeric" min="0" value="${p.fat}"></label>
+            </div>
+          </div>
+        </div>
+        ${p.items && p.items.length ? `<ul class="items">${p.items.map(i => `<li><span>${esc(i.name)} <span class="muted">${esc(i.portion)}</span></span><span class="num">${i.calories} kcal</span></li>`).join("")}</ul>` : ""}
+        ${p.tip ? `<div class="note">${esc(p.tip)}</div>` : ""}
+        ${p.source ? `<span class="muted" style="font-size:.8rem">Estimates from a photo can be off by 20% or more. Adjust anything that looks wrong before saving.</span>` : ""}
+        <div class="btnrow"><button class="btn primary" data-act="save">${p.id ? "Save changes" : "Add to " + (S.date === S.today ? "today" : "this day")}</button><button class="btn ghost" data-act="discard">Cancel</button></div>
+      </div>`;
+  }
+
+  function renderMeals() {
+    const ms = mealsOn(S.date);
+    if (!ms.length) {
+      $("mealList").innerHTML = S.loading ? "" : `<div class="card empty">Nothing logged for this day yet.<br>Snap a photo of your next meal and it will show up here.</div>`;
+      return;
+    }
+    $("mealList").innerHTML = SLOTS.map(([k, label]) => {
+      const list = ms.filter(m => (m.slot || "snack") === k);
+      if (!list.length) return "";
+      const t = totals(list);
+      return `<div class="card slot"><h3><span>${label}</span><span class="num muted">${t.calories} kcal</span></h3>${list.map(m => {
+        const img = safeImg(m.thumb);
+        return `<div class="meal">${img ? `<img class="thumb" src="${img}" alt="">` : `<span class="thumb">no photo</span>`}
+          <div class="info"><b>${esc(m.name)}</b><div class="m"><span><span class="dot" style="background:var(--protein)"></span>${n0(m.protein)}g P</span><span><span class="dot" style="background:var(--carbs)"></span>${n0(m.carbs)}g C</span><span><span class="dot" style="background:var(--fat)"></span>${n0(m.fat)}g F</span></div></div>
+          <div class="kcal"><b>${n0(m.calories)}</b><div><button class="linkbtn" data-edit="${esc(m.id)}">Edit</button> · <button class="linkbtn" data-del="${esc(m.id)}">Delete</button></div></div></div>`;
+      }).join("")}</div>`;
+    }).join("");
+  }
+
+  function renderWeek() {
+    const days = Array.from({ length: 7 }, (_, i) => addDays(S.date, i - 6));
+    const vals = days.map(d => totals(mealsOn(d)).calories);
+    const goal = n0(S.settings.calories);
+    const logged = vals.filter(v => v > 0);
+    $("weekAvg").textContent = logged.length ? `avg ${Math.round(logged.reduce((a, b) => a + b, 0) / logged.length)} kcal/day` : "";
+    const W = 340, H = 150, top = 14, bottom = 24, left = 34;
+    const max = Math.max(goal, ...vals, 500) * 1.1;
+    const y = v => top + (H - top - bottom) * (1 - v / max);
+    const bw = (W - left) / 7;
+    const ticks = [0, Math.round(max / 2 / 100) * 100];
+    let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Calories for the last 7 days">`;
+    ticks.forEach(t => { svg += `<line x1="${left}" x2="${W}" y1="${y(t)}" y2="${y(t)}" stroke="var(--line)"/><text x="${left - 6}" y="${y(t) + 4}" text-anchor="end">${t}</text>`; });
+    days.forEach((d, i) => {
+      const v = vals[i], x = left + i * bw + bw * 0.2, w = bw * 0.6;
+      const color = goal && v > goal ? "var(--fat)" : d === S.date ? "var(--accent)" : "var(--muted)";
+      if (v > 0) svg += `<rect x="${x}" y="${y(v)}" width="${w}" height="${y(0) - y(v)}" rx="4" fill="${color}" opacity="${d === S.date ? 1 : 0.55}"><title>${v} kcal</title></rect>`;
+      svg += `<text x="${x + w / 2}" y="${H - 6}" text-anchor="middle">${DOW[parseYmd(d).getDay()].slice(0, 2)}</text>`;
+    });
+    if (goal) svg += `<line x1="${left}" x2="${W}" y1="${y(goal)}" y2="${y(goal)}" stroke="var(--ink)" stroke-dasharray="4 4" opacity=".6"/><text x="${W}" y="${y(goal) - 4}" text-anchor="end">goal ${goal}</text>`;
+    $("weekChart").innerHTML = svg + "</svg>";
+  }
+
+  // ---------- workout ----------
+  const exDone = (log, ex) => !!(log && log.done && log.done[ex.id]);
+  function dayProgress(d) {
+    let total = 0, done = 0;
+    S.routines.filter(r => scheduled(r, d)).forEach(r => { const l = logFor(d, r.id); r.exercises.forEach(ex => { total++; if (exDone(l, ex)) done++; }); });
+    S.week.filter(x => x.kind === "wlog" && x.date === d).forEach(l => {
+      const r = S.routines.find(r => r.id === l.routineId);
+      if (r && !scheduled(r, d)) r.exercises.forEach(ex => { if (exDone(l, ex)) { total++; done++; } });
+    });
+    return { total, done };
+  }
+
+  function routineCard(r) {
+    const log = logFor(S.date, r.id);
+    const done = r.exercises.filter(ex => exDone(log, ex)).length;
+    const all = r.exercises.length;
+    const days = r.days && r.days.length ? r.days.slice().sort().map(i => DOW[i]).join(" · ") : "Every day";
+    return `<div class="card">
+      <div class="routine-head"><div><h2>${esc(r.name)}</h2><div class="days">${esc(days)}</div></div>
+        <div class="btnrow"><button class="btn small" data-all="${esc(r.id)}">${done === all && all ? "Clear" : "Mark all done"}</button></div></div>
+      <div class="progress"><i style="width:${all ? (done / all) * 100 : 0}%"></i></div>
+      <div class="label" style="margin-bottom:6px">${done} of ${all} done${done === all && all ? " · finished" : ""}</div>
+      ${r.exercises.map(ex => { const on = exDone(log, ex); return `<label class="ex ${on ? "done" : ""}"><input type="checkbox" data-r="${esc(r.id)}" data-x="${esc(ex.id)}" ${on ? "checked" : ""}><span class="t"><b>${esc(ex.name)}</b>${ex.detail ? `<small>${esc(ex.detail)}</small>` : ""}</span></label>`; }).join("")}
+      <div class="btnrow" style="margin-top:10px"><button class="linkbtn" data-redit="${esc(r.id)}">Edit routine</button><button class="linkbtn" data-rdel="${esc(r.id)}">Delete</button></div>
+    </div>`;
+  }
+
+  function renderWorkout() {
+    const days = Array.from({ length: 7 }, (_, i) => addDays(S.date, i - 6));
+    $("weekStrip").innerHTML = days.map(d => {
+      const { total, done } = dayProgress(d);
+      const cls = total && done === total ? "full" : done ? "part" : "";
+      return `<button data-day="${d}" ${d === S.date ? 'aria-current="date"' : ""}><span>${DOW[parseYmd(d).getDay()].slice(0, 2)}</span><span class="pct ${cls}">${total ? Math.round((done / total) * 100) : "–"}</span></button>`;
+    }).join("");
+    const on = S.routines.filter(r => scheduled(r, S.date)), off = S.routines.filter(r => !scheduled(r, S.date));
+    let html = "";
+    if (!S.routines.length) html = S.loading ? "" : `<div class="card empty">No routines yet.<br>Add one below: type it, paste it, or upload a photo or screenshot of your plan.</div>`;
+    else if (!on.length) html = `<div class="card empty">Rest day. Nothing is scheduled for ${DOW[parseYmd(S.date).getDay()]}.</div>`;
+    html += on.map(routineCard).join("");
+    if (off.length) html += `<details class="other"><summary>Other routines (${off.length})</summary><div class="stack">${off.map(routineCard).join("")}</div></details>`;
+    $("routineList").innerHTML = html;
+    renderEditor();
+  }
+
+  function renderEditor() {
+    const e = S.editing;
+    const el = $("routineEditor");
+    if (!e) {
+      el.innerHTML = `<div class="section-head"><h2>Add a routine</h2></div>
+        <span class="muted">Upload a photo or screenshot of your plan${S.sample ? " and Claude turns it into a checklist" : ""}, or type it one exercise per line.</span>
+        <input type="file" id="routinePhoto" accept="image/*" hidden>
+        <div class="btnrow">${S.imgOK ? `<button class="btn primary" id="rUpload">Upload routine photo</button>` : ""}<button class="btn" id="rNew">Type a routine</button></div>
+        <div id="rStatus"></div>`;
+      return;
+    }
+    el.innerHTML = `<div class="section-head"><h2>${e.id ? "Edit routine" : "New routine"}</h2></div>
+      <label class="field"><span class="label">Name</span><input id="reName" class="text-in" value="${esc(e.name)}" maxlength="60" placeholder="e.g. Push day"></label>
+      <div class="field"><span class="label">Days (leave all off for every day)</span>
+        <div class="chips">${DOW.map((d, i) => `<label><input type="checkbox" class="reDay" value="${i}" ${e.days.includes(i) ? "checked" : ""}><span>${d}</span></label>`).join("")}</div></div>
+      <label class="field"><span class="label">Exercises, one per line. Add details after a dash</span>
+        <textarea id="reEx" rows="7" placeholder="Bench press - 4 × 8&#10;Incline dumbbell press - 3 × 10&#10;Treadmill - 20 min">${esc(e.exercises.map(x => x.detail ? `${x.name} - ${x.detail}` : x.name).join("\n"))}</textarea></label>
+      ${S.sample && !e.id ? `<button class="linkbtn" id="reTidy" style="align-self:flex-start">Messy text? Let Claude tidy it into a list</button>` : ""}
+      <div id="rStatus"></div>
+      <div class="btnrow"><button class="btn primary" id="reSave">Save routine</button><button class="btn ghost" id="reCancel">Cancel</button></div>`;
+  }
+
+  function readEditor() {
+    const e = S.editing;
+    const old = new Map(e.exercises.map(x => [x.name.toLowerCase(), x.id]));
+    const lines = $("reEx").value.split("\n").map(s => s.trim()).filter(Boolean);
+    const exercises = lines.map(line => {
+      const m = line.match(/^(.*?)\s+[-–—:]\s+(.+)$/);
+      const name = (m ? m[1] : line).replace(/^[•\-*\d.)\s]+/, "").trim().slice(0, 80) || line.slice(0, 80);
+      return { id: old.get(name.toLowerCase()) || uid(), name, detail: (m ? m[2] : "").trim().slice(0, 40) };
+    });
+    return { name: $("reName").value.trim().slice(0, 60), days: [...document.querySelectorAll(".reDay:checked")].map(i => Number(i.value)), exercises };
+  }
+
+  // ---------- events ----------
+  $("prevDay").onclick = () => { S.date = addDays(S.date, -1); S.pending = null; renderReview(); subscribeWeek(); render(); };
+  $("nextDay").onclick = () => { if (S.date < S.today) { S.date = addDays(S.date, 1); S.pending = null; renderReview(); subscribeWeek(); render(); } };
+  $("tabFood").onclick = () => { S.tab = "food"; render(); };
+  $("tabWork").onclick = () => { S.tab = "work"; render(); };
+
+  $("goalsBtn").onclick = () => {
+    const p = $("goalsPanel"); p.hidden = !p.hidden;
+    $("gCal").value = S.settings.calories; $("gPro").value = S.settings.protein; $("gCarb").value = S.settings.carbs; $("gFat").value = S.settings.fat;
+  };
+  $("goalsClose").onclick = () => { $("goalsPanel").hidden = true; };
+  $("goalsSave").onclick = () => {
+    S.settings = { kind: "settings", calories: n0($("gCal").value) || 2000, protein: n0($("gPro").value), carbs: n0($("gCarb").value), fat: n0($("gFat").value) };
+    store.put("settings", S.settings); $("goalsPanel").hidden = true; render();
+  };
+
+  $("addPhoto").onclick = () => { if (S.imgOK && !S.busy) $("photoIn").click(); else if (!S.imgOK) { S.pending = { thumb: "", name: "", slot: defaultSlot(), calories: 0, protein: 0, carbs: 0, fat: 0 }; renderReview(); } };
+  $("photoIn").onchange = async ev => {
+    const f = ev.target.files && ev.target.files[0]; ev.target.value = "";
+    if (!f) return;
+    try {
+      const img = await loadImage(f);
+      const blob = await toBlob(drawScaled(img, 1280, false));
+      const thumb = drawScaled(img, 160, true).toDataURL("image/jpeg", 0.72);
+      analyze({ blob, thumb, text: "" });
+    } catch { S.pending = { error: "That photo couldn't be opened. Try a JPEG or PNG (iPhone: share the photo as 'Most Compatible')." }; renderReview(); }
+  };
+  $("describeBtn").onclick = () => { $("describeBox").hidden = false; $("describeIn").focus(); };
+  $("describeCancel").onclick = () => { $("describeBox").hidden = true; };
+  $("describeGo").onclick = () => {
+    const t = $("describeIn").value.trim(); if (!t || S.busy) return;
+    if (!S.sample) { S.pending = { name: t.slice(0, 80), slot: defaultSlot(), calories: 0, protein: 0, carbs: 0, fat: 0 }; renderReview(); return; }
+    $("describeBox").hidden = true; $("describeIn").value = ""; analyze({ text: t.slice(0, 2000), thumb: "" });
+  };
+  $("manualBtn").onclick = () => { S.pending = { thumb: "", name: "", slot: defaultSlot(), calories: 0, protein: 0, carbs: 0, fat: 0 }; renderReview(); $("rvName") && $("rvName").focus(); };
+
+  $("reviewBox").addEventListener("click", ev => {
+    const act = ev.target.closest("[data-act]")?.dataset.act; if (!act) return;
+    if (act === "discard") { S.pending = null; renderReview(); return; }
+    const p = S.pending;
+    const meal = {
+      kind: "meal", date: p.date || S.date, at: p.at || Date.now(), slot: $("rvSlot").value,
+      name: $("rvName").value.trim().slice(0, 80) || "Meal",
+      calories: n0($("rvCal").value), protein: n0($("rvPro").value), carbs: n0($("rvCarb").value), fat: n0($("rvFat").value),
+      thumb: safeImg(p.thumb), items: p.items || [], confidence: p.confidence || "", tip: p.tip || "",
+    };
+    const id = p.id || "m_" + uid();
+    S.week = S.week.filter(r => r.id !== id).concat([{ id, ...meal }]);
+    store.put(id, meal); S.pending = null; renderReview(); render();
+  });
+
+  $("mealList").addEventListener("click", ev => {
+    const del = ev.target.closest("[data-del]"), ed = ev.target.closest("[data-edit]");
+    if (del) {
+      const id = del.dataset.del;
+      if (del.dataset.confirm) { S.week = S.week.filter(r => r.id !== id); store.del(id); render(); }
+      else { del.dataset.confirm = "1"; del.textContent = "Tap again to delete"; setTimeout(() => { if (del.isConnected) { delete del.dataset.confirm; del.textContent = "Delete"; } }, 3000); }
+    }
+    if (ed) {
+      const m = S.week.find(r => r.id === ed.dataset.edit); if (!m) return;
+      S.pending = { ...m }; renderReview(); $("reviewBox").scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+  });
+
+  // workout events
+  function toggle(rid, xid, on) {
+    const r = S.routines.find(r => r.id === rid); if (!r) return;
+    const id = `w_${S.date}_${rid}`;
+    const prev = logFor(S.date, rid);
+    const done = { ...(prev ? prev.done : {}) };
+    const ids = xid ? [xid] : r.exercises.map(x => x.id);
+    ids.forEach(x => { if (on) done[x] = true; else delete done[x]; });
+    const log = { kind: "wlog", date: S.date, routineId: rid, done };
+    S.week = S.week.filter(x => x.id !== id).concat([{ id, ...log }]);
+    store.put(id, log); render();
+  }
+  $("workView").addEventListener("change", ev => {
+    const cb = ev.target.closest("input[data-x]"); if (cb) toggle(cb.dataset.r, cb.dataset.x, cb.checked);
+  });
+  $("workView").addEventListener("click", async ev => {
+    const t = ev.target;
+    const day = t.closest("[data-day]");
+    if (day) { S.date = day.dataset.day; subscribeWeek(); render(); return; }
+    const all = t.closest("[data-all]");
+    if (all) { const r = S.routines.find(r => r.id === all.dataset.all); const l = logFor(S.date, r.id); const full = r.exercises.every(x => exDone(l, x)); toggle(r.id, null, !full); return; }
+    const red = t.closest("[data-redit]");
+    if (red) { const r = S.routines.find(r => r.id === red.dataset.redit); S.editing = { ...r, days: [...(r.days || [])], exercises: [...r.exercises] }; renderEditor(); $("routineEditor").scrollIntoView({ behavior: "smooth" }); return; }
+    const rdel = t.closest("[data-rdel]");
+    if (rdel) {
+      if (rdel.dataset.confirm) { const id = rdel.dataset.rdel; S.routines = S.routines.filter(r => r.id !== id); store.del(id); render(); }
+      else { rdel.dataset.confirm = "1"; rdel.textContent = "Tap again to delete"; setTimeout(() => { if (rdel.isConnected) { delete rdel.dataset.confirm; rdel.textContent = "Delete"; } }, 3000); }
+      return;
+    }
+    if (t.id === "rNew") { S.editing = { name: "", days: [], exercises: [] }; renderEditor(); $("reName").focus(); return; }
+    if (t.id === "rUpload") { $("routinePhoto").click(); return; }
+    if (t.id === "reCancel") { S.editing = null; renderEditor(); return; }
+    if (t.id === "reSave") {
+      const v = readEditor();
+      if (!v.exercises.length) { $("rStatus").innerHTML = `<div class="note warn">Add at least one exercise.</div>`; return; }
+      const id = S.editing.id || "r_" + uid();
+      const r = { kind: "routine", name: v.name || "My routine", days: v.days, exercises: v.exercises, created: S.editing.created || Date.now() };
+      S.routines = S.routines.filter(x => x.id !== id).concat([{ id, ...r }]);
+      store.put(id, r); S.editing = null; render(); return;
+    }
+    if (t.id === "reTidy") {
+      const text = $("reEx").value.trim(); if (!text) return;
+      $("rStatus").innerHTML = `<span class="spinner"></span> Tidying…`;
+      try { const r = await parseRoutine({ text: text.slice(0, 4000) }); const cur = readEditor(); S.editing = { ...S.editing, name: cur.name || r.name, days: cur.days, exercises: r.exercises }; renderEditor(); }
+      catch { $("rStatus").innerHTML = `<div class="note warn">Claude couldn't read that. Put one exercise on each line instead.</div>`; }
+    }
+  });
+  $("workView").addEventListener("change", async ev => {
+    if (ev.target.id !== "routinePhoto") return;
+    const f = ev.target.files && ev.target.files[0]; ev.target.value = ""; if (!f) return;
+    $("rStatus").innerHTML = `<div class="note"><span class="spinner"></span> Reading your routine…</div>`;
+    try {
+      const img = await loadImage(f);
+      const r = await parseRoutine({ blob: await toBlob(drawScaled(img, 1600, false)) });
+      if (!r.exercises.length) throw 0;
+      S.editing = { name: r.name, days: [], exercises: r.exercises }; renderEditor();
+      $("rStatus").innerHTML = `<div class="note">Check the list, pick the days you do it, then save.</div>`;
+    } catch { $("rStatus").innerHTML = `<div class="note warn">Couldn't find exercises in that image. Try a clearer screenshot, or type the routine.</div>`; }
+  });
+
+  // ---------- boot ----------
+  render();
+  (async () => {
+    loadTimer = setTimeout(() => { if (S.loading) { showStatus("Can't reach your saved data yet. It will appear when the connection comes back.", true); } }, 10000);
+    const [db, user, sample] = await Promise.all([use("db"), use("user"), use("sample")]);
+    let userId = null;
+    if (user) { try { userId = await user.id(); } catch {} }
+    if (db && userId) store = dbStore(db, userId);
+    else { store = localStore(); S.local = true; clearLoadTimer(); showStatus("Sign in to claude.ai to sync across devices. For now your log is saved in this browser only."); }
+
+    S.sample = sample;
+    if (sample) { const lim = await sample.limits().catch(() => null); S.imgOK = !!(lim && lim.images); }
+    if (!S.imgOK) $("photoHint").textContent = sample ? "Photo reading isn't available here. Tap to enter numbers." : "Photo reading needs Claude. Tap to enter numbers.";
+    if (!sample) $("describeBtn").hidden = true;
+
+    store.watchSettings(s => { if (s) S.settings = { ...S.settings, ...s }; render(); });
+    store.watchRoutines(rows => { S.routines = rows.sort((a, b) => (a.created || 0) - (b.created || 0)); render(); });
+    subscribeWeek();
+  })();
+
+  // keep "today" correct if the page stays open past midnight
+  setInterval(() => { const t = ymd(new Date()); if (t !== S.today) { const wasToday = S.date === S.today; S.today = t; if (wasToday) { S.date = t; subscribeWeek(); } render(); } }, 60000);
+})();
+</script>

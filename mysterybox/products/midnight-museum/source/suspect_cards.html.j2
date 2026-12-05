@@ -1,0 +1,82 @@
+{% extends 'base.html.j2' %}
+{% import 'macros.j2' as m %}
+{% block extra_css %}
+@page{margin:12mm 10mm 14mm}
+.sheet{grid-template-columns:repeat(3,63mm);grid-auto-rows:88mm;break-after:page}
+.card{background:#fff}
+.card.front{background:var(--midnight);color:var(--ivory);display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;padding:5mm 4mm}
+.card.front::before{content:"";position:absolute;inset:2.5mm;border:.5pt solid rgba(176,143,85,.6)}
+.card.front .mono{font-size:6pt;letter-spacing:.24em;color:var(--gold-soft)}
+.card.front .name{font-family:var(--display);font-size:17pt;line-height:1.05;color:var(--ivory)}
+.card.front .role{font-family:var(--mono);font-size:5.6pt;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.card.front .quote{font-family:var(--display);font-style:italic;font-size:9.5pt;color:var(--gold-soft);line-height:1.25}
+.card.front .mono-big{font-family:var(--display);font-size:34pt;color:var(--gold);border:.6pt solid var(--gold);width:24mm;height:30mm;display:flex;align-items:center;justify-content:center}
+.card.back{background:var(--ivory);font-size:7pt;line-height:1.35;padding:5mm 4.5mm}
+.card.back h4{font-size:11pt;margin:0 0 1.5mm}
+.card.back .k{font-family:var(--mono);font-size:5.4pt;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-top:1.8mm}
+.card.back .ask{position:absolute;bottom:4mm;left:4.5mm;right:4.5mm;border-top:.5pt solid var(--rule);padding-top:1.5mm;font-style:italic}
+.mirror{direction:rtl}.mirror>*{direction:ltr}
+.note{font-family:var(--mono);font-size:7pt;color:var(--mute);text-align:center;margin-top:3mm}
+{% endblock %}
+{% block body %}
+{% set suspects = [
+ ('EM','Dr Eleanor Marsh','Chief Curator · 58','"A stone like that belongs in a museum."','Curated the gala. Opposed the private sale.','Holds key K-1, the only key to the case\'s key switch.','Alone in Gallery 7 from 23:05 to 23:30. Giving the toast from 23:38.','Was the Star still there when she left?'),
+ ('VH','Victor Hale','Head of Security · 46','"I\'ll have the money by Monday."','Planned the gala\'s security. Witnessed the verification.','Knows every alarm code. Received the Kessler memo.','Security Office 23:37–23:51 with Officer Iyer.','Who could vouch for him at 23:42?'),
+ ('PN','Priya Natarajan','Gemologist · 34','"Diamond feels cold."','Authenticated the Star at 19:41 and exposed the fake at midnight.','Carries simulant reference stones. Badge for the Conservation Room.','Conservation Room 23:28–23:56.','Could anyone leave that room unseen?'),
+ ('JA','Julian Aster','For the Aster family · 31','"A theft is the worst thing that could happen to me."','Arranged the loan and Monday\'s sale. Family in debt.','No key, code or badge for the East Wing after 22:58.','West Terrace on the phone, 23:35–23:50.','Does the photographer\'s clock tell the truth?'),
+ ('SO','Samuel Okafor','Lighting Designer · 39','"I ran every cue myself."','Designed Starfall. Born in Antwerp.','Only key to the Lighting Booth. Only console login. Received the Kessler memo.','Lighting Booth from 23:32, running the rehearsal.','How many cues needed his hand?'),
+] %}
+{% set witnesses = [
+ ('MI','Meera Iyer','Security Officer','"Correct to the second."','Security Office all night. Watched the monitors with Hale.','Every museum system shares one network clock.'),
+ ('DB','Daniel Brooks','Checkpoint Guard','"All quiet."','East Checkpoint with Arjun Mehta.','Logged every person in and out after 22:58.'),
+ ('AM','Arjun Mehta','Checkpoint Guard','"No exceptions."','East Checkpoint with Daniel Brooks.','Swept the East Wing at 23:03: empty.'),
+ ('LF','Lucia Ferreira','Docent','"B missing!"','Rotunda touch table.','Counted the replicas every half hour.'),
+ ('TW','Tomasz Wren','Photographer','"It\'s out by some minutes."','Doorway between Grand Hall and terrace.','Photographed the Grand Hall clock.'),
+ ('AK','Ananya Kapoor','Bar Manager','"The hall clock is right in front of the bar."','Grand Hall bar all evening.','Timed the toast: 23:38 to 23:47.'),
+] %}
+
+<section style="text-align:center;padding-top:20mm">
+  {{ m.logo_mark(50) }}
+  <h1 style="margin-top:6mm">Suspect &amp; Witness Cards</h1>
+  <p class="lede">Collector Edition bonus · The Midnight Museum Mystery</p>
+  <hr class="gold" style="margin:6mm auto">
+  <table class="facts" style="max-width:150mm;margin:0 auto;text-align:left">
+    <tr><td>What they are</td><td>Twelve 63 × 88 mm cards: five suspects, six witnesses and a case card. Use them on the table as you investigate: arrange them, move them, discard the cleared.</td></tr>
+    <tr><td>Printing</td><td>Print pages 2–5 <strong>double-sided, flip on long edge</strong>, at 100 % / "actual size" (not "fit to page"). Card stock (200–300 gsm) works best.</td></tr>
+    <tr><td>Single-sided printer</td><td>Print the fronts, then glue each back on behind its matching front. Backs are laid out mirror-wise so they line up when duplexed.</td></tr>
+    <tr><td>Cutting</td><td>Cut along the dashed lines.</td></tr>
+    <tr><td>Spoilers</td><td>None. The cards only repeat facts from the Case File.</td></tr>
+  </table>
+</section>
+
+<section style="break-before:page">
+<div class="sheet">
+  {% for ini, name, role, quote, a, b, c, d in suspects %}
+  <div class="card front"><div class="mono">SUSPECT {{ loop.index }} OF 5</div><div class="mono-big">{{ ini }}</div><div><div class="name">{{ name }}</div><div class="role" style="margin-top:1.5mm">{{ role }}</div></div><div class="quote">{{ quote }}</div></div>
+  {% endfor %}
+  <div class="card front"><div class="mono">CASE FILE 001</div>{{ m.gem() }}<div class="name">The Star of Aster</div><div class="role">41.30 ct · 8.26 g · Plinth 7</div></div>
+</div>
+</section>
+<section>
+<div class="sheet mirror">
+  {% for ini, name, role, quote, a, b, c, d in suspects %}
+  <div class="card back"><h4>{{ name }}</h4><div class="k">Connection</div>{{ a }}<div class="k">Access</div>{{ b }}<div class="k">Says they were</div>{{ c }}<div class="ask">{{ d }}</div></div>
+  {% endfor %}
+  <div class="card back"><h4>The Star of Aster</h4><div class="k">The facts</div>Pale blue diamond, 41.30 ct, cut 1958 by Tobias Lund, Antwerp. Aster family since 1961.<div class="k">The crime</div>Replaced with a fake before midnight on 17 October 2026.<div class="k">Your task</div>Who? How? When? Why? Where is it now?<div class="ask">Every case has a secret.</div></div>
+</div>
+</section>
+<section>
+<div class="sheet">
+  {% for ini, name, role, quote, a, b in witnesses %}
+  <div class="card front" style="background:#24272D"><div class="mono">WITNESS</div><div class="mono-big">{{ ini }}</div><div><div class="name">{{ name }}</div><div class="role" style="margin-top:1.5mm">{{ role }}</div></div><div class="quote">{{ quote }}</div></div>
+  {% endfor %}
+</div>
+</section>
+<section>
+<div class="sheet mirror">
+  {% for ini, name, role, quote, a, b in witnesses %}
+  <div class="card back"><h4>{{ name }}</h4><div class="k">Honest witness</div>Verified by Inspector Desai.<div class="k">Where</div>{{ a }}<div class="k">Key fact</div>{{ b }}</div>
+  {% endfor %}
+</div>
+</section>
+{% endblock %}

@@ -1,0 +1,41 @@
+{% extends 'base.html.j2' %}
+{% import 'macros.j2' as m %}
+{% block body %}
+<section style="text-align:center;padding-top:6mm">
+  {{ m.logo_mark(56) }}
+  <p style="margin-top:4mm">{{ m.wordmark('#0E1726', '#B08F55', 16) }}</p>
+  <span class="kicker">Start here · {{ edition_label }}</span>
+  <h1>Welcome, Investigator.</h1>
+  <p class="lede">Thank you for opening <em>The Midnight Museum Mystery</em>. Here is everything in your case and the best way to play it.</p>
+</section>
+<hr class="gold" style="margin:6mm auto">
+<h2>What's in your download</h2>
+<table>
+<tr><th>File</th><th>What it is</th><th>When to open</th></tr>
+<tr><td><strong>{{ 'MidnightMuseum_Collector_CaseFile' if collector else 'MidnightMuseum_Standard_CaseFile' }}</strong></td><td>The investigation: briefing, instructions, 5 suspects, witness statements, floor plan, timeline, 20 evidence documents, 6 puzzles, worksheet, accusation form and answer-check ledger.</td><td>First</td></tr>
+{% if collector %}
+<tr><td><strong>MidnightMuseum_Collector_Dossier</strong></td><td>Part One: bonus Puzzle 7, playable during the case. Part Two: <em>The Lund Papers</em>, an extra investigation with 6 archive documents, Puzzles 8–10 and a verdict.</td><td>Part One during the case. Part Two only after your accusation.</td></tr>
+<tr><td><strong>MidnightMuseum_Collector_SuspectCards</strong></td><td>12 printable cards: suspects, witnesses and the Star.</td><td>Before you start (optional)</td></tr>
+<tr><td><strong>MidnightMuseum_Collector_Printables</strong></td><td>Host's guide, case board, evidence tags, envelope labels, Case Closed certificate.</td><td>Before you start (optional)</td></tr>
+{% endif %}
+<tr><td><strong>{{ 'MidnightMuseum_Collector_Solution_Guide' if collector else 'MidnightMuseum_Solution_Guide' }}</strong></td><td>Hints for every puzzle, then the complete solution, scoring and epilogue.</td><td>Only when stuck (hints) or after your accusation</td></tr>
+</table>
+
+<h2>Which version should I use?</h2>
+<table class="facts">
+<tr><td>_PRINT-A4</td><td>For printing on A4 paper (India, UK, Europe, most of the world).</td></tr>
+<tr><td>_PRINT-Letter</td><td>For printing on US Letter paper (USA, Canada).</td></tr>
+<tr><td>_SCREEN</td><td>For phones, tablets and laptops. Larger text on narrower pages; no printing needed.</td></tr>
+</table>
+<p class="small">All versions contain exactly the same case. Print tips: choose "Actual size" or "100 %", not "Fit to page". Black-and-white printing works; every clue is readable without colour.</p>
+
+<h2>How to play in four steps</h2>
+<ol>
+<li>Open the Case File and read <strong>section 02, Investigator Instructions</strong>.</li>
+<li>Investigate: read, study the evidence and solve the six puzzles. Check each answer in the <strong>Confirmation Ledger</strong> at the back of the Case File.</li>
+<li>Sign your <strong>Final Accusation</strong>: who, how, when, why and where.</li>
+<li>Open the Solution Guide and score yourself out of 10.</li>
+</ol>
+<div class="callout dark"><h4>Keep the mystery a mystery</h4><p style="margin:0">Please don't open the Solution Guide early, and please don't share solutions online. Thank you for helping other investigators enjoy the case.</p></div>
+<p class="small mute">Problem with a file? Re-download it from the store page where you bought it, or contact the seller through that store. Personal-use licence: print as many copies as your household or private game night needs. Version {{ version }}.</p>
+{% endblock %}

@@ -1,0 +1,212 @@
+{% extends 'base.html.j2' %}
+{% import 'macros.j2' as m %}
+{% block body %}
+
+{# ================================================================== COVER #}
+<section class="cover">
+  <div>
+    <div class="brandline">MYSTERY<span style="color:#B08F55">BOX</span></div>
+    <div class="casenum center">CASE FILE 001 · CONFIDENTIAL</div>
+  </div>
+  <div style="display:flex;flex-direction:column;align-items:center">
+    {{ m.gem() }}
+    <h1 style="margin-top:12mm"><span class="the">The</span>Midnight Museum<br>Mystery</h1>
+    <div class="sub">The Star of Aster has vanished. The building is sealed.<br>Every case has a secret.</div>
+    <div class="edition">{{ edition_label }}</div>
+  </div>
+  <div class="meta"><span>1–6 investigators</span><span>45–60 minutes</span><span>Ages 12+</span></div>
+</section>
+
+{# ================================================================== CONTENTS #}
+<section>
+  <span class="kicker">Case File 001</span>
+  <h1>Contents</h1>
+  <hr class="gold">
+  <ol class="toc">
+    <li><span class="n">01</span><span class="t">The Case: a letter from Inspector Desai</span><span class="d">Briefing</span></li>
+    <li><span class="n">02</span><span class="t">Investigator Instructions</span><span class="d">How to play</span></li>
+    <li><span class="n">03</span><span class="t">The Five Suspects</span><span class="d">Profiles &amp; interviews</span></li>
+    <li><span class="n">04</span><span class="t">Witness Statements</span><span class="d">W1–W5</span></li>
+    <li><span class="n">05</span><span class="t">Floor Plan of the Whitlock Museum</span><span class="d">Map</span></li>
+    <li><span class="n">06</span><span class="t">Timeline of Events, as reported</span><span class="d">Timeline</span></li>
+    <li><span class="n">07</span><span class="t">Evidence Documents</span><span class="d">E1–E20</span></li>
+    <li><span class="n">08</span><span class="t">The Six Puzzles</span><span class="d">P1–P6</span></li>
+    <li><span class="n">09</span><span class="t">Investigation Worksheet</span><span class="d">Your notes</span></li>
+    <li><span class="n">10</span><span class="t">Final Accusation Form</span><span class="d">Your verdict</span></li>
+    <li><span class="n">11</span><span class="t">The Confirmation Ledger</span><span class="d">Check answers</span></li>
+  </ol>
+  <div class="callout" style="margin-top:10mm">
+    <span class="kicker">Spoiler protection</span>
+    <p style="margin:0">This case file contains <strong>no solutions</strong>. The hints and the full solution are in a
+    separate document, <em>{{ solution_filename }}</em>. Keep it closed until you have signed your accusation.</p>
+  </div>
+</section>
+
+{# ================================================================== 01 INTRO #}
+<section class="opener"><div class="num">01</div><h1>The Case</h1>
+<p class="lede">A private gala, a famous diamond, and a midnight reveal that went wrong.</p></section>
+
+<section>
+{{ m.doc_open('Briefing', 'City Police: Major Crimes Unit', 'From Inspector Rhea Desai · Sunday 18 October 2026, 08:15', 'flow') }}
+<div class="letter">
+<p>Investigator,</p>
+<p class="dropcap">Thank you for coming in on a Sunday. I will be brief, because we have very little time.</p>
+<p>Last night the Whitlock Museum of Art &amp; Antiquities held a private gala, <em>After Dark: The Star of Aster</em>.
+The Star is a pale blue diamond of 41.30 carats. It has belonged to the Aster family since 1961, and it was on public
+view for the first time in sixty years. Tomorrow, <strong>Monday 19 October at 10:00</strong>, a courier is due to collect
+it for a private sale.</p>
+<p>At midnight, in front of thirty-eight guests, the gemologist Priya Natarajan lifted the Star from its case in Gallery 7 to
+test it publicly. Her instrument read <em>simulant</em>. The stone on the cushion was cut glass. The Star of Aster had
+been replaced by a fake.</p>
+<p>Head of Security Victor Hale ordered a lockdown at 00:03. My officers arrived at 00:21. Every exterior door was alarmed
+and the alarm records show that <strong>nobody left the building</strong> after the doors were sealed. Everyone was searched. The Star was not
+found on any person. <strong>We believe it is still inside the museum</strong>, but the Whitlock holds four thousand objects
+in sixty rooms, and I cannot take the building apart.</p>
+<p>From 22:58 the East Wing, where Gallery 7 is, was closed to guests. Two guards, Daniel Brooks and Arjun Mehta, logged
+everyone who passed their checkpoint. They were together all night and both appear on camera throughout, so I have cleared
+them. The same goes for the other staff and guests who give evidence in this file: Security Officer Meera Iyer, the docent
+Lucia Ferreira, the photographer Tomasz Wren and the bar manager Ananya Kapoor. I have checked their accounts and I am
+satisfied that they are honest witnesses.</p>
+<p>That leaves <strong>five people</strong> with the access, the knowledge or the motive to take the Star:</p>
+<table class="plain" style="margin:2mm 0 4mm">
+  <tr><td><strong>Dr Eleanor Marsh</strong></td><td>Chief Curator of the Whitlock</td></tr>
+  <tr><td><strong>Victor Hale</strong></td><td>Head of Security</td></tr>
+  <tr><td><strong>Priya Natarajan</strong></td><td>Independent gemologist</td></tr>
+  <tr><td><strong>Julian Aster</strong></td><td>Representing the Aster family, the owners</td></tr>
+  <tr><td><strong>Samuel Okafor</strong></td><td>Freelance lighting designer for the exhibition</td></tr>
+</table>
+<p>One of them is lying to me. I need three answers before the courier arrives: <strong>who took the Star, how it was
+done, and exactly where it is now.</strong> Everything my team has gathered is in this file. You will find it complete.</p>
+<p>Good luck.</p>
+<p class="handwritten" style="margin-top:6mm">Rhea Desai</p>
+<p class="small mute">Inspector Rhea Desai, Major Crimes Unit</p>
+</div>
+{{ m.doc_close() }}
+</section>
+
+{# ================================================================== 02 INSTRUCTIONS #}
+<section class="opener"><div class="num">02</div><h1>Investigator Instructions</h1>
+<p class="lede">Everything you need is in this file. Nothing depends on luck or outside knowledge.</p></section>
+
+<section>
+<h2>Before you begin</h2>
+<table class="facts">
+  <tr><td>Investigators</td><td>1 to 6 people. Groups can share one copy or print extra worksheets.</td></tr>
+  <tr><td>Time</td><td>45 to 60 minutes for most groups. There is no clock to beat, so take your time.</td></tr>
+  <tr><td>You will need</td><td>A pen and paper. Scissors are optional (for Puzzle 4 if you play on paper).</td></tr>
+  <tr><td>Playing on screen</td><td>Use the Screen edition. Keep the worksheet on paper or in a notes app.</td></tr>
+  <tr><td>Solution</td><td>A separate file: <em>{{ solution_filename }}</em>. Hints are at the front of that file and the solution follows behind a warning page.</td></tr>
+</table>
+
+<h2>How to investigate</h2>
+<ol>
+  <li><strong>Read Inspector Desai's briefing</strong> (section 01) and the five suspect profiles (section 03).</li>
+  <li><strong>Read the witness statements</strong> (04), then study the <strong>floor plan</strong> (05) and the <strong>timeline</strong> (06).</li>
+  <li><strong>Examine the evidence</strong> (07). Documents are numbered E1 to E20. Each puzzle tells you which ones it needs.</li>
+  <li><strong>Solve the six puzzles</strong> (08). They can be tackled in any order, but they link together, and 1 → 6 is the smoothest route.</li>
+  <li><strong>Check each answer</strong> in the Confirmation Ledger (11), as explained below.</li>
+  <li><strong>Fill in the worksheet</strong> (09), then <strong>sign your accusation</strong> (10).</li>
+  <li>Only then open the Solution Guide and score yourself out of 10.</li>
+</ol>
+
+<h2>The Confirmation Ledger</h2>
+<p>Every puzzle ends with a <strong>four-digit code</strong> built from your answer. The puzzle page tells you exactly how to make the code.
+Find it in the ledger at the back of this file:</p>
+<ul>
+  <li><strong>CONFIRMED</strong> means you are right. Record it and move on.</li>
+  <li><strong>NOT QUITE</strong> means a common slip. The entry gives you a nudge.</li>
+  <li>If your code is <strong>not in the ledger at all</strong>, your answer is wrong. Look again.</li>
+</ul>
+<p>The ledger only checks your puzzle answers. It never names the thief. That part is up to you.</p>
+
+<div class="callout dark">
+  <h4>The rules of fair play</h4>
+  <ul style="margin:0">
+    <li>There is <strong>one thief</strong>, one of the five suspects, and they <strong>acted alone</strong>.</li>
+    <li><strong>Witnesses tell the truth</strong> as they saw it. <strong>Suspects may lie.</strong></li>
+    <li>All museum systems (clocks, door logs, cameras, the lighting console and the security sensors) run on the <strong>same synchronised clock</strong>. Personal devices such as cameras may not.</li>
+    <li>Every fact you need is printed in this file. No outside knowledge is required beyond reading a clock and simple arithmetic.</li>
+  </ul>
+</div>
+</section>
+
+{# ================================================================== 03 SUSPECTS #}
+<section class="opener"><div class="num">03</div><h1>The Five Suspects</h1>
+<p class="lede">Profiles compiled by Inspector Desai's team. Interview extracts were recorded between 01:00 and 03:30 on Sunday 18 October.</p></section>
+
+{% include 'suspects.j2' %}
+
+{# ================================================================== 04 WITNESSES #}
+<section class="opener"><div class="num">04</div><h1>Witness Statements</h1>
+<p class="lede">Inspector Desai has verified that each of these witnesses is honest. What they report is what they saw. It may not be everything that happened.</p></section>
+{% include 'witnesses.j2' %}
+
+{# ================================================================== 05 FLOOR PLAN #}
+<section class="opener"><div class="num">05</div><h1>The Floor Plan</h1>
+<p class="lede">The Whitlock Museum, ground floor. The East Wing was closed to guests from 22:58.</p></section>
+<section style="margin-top:10mm">
+  <span class="kicker">Exhibit · Floor plan</span>
+  <h2>Whitlock Museum: Ground Floor</h2>
+  <figure>{% include 'floorplan.svg.j2' %}<figcaption>Drawn by the Major Crimes Unit from the architect's plans. Walls are solid; there are no other doors, hatches or windows into the East Wing rooms than those shown.</figcaption></figure>
+  <h3>Notes on the plan</h3>
+  <ul>
+    <li><strong>The only way into the East Wing</strong> from the rest of the museum is through the <strong>East Checkpoint</strong>. Its two exterior doors (Loading Dock D-1 and Emergency Exit E-2) are alarmed.</li>
+    <li><strong>Gallery 7</strong> has two doors: its <strong>main doors</strong> on the East Corridor, and a <strong>service door</strong> from the Lighting Booth.</li>
+    <li><strong>The Lighting Booth</strong> has a corridor door (locked with a key; Samuel Okafor held the only key that night) and the service door into Gallery 7. Its projection bar carries Fixtures 9 to 14.</li>
+    <li>Camera <strong>C-3</strong> sees the whole East Corridor, including every door that opens onto it. Camera <strong>C-7</strong> watches the inside of Gallery 7. There are no cameras inside the Lighting Booth or the Conservation Room.</li>
+    <li>The walking route from the West Terrace to Gallery 7 passes through the Grand Hall, the Rotunda and the East Checkpoint, a distance of over 100 metres.</li>
+  </ul>
+</section>
+
+{# ================================================================== 06 TIMELINE #}
+<section class="opener"><div class="num">06</div><h1>Timeline of Events</h1>
+<p class="lede">What the police knew by 03:30 on Sunday morning. Claims made only by suspects are marked as claims.</p></section>
+{% include 'timeline.j2' %}
+
+{# ================================================================== 07 EVIDENCE #}
+<section class="opener"><div class="num">07</div><h1>Evidence Documents</h1>
+<p class="lede">Twenty items, E1 to E20, reproduced in full. Read them closely: the case is built from their details.</p></section>
+{% include 'evidence.j2' %}
+
+{# ================================================================== 08 PUZZLES #}
+<section class="opener"><div class="num">08</div><h1>The Six Puzzles</h1>
+<p class="lede">Each puzzle answers one question about the night. Together they lead you to the thief, the method and the hiding place.</p>
+<table class="facts" style="margin-top:8mm">
+  <tr><td>Puzzle 1</td><td>The Weight of a Star: when was it taken?</td></tr>
+  <tr><td>Puzzle 2</td><td>Starfall: how was the case opened?</td></tr>
+  <tr><td>Puzzle 3</td><td>The Photographer's Clock: who was really where?</td></tr>
+  <tr><td>Puzzle 4</td><td>The Torn Letter: what secret was destroyed?</td></tr>
+  <tr><td>Puzzle 5</td><td>The Touch Table: what sits on the plinth now?</td></tr>
+  <tr><td>Puzzle 6</td><td>The Swan: where is the Star sleeping?</td></tr>
+</table></section>
+{% include 'puzzles.j2' %}
+
+{# ================================================================== 09/10 WORKSHEET, ACCUSATION #}
+{% include 'worksheet.j2' %}
+
+{# ================================================================== 11 LEDGER #}
+<section class="opener"><div class="num">11</div><h1>The Confirmation Ledger</h1>
+<p class="lede">Find your four-digit code. If it is not listed, your answer is incorrect.</p></section>
+<section style="margin-top:10mm">
+  <span class="kicker">Confirmation Ledger · Standard puzzles 1–6</span>
+  <table class="ledger">
+    <tr><th>Code</th><th>Entry</th></tr>
+    {% for code, text in LEDGER_SORTED %}<tr><td>{{ code }}</td><td>{{ text }}</td></tr>{% endfor %}
+  </table>
+</section>
+
+{# ================================================================== BACK #}
+<section style="break-before:page;text-align:center;padding-top:40mm">
+  {{ m.logo_mark(70) }}
+  <p style="margin-top:6mm">{{ m.wordmark('#0E1726', '#B08F55', 18) }}</p>
+  <p class="kicker" style="margin-top:4mm">Every case has a secret</p>
+  <hr class="gold" style="margin:8mm auto">
+  <h3>End of Case File 001</h3>
+  <p>When your accusation is signed, open<br><strong><em>{{ solution_filename }}</em></strong>.</p>
+  <p class="small mute" style="margin-top:30mm;max-width:120mm;margin-left:auto;margin-right:auto">
+  <em>The Midnight Museum Mystery</em> is a work of fiction. All people, places, institutions and events are invented, and any
+  resemblance to real persons or organisations is coincidental.<br><br>
+  © 2026 MYSTERYBOX. Personal-use licence: you may print copies for your own household or a private game night.
+  Please do not resell or share the files publicly.<br>{{ edition_label }} · {{ fmt_label }} · v{{ version }}</p>
+</section>
+{% endblock %}

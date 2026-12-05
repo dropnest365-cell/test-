@@ -1,0 +1,141 @@
+<svg viewBox="0 0 1000 700" xmlns="http://www.w3.org/2000/svg" font-family="IBM Plex Mono" role="img" aria-label="Floor plan of the Whitlock Museum, ground floor">
+  <defs>
+    <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#CFC4AC" stroke-width="1"/>
+    </pattern>
+    <style>
+      .wall{fill:#FBF8F1;stroke:#1F232A;stroke-width:3}
+      .east{fill:#F4EEE1}
+      .out{fill:none;stroke:#6A675F;stroke-width:1.5;stroke-dasharray:6 5}
+      .lbl{font-size:13px;font-weight:600;fill:#0E1726;letter-spacing:.06em}
+      .sub{font-size:10px;fill:#6A675F}
+      .door{stroke:#FBF8F1;stroke-width:5}
+      .sw{fill:none;stroke:#1F232A;stroke-width:1}
+      .gold{fill:none;stroke:#B08F55;stroke-width:2}
+      .alarm{fill:#7B2F2B}
+      .cam{fill:#0E1726}
+    </style>
+  </defs>
+
+  <!-- East Wing tint -->
+  <rect x="600" y="40" width="390" height="620" fill="url(#hatch)" opacity=".55"/>
+  <text x="975" y="30" class="sub" text-anchor="end" style="letter-spacing:.2em">EAST WING (RESTRICTED AFTER 22:58)</text>
+
+  <!-- West Terrace (outdoor) -->
+  <rect x="20" y="130" width="128" height="400" class="out"/>
+  <text x="84" y="320" class="lbl" text-anchor="middle">WEST</text>
+  <text x="84" y="337" class="lbl" text-anchor="middle">TERRACE</text>
+  <text x="84" y="354" class="sub" text-anchor="middle">(outdoors)</text>
+
+  <!-- Grand Hall -->
+  <rect x="150" y="130" width="250" height="400" class="wall"/>
+  <text x="275" y="300" class="lbl" text-anchor="middle">GRAND HALL</text>
+  <circle cx="275" cy="150" r="11" class="gold"/><line x1="275" y1="150" x2="275" y2="142" stroke="#B08F55" stroke-width="1.5"/>
+  <text x="275" y="178" class="sub" text-anchor="middle">clock</text>
+  <rect x="360" y="200" width="22" height="30" fill="none" stroke="#1F232A" stroke-width="1.2"/>
+  <text x="352" y="252" class="sub" text-anchor="middle">lectern</text>
+  <rect x="190" y="480" width="150" height="20" fill="none" stroke="#1F232A" stroke-width="1.2"/>
+  <text x="265" y="520" class="sub" text-anchor="middle">bar</text>
+  <line x1="150" y1="300" x2="150" y2="360" class="door"/>
+  <text x="160" y="375" class="sub">terrace doors</text>
+
+  <!-- Security Office -->
+  <rect x="420" y="40" width="160" height="80" class="wall"/>
+  <text x="500" y="78" class="lbl" text-anchor="middle">SECURITY</text>
+  <text x="500" y="94" class="lbl" text-anchor="middle">OFFICE</text>
+  <text x="500" y="110" class="sub" text-anchor="middle">badge door SO-1</text>
+  <rect x="482" y="120" width="36" height="112" class="wall"/>
+  <line x1="485" y1="120" x2="515" y2="120" class="door"/>
+  <text x="530" y="180" class="sub">north corridor</text>
+
+  <!-- Rotunda -->
+  <circle cx="500" cy="330" r="100" class="wall"/>
+  <line x1="485" y1="230" x2="515" y2="230" class="door"/>
+  <line x1="400" y1="300" x2="400" y2="360" class="door"/>
+  <text x="500" y="300" class="lbl" text-anchor="middle">ROTUNDA</text>
+  <circle cx="500" cy="345" r="16" fill="none" stroke="#1F232A" stroke-width="1.2"/>
+  <text x="500" y="378" class="sub" text-anchor="middle">touch table</text>
+
+  <!-- Main entrance -->
+  <rect x="470" y="428" width="60" height="172" class="wall"/>
+  <line x1="473" y1="430" x2="527" y2="430" class="door"/>
+  <text x="500" y="625" class="sub" text-anchor="middle">MAIN ENTRANCE</text>
+  <line x1="473" y1="600" x2="527" y2="600" stroke="#1F232A" stroke-width="5"/>
+
+  <!-- Checkpoint passage -->
+  <rect x="598" y="308" width="164" height="44" class="wall east"/>
+  <line x1="598" y1="311" x2="598" y2="349" class="door"/>
+  <rect x="618" y="356" width="40" height="16" fill="#0E1726"/>
+  <text x="638" y="390" class="sub" text-anchor="middle">EAST CHECKPOINT</text>
+  <text x="638" y="402" class="sub" text-anchor="middle">(2 guards)</text>
+
+  <!-- East corridor -->
+  <rect x="760" y="40" width="42" height="620" class="wall east"/>
+  <line x1="762" y1="311" x2="762" y2="349" class="door"/>
+  <text x="781" y="610" class="sub" text-anchor="middle" transform="rotate(-90 781 610)">EAST CORRIDOR</text>
+
+  <!-- Conservation Room -->
+  <rect x="610" y="40" width="150" height="200" class="wall east"/>
+  <line x1="760" y1="120" x2="760" y2="156" class="door"/>
+  <text x="685" y="120" class="lbl" text-anchor="middle">CONSERVATION</text>
+  <text x="685" y="136" class="lbl" text-anchor="middle">ROOM</text>
+  <text x="685" y="156" class="sub" text-anchor="middle">badge door CR-1</text>
+  <text x="685" y="170" class="sub" text-anchor="middle">(only door; no windows)</text>
+
+  <!-- Gallery 6 -->
+  <rect x="610" y="420" width="150" height="240" class="wall east"/>
+  <line x1="760" y1="480" x2="760" y2="520" class="door"/>
+  <text x="685" y="530" class="lbl" text-anchor="middle">GALLERY 6</text>
+  <line x1="660" y1="660" x2="710" y2="660" stroke="#7B2F2B" stroke-width="6"/>
+  <text x="685" y="690" class="sub" text-anchor="middle" fill="#7B2F2B">emergency exit E-2 (alarmed)</text>
+
+  <!-- Lighting Booth -->
+  <rect x="802" y="40" width="188" height="160" class="wall east"/>
+  <line x1="802" y1="90" x2="802" y2="126" class="door"/>
+  <text x="896" y="92" class="lbl" text-anchor="middle">LIGHTING</text>
+  <text x="896" y="108" class="lbl" text-anchor="middle">BOOTH</text>
+  <text x="896" y="126" class="sub" text-anchor="middle">corridor door (key)</text>
+  <line x1="830" y1="190" x2="962" y2="190" stroke="#B08F55" stroke-width="4"/>
+  <text x="896" y="182" class="sub" text-anchor="middle">projection bar: Fixtures 9–14</text>
+  <line x1="925" y1="200" x2="958" y2="200" class="door"/>
+  <text x="975" y="222" class="sub" text-anchor="end">service door</text>
+
+  <!-- Gallery 7 Observatory -->
+  <rect x="802" y="200" width="188" height="250" class="wall east"/>
+  <circle cx="896" cy="330" r="84" fill="none" stroke="#1F232A" stroke-width="1.2" stroke-dasharray="3 3"/>
+  <line x1="802" y1="311" x2="802" y2="349" class="door"/>
+  <text x="896" y="288" class="lbl" text-anchor="middle">GALLERY 7</text>
+  <text x="896" y="304" class="sub" text-anchor="middle">The Observatory Room</text>
+  <rect x="884" y="320" width="24" height="24" fill="#0E1726"/>
+  <path d="M896 324 l6 8 -6 8 -6 -8z" fill="#B08F55"/>
+  <text x="896" y="362" class="sub" text-anchor="middle">Plinth 7</text>
+  <text x="820" y="372" class="sub">main doors</text>
+
+  <!-- Loading dock -->
+  <rect x="802" y="450" width="188" height="210" class="wall east"/>
+  <line x1="802" y1="540" x2="802" y2="576" class="door"/>
+  <line x1="990" y1="530" x2="990" y2="600" stroke="#7B2F2B" stroke-width="6"/>
+  <text x="896" y="540" class="lbl" text-anchor="middle">LOADING DOCK</text>
+  <text x="896" y="556" class="sub" text-anchor="middle">exterior door D-1 (alarmed)</text>
+
+  <!-- cameras -->
+  <g class="cam">
+    <path d="M781 48 l-7 -6 h14z"/><text x="790" y="62" class="sub" style="fill:#0E1726">C-3</text>
+    <path d="M975 440 l-8 -4 v8z"/><text x="972" y="432" class="sub" text-anchor="end" style="fill:#0E1726">C-7</text>
+  </g>
+
+  <!-- legend & scale -->
+  <g transform="translate(20 575)">
+    <rect width="420" height="105" fill="#FBF8F1" stroke="#CFC4AC"/>
+    <text x="12" y="20" class="sub" style="letter-spacing:.2em;fill:#0E1726">KEY</text>
+    <line x1="12" y1="38" x2="42" y2="38" stroke="#1F232A" stroke-width="3"/><line x1="20" y1="38" x2="34" y2="38" stroke="#FBF8F1" stroke-width="5"/>
+    <text x="52" y="42" class="sub">doorway</text>
+    <line x1="12" y1="60" x2="42" y2="60" stroke="#7B2F2B" stroke-width="6"/><text x="52" y="64" class="sub">alarmed exterior door</text>
+    <path d="M27 86 l-7 -6 h14z" fill="#0E1726"/><text x="52" y="86" class="sub">CCTV camera</text>
+    <line x1="230" y1="38" x2="260" y2="38" stroke="#6A675F" stroke-dasharray="6 5" stroke-width="1.5"/><text x="270" y="42" class="sub">outdoor area</text>
+    <rect x="230" y="52" width="30" height="14" fill="url(#hatch)" stroke="#CFC4AC"/><text x="270" y="64" class="sub">East Wing</text>
+    <line x1="230" y1="86" x2="290" y2="86" stroke="#1F232A" stroke-width="2"/><line x1="230" y1="81" x2="230" y2="91" stroke="#1F232A"/><line x1="290" y1="81" x2="290" y2="91" stroke="#1F232A"/>
+    <text x="300" y="90" class="sub">10 metres</text>
+  </g>
+  <text x="984" y="690" class="sub" text-anchor="end">N ↑</text>
+</svg>

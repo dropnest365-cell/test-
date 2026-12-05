@@ -1,0 +1,61 @@
+{% import 'macros.j2' as m %}
+<section class="opener"><div class="num">09</div><h1>Investigation Worksheet</h1>
+<p class="lede">Print extra copies of these pages for each investigator, or copy the tables into a notebook.</p></section>
+
+<section style="margin-top:10mm">
+<span class="kicker">Worksheet · Part A</span>
+<h2>Puzzle results</h2>
+<table class="grid">
+  <tr><th style="width:9%">#</th><th>What you found</th><th style="width:18%">Code</th><th style="width:14%">Confirmed</th></tr>
+  {% for n, t in [(1,'Time the Star was lifted; new weight'),(2,'Cue that unlocked the case; unlocked window'),(3,'Camera error; where Aster and Marsh were'),(4,'Word in the corners; who wrote to whom'),(5,'Which replica is on the plinth'),(6,'Where the Star is hidden')] %}
+  <tr><td class="mono center">{{ n }}</td><td><span class="small mute">{{ t }}</span></td><td></td><td class="center"><span class="checkbox"></span></td></tr>
+  {% endfor %}
+</table>
+
+<span class="kicker" style="margin-top:6mm">Worksheet · Part B</span>
+<h2>Alibi matrix at the moment of the theft</h2>
+<p class="small">For each suspect: where were they at the moment you found in Puzzle 1? Is there proof <strong>other than their own word</strong>?</p>
+<table class="grid">
+  <tr><th style="width:22%">Suspect</th><th>Where?</th><th>Independent proof (exhibit / witness)</th><th style="width:12%">Cleared?</th></tr>
+  {% for s in ['Dr Eleanor Marsh','Victor Hale','Priya Natarajan','Julian Aster','Samuel Okafor'] %}
+  <tr><td>{{ s }}</td><td></td><td></td><td class="center"><span class="checkbox"></span></td></tr>
+  {% endfor %}
+</table>
+</section>
+
+<section style="break-before:page">
+<span class="kicker">Worksheet · Part C</span>
+<h2>Means, motive, opportunity</h2>
+<table class="grid">
+  <tr><th style="width:22%">Suspect</th><th>Means<br><span class="small mute" style="text-transform:none;letter-spacing:0">could open the case?</span></th><th>Motive<br><span class="small mute" style="text-transform:none;letter-spacing:0">why want the Star?</span></th><th>Opportunity<br><span class="small mute" style="text-transform:none;letter-spacing:0">could reach Gallery 7?</span></th></tr>
+  {% for s in ['Dr Eleanor Marsh','Victor Hale','Priya Natarajan','Julian Aster','Samuel Okafor'] %}
+  <tr><td>{{ s }}</td><td></td><td></td><td></td></tr>
+  {% endfor %}
+</table>
+<span class="kicker" style="margin-top:6mm">Worksheet · Part D</span>
+<h2>Reconstruct the rehearsal</h2>
+<p class="small">Fill in what happened, and where each suspect was, minute by minute.</p>
+<table class="grid">
+  <tr><th style="width:16%">Time</th><th>What happened</th></tr>
+  {% for tm in ['23:38','23:39','23:40','23:41','23:42','23:43','23:44','23:45','23:46','23:47'] %}<tr><td class="mono">{{ tm }}</td><td></td></tr>{% endfor %}
+</table>
+<h4>Notes</h4>{{ m.lines(4) }}
+</section>
+
+{# ================================================================== ACCUSATION #}
+<section class="opener"><div class="num">10</div><h1>Final Accusation</h1>
+<p class="lede">Name the thief, explain the method, and tell Inspector Desai where to look. Then, and only then, open the Solution Guide.</p></section>
+<section style="break-before:page">
+{{ m.doc_open('Form A-1', 'Statement of Accusation', 'To: Inspector Rhea Desai, Major Crimes Unit · Re: The Star of Aster') }}
+<p class="small">Answer every part. In the Solution Guide each part is worth the points shown (10 in total).</p>
+<h4>1 · Who stole the Star of Aster? <span class="mute small">(2 points)</span></h4>{{ m.lines(1) }}
+<h4>2 · How was the case opened without setting off the alarm? <span class="mute small">(2 points)</span></h4>{{ m.lines(2) }}
+<h4>3 · At what exact time was the Star taken? <span class="mute small">(1 point)</span></h4>{{ m.lines(1) }}
+<h4>4 · What was left in its place, and where did it come from? <span class="mute small">(1 point)</span></h4>{{ m.lines(1) }}
+<h4>5 · Why did the thief do it? <span class="mute small">(2 points)</span></h4>{{ m.lines(2) }}
+<h4>6 · Where is the Star now? Be exact. <span class="mute small">(2 points)</span></h4>{{ m.lines(1) }}
+<h4>Three exhibits that prove it</h4>
+<div style="display:flex;gap:4mm">{% for i in range(3) %}<div style="flex:1" class="field"><span class="k">E</span><span class="v"></span></div>{% endfor %}</div>
+<div class="field" style="margin-top:6mm"><span class="k">Investigator</span><span class="v"></span><span class="k">Date</span><span class="v" style="max-width:35mm"></span></div>
+{{ m.doc_close() }}
+</section>

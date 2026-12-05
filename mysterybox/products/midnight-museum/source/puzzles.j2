@@ -1,0 +1,121 @@
+{% import 'macros.j2' as m %}
+
+{# ---------------------------------------------------------------- P1 #}
+<section class="puzzle">
+  <div class="puzzle-head"><div><span class="kicker">Puzzle 1 of 6</span><h2>The Weight of a Star</h2></div><div class="pn">1</div></div>
+  <p class="need">YOU NEED: E4 Plinth 7 Security Specification · E5 Load Cell Log</p>
+  <p>The Star weighed 8.26 g when the case was armed at 19:52. At midnight a fake was sitting in its place, yet no alarm ever sounded.
+  The load cell under the cushion never sleeps. Somewhere in its log is the moment the Star was taken.</p>
+  <div class="question"><h4>Questions</h4><ol>
+    <li>At what exact time (hours, minutes, seconds) was the Star lifted off the plinth?</li>
+    <li>How much does the object on the plinth now weigh? How much heavier or lighter is it than the Star?</li>
+    <li>Using the alarm rule in E4, explain why the alarm did not sound.</li>
+  </ol></div>
+  <h4>Make your code</h4>
+  <p>Take your answer to question 1 and write down its <strong>minutes</strong> and <strong>seconds</strong> as four digits.
+  <span class="mute">(For example, 21:07:35 would give 0735.)</span></p>
+  {{ m.answer_boxes() }}
+  <p class="hint-row">Stuck? Hints for every puzzle are at the front of the Solution Guide, before the solution.</p>
+  <h4>Your working</h4>{{ m.lines(5) }}
+</section>
+
+{# ---------------------------------------------------------------- P2 #}
+<section class="puzzle">
+  <div class="puzzle-head"><div><span class="kicker">Puzzle 2 of 6</span><h2>Starfall</h2></div><div class="pn">2</div></div>
+  <p class="need">YOU NEED: E3 Kessler memo · E6 Cue Sheet · E7 Console Log · Samuel Okafor's interview</p>
+  <p>The case could not be opened without disarming it, and Key K-1 never left Dr Marsh's neck. But the lock that held the lid
+  shut was running, for one week only, on a lighting circuit. Work out what the five-minute show did to that circuit.</p>
+  <div class="question"><h4>Questions</h4><ol>
+    <li>Which cue sets circuit D-12 to 0 %? What does that do to the case (E3)?</li>
+    <li>At what time did that cue fire, and at what time did D-12 return to 100 %? Between those two times the case was unlocked.</li>
+    <li>Does your answer to Puzzle 1 fall inside that window?</li>
+    <li>How many of the five cues needed someone to press GO? Is Samuel Okafor's account of the rehearsal true?</li>
+  </ol></div>
+  <h4>Make your code</h4>
+  <p>Write the <strong>minutes</strong> of the time the lock <strong>released</strong>, then the <strong>minutes</strong> of the time it was <strong>restored</strong>.
+  <span class="mute">(For example, unlocked from 20:15:00 to 20:18:30 would give 1518.)</span></p>
+  {{ m.answer_boxes() }}
+  <h4>Your working</h4>{{ m.lines(5) }}
+</section>
+
+{# ---------------------------------------------------------------- P3 #}
+<section class="puzzle">
+  <div class="puzzle-head"><div><span class="kicker">Puzzle 3 of 6</span><h2>The Photographer's Clock</h2></div><div class="pn">3</div></div>
+  <p class="need">YOU NEED: E12 Contact Sheet · W4 Tomasz Wren · W1 Meera Iyer (on museum clocks) · W5 Ananya Kapoor</p>
+  <p>Tomasz Wren photographed Julian Aster on the terrace and Dr Marsh at her toast, but his camera's clock is wrong. Luckily
+  he also photographed something whose time you can trust.</p>
+  <div class="question"><h4>Questions</h4><ol>
+    <li>Read the Grand Hall clock in frame 0412. The museum's clocks are all correct (W1). By how many minutes is the camera fast or slow?</li>
+    <li>Correct the time of every frame on the contact sheet.</li>
+    <li>Where was Julian Aster, and where was Dr Marsh, at the moment you found in Puzzle 1?</li>
+  </ol></div>
+  <div class="grid-2"><div>
+  <table><tr><th>Frame</th><th>Camera time</th><th>Real time</th></tr>
+  {% for frame, cam, desc in PHOTOS %}<tr><td class="mono">{{ frame }}</td><td class="mono">{{ cam }}</td><td></td></tr>{% endfor %}</table>
+  </div><div>
+  <h4 style="margin-top:0">Make your code</h4>
+  <p>Write the <strong>minutes</strong> of the <strong>real</strong> time of frame <strong>0421</strong>, then the camera error in minutes as two digits.
+  <span class="mute">(For example, a real time of 22:05 and an error of 8 minutes would give 0508.)</span></p>
+  {{ m.answer_boxes() }}
+  </div></div>
+</section>
+
+{# ---------------------------------------------------------------- P4 #}
+<section class="puzzle">
+  <div class="puzzle-head"><div><span class="kicker">Puzzle 4 of 6</span><h2>The Torn Letter</h2></div><div class="pn">4</div></div>
+  <p class="need">YOU NEED: E14 Torn Letter · E17 Exhibition Label</p>
+  <p>Somebody tore up a handwritten letter in the Lighting Booth last night and threw it in the bin. Put it back together.
+  If you are playing on paper, you may cut the fragments out. On screen, list the fragment numbers in order as you go.</p>
+  <div class="question"><h4>Questions</h4><ol>
+    <li>Put the eight fragments in reading order. The torn edges split words in two, so each join must make a real word.</li>
+    <li>Read the corner letters in that order. What word do they spell?</li>
+    <li>Who wrote the letter, and to whom? What does it tell you when you read it beside E17?</li>
+  </ol></div>
+  <table class="grid" style="table-layout:fixed;margin-top:4mm">
+    <tr><th>Position</th>{% for i in range(1,9) %}<th class="center">{{ i }}</th>{% endfor %}</tr>
+    <tr><td class="mono small">Fragment no.</td>{% for i in range(8) %}<td></td>{% endfor %}</tr>
+    <tr><td class="mono small">Corner letter</td>{% for i in range(8) %}<td></td>{% endfor %}</tr>
+  </table>
+  <h4>Make your code</h4>
+  <p>Write the fragment numbers of the <strong>first four</strong> fragments in reading order. <span class="mute">(For example, if fragments 2, 7, 5 and 4 came first, you would write 2754.)</span></p>
+  {{ m.answer_boxes() }}
+</section>
+
+{# ---------------------------------------------------------------- P5 #}
+<section class="puzzle">
+  <div class="puzzle-head"><div><span class="kicker">Puzzle 5 of 6</span><h2>The Touch Table</h2></div><div class="pn">5</div></div>
+  <p class="need">YOU NEED: E13 Touch-Table Card · your answer to Puzzle 1 · E4 alarm rule · W3 Lucia Ferreira</p>
+  <p>The thief needed a stone the same shape as the Star and close enough in weight to fool the load cell. Three such stones were
+  sitting on a table in the Rotunda all evening, and one of them went missing.</p>
+  <div class="question"><h4>Questions</h4><ol>
+    <li>Convert each replica's weight from carats to grams. Which replicas would have set off the weight alarm if left on the plinth?</li>
+    <li>Which replica matches the weight now on the plinth (Puzzle 1)?</li>
+    <li>When did that replica disappear, and who was beside the table during that time?</li>
+  </ol></div>
+  <table><tr><th>Replica</th><th>Carats</th><th>Grams (× 0.2)</th><th>Difference from 8.26 g</th><th>Alarm?</th></tr>
+  {% for k, mat, ct in REPLICAS %}<tr><td class="mono">{{ k }}</td><td class="mono">{{ '%.2f' % ct }}</td><td></td><td></td><td></td></tr>{% endfor %}</table>
+  <h4>Make your code</h4>
+  <p>Write the matching replica's weight in <strong>carats</strong>, without the decimal point. <span class="mute">(For example, 12.34 ct would give 1234.)</span></p>
+  {{ m.answer_boxes() }}
+</section>
+
+{# ---------------------------------------------------------------- P6 #}
+<section class="puzzle">
+  <div class="puzzle-head"><div><span class="kicker">Puzzle 6 of 6</span><h2>The Swan</h2></div><div class="pn">6</div></div>
+  <p class="need">YOU NEED: E15 Notebook · E6 Cue Sheet &amp; Fixture Schedule · your answer to Puzzle 2</p>
+  <p>The notebook in Samuel Okafor's tool bag ends with a line of nonsense letters and a reminder of the key. It is a shift
+  cipher: every letter has been moved forward along the alphabet by the same number of places, wrapping from Z back to A.
+  To decode it, move each letter <strong>back</strong> by that number.</p>
+  <div class="question"><h4>Questions</h4><ol>
+    <li>The note says the key is "the cue that puts out the Star". Which number is that?</li>
+    <li>Decode the message.</li>
+    <li>Use the fixture schedule. Exactly where is the Star hidden?</li>
+  </ol></div>
+  <p class="small"><strong>Decoding strip</strong> (letters with their positions):</p>
+  {{ m.alphabet_strip() }}
+  <p class="mono" style="font-size:9pt;letter-spacing:.1em;line-height:1.8">{{ CIPHERTEXT }}</p>
+  {{ m.lines(3) }}
+  <h4>Make your code</h4>
+  <p>Write the <strong>fixture number</strong> as two digits, then the <strong>shift</strong> you used as two digits. <span class="mute">(For example, Fixture 7 and a shift of 5 would give 0705.)</span></p>
+  {{ m.answer_boxes() }}
+</section>

@@ -1,0 +1,7 @@
+{% extends '_base.html.j2' %}
+{% block css %}.wrap{position:absolute;inset:220px 100px 240px;display:flex;flex-direction:column;justify-content:space-between;align-items:center;text-align:center} svg.gem{width:640px}{% endblock %}
+{% block body %}<div class="frame"></div><div class="frame2"></div><div class="wrap">
+<div class="k">{{ kicker }}</div>
+<div>{{ m.gem() }}<div class="d" style="font-size:112px;margin-top:80px">{{ headline }}</div><div class="t" style="font-size:42px;margin-top:40px;font-style:italic;color:#CBB385">{{ body }}</div></div>
+<div><div class="wm">MYSTERY<span class="gold">BOX</span></div><div class="k" style="font-size:20px;margin-top:20px">{{ footer }}</div></div>
+</div>{% endblock %}

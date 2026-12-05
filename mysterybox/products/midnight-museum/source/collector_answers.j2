@@ -1,0 +1,24 @@
+<h2 style="margin-top:8mm">Collector Puzzles</h2>
+
+<h3>Puzzle 7 · Ninety Seconds · code {{ COLLECTOR_ANSWERS[7] }}</h3>
+<table class="log"><tr><th>#</th><th>Time</th><th>Event</th><th>Letter</th></tr>
+{% for letter, ev, tm in SEQUENCE %}<tr><td>{{ loop.index }}</td><td>{{ tm }}</td><td style="white-space:normal">{{ ev }}</td><td>{{ letter }}</td></tr>{% endfor %}</table>
+<p>The letters spell <strong>STARLIGHT</strong>: 19 + 20 + 1 + 18 + 12 + 9 + 7 + 8 + 20 = 114, code 0114. Notice that Victor Hale's two radio calls bracket the theft and both come from the BASE set in the Security Office, which is another confirmation of his alibi.</p>
+
+<h3>Puzzle 8 · The Watermark · code {{ COLLECTOR_ANSWERS[8] }}</h3>
+<p>Rule (C2): 1950 + stars + 5 × bars. The genuine 1958 letter (C4) shows 3 stars and 1 bar: 1950 + 3 + 5 = 1958, which confirms the rule. The IOU (C1) shows 1 star and 2 bars: 1950 + 1 + 10 = <strong>1961</strong>.
+The paper was made two years <em>after</em> the date written on it, which was the year Aster produced the IOU. <strong>It was written in 1961 and back-dated.</strong></p>
+
+<h3>Puzzle 9 · The Dead Witness · code {{ COLLECTOR_ANSWERS[9] }}</h3>
+<p>The newspaper is dated Saturday 7 February 1959. "Tuesday last" is <strong>Tuesday 3 February 1959</strong> (the funeral was the following Thursday, 12 February). The IOU is dated 12 May 1959 and "witnessed" by H. Maes, who had been dead for more than three months. <strong>The witness signature is false.</strong></p>
+
+<h3>Puzzle 10 · The Ledger · code {{ COLLECTOR_ANSWERS[10] }}</h3>
+<table class="log"><tr><th>Date</th><th>Entry</th><th style="text-align:right">Running balance owed by Aster</th></tr>
+{% set ns = namespace(b=0) %}{% for d, desc, amt in LUND_LEDGER %}{% set ns.b = ns.b + amt %}<tr><td>{{ d }}</td><td style="white-space:normal">{{ desc }}</td><td style="text-align:right">{{ '{:,}'.format(ns.b) }}</td></tr>{% endfor %}</table>
+<p><strong>Aster owed Lund 18,400 BEF.</strong> Under the 1958 agreement the stone stayed Lund's until the price was paid in full, and it never was. The IOU turned the real debt upside down.</p>
+
+<h3>Extra Investigation Challenge · Verdict</h3>
+<div class="callout"><p style="margin:0"><strong>The IOU is a forgery.</strong> Its paper was made in 1961 (P8); its witness died in February 1959 (P9); and Lund's own ledger shows that Aster owed Lund 18,400 francs, not the other way round (P10).
+Under their written agreement the Star never legally became Cornelius Aster's. Tobias Lund's claim was just. <em>That explains Samuel Okafor's anger. It does not excuse the theft.</em>
+What should happen to the Star now is a question for discussion and has no scored answer.</p></div>
+<p class="small"><strong>Score the verdict out of 5:</strong> 1 point for "forged", 1 point for each of the three proofs, 1 point for "Aster owed Lund 18,400".</p>

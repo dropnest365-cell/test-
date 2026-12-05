@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>{{ doc_title }}</title>
+<style>
+{{ fonts_css }}
+{{ brand_css }}
+:root{--page-w:{{ page.w }};--page-h:{{ page.h }}}
+@page{
+  size:{{ page.w }} {{ page.h }};
+  margin:{{ page.margin }};
+  @bottom-left{content:"{{ footer_left }}";font-family:'IBM Plex Mono';font-size:6.8pt;letter-spacing:.14em;color:#8A8577;text-transform:uppercase;vertical-align:top;padding-top:4mm}
+  @bottom-right{content:counter(page);font-family:'IBM Plex Mono';font-size:7.5pt;color:#8A8577;vertical-align:top;padding-top:4mm}
+}
+@page cover{margin:0;@bottom-left{content:none}@bottom-right{content:none}}
+@page full{margin:0;@bottom-left{content:none}@bottom-right{content:none}}
+{% if fmt == 'screen' %}html{background:#FBF8F1}{% endif %}
+{% block extra_css %}{% endblock %}
+</style>
+</head>
+<body class="fmt-{{ fmt }}">
+{% block body %}{% endblock %}
+</body>
+</html>

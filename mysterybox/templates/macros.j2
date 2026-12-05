@@ -1,0 +1,100 @@
+{# ------------------------------------------------------------------ brand marks #}
+{% macro logo_mark(size=40, color='#B08F55') -%}
+<svg width="{{ size }}" height="{{ size }}" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-label="MYSTERYBOX mark">
+  <rect x="6" y="6" width="88" height="88" fill="none" stroke="{{ color }}" stroke-width="2.2"/>
+  <rect x="12" y="12" width="76" height="76" fill="none" stroke="{{ color }}" stroke-width="0.8"/>
+  <path d="M12 30 H88" stroke="{{ color }}" stroke-width="0.8"/>
+  <path d="M50 38 L61 50 L50 62 L39 50 Z" fill="none" stroke="{{ color }}" stroke-width="2"/>
+  <path d="M39 50 H61 M50 38 L45 50 L50 62 L55 50 Z" fill="none" stroke="{{ color }}" stroke-width="0.8"/>
+  <path d="M46.5 62 L44 76 H56 L53.5 62" fill="none" stroke="{{ color }}" stroke-width="2"/>
+</svg>
+{%- endmacro %}
+
+{% macro wordmark(color='#F4EEE1', accent='#B08F55', size=22) -%}
+<span style="font-family:'Cormorant Garamond';font-weight:600;font-size:{{ size }}pt;letter-spacing:.32em;color:{{ color }}">MYSTERY<span style="color:{{ accent }}">BOX</span></span>
+{%- endmacro %}
+
+{# ------------------------------------------------------------------ the gem #}
+{% macro gem(color='#B08F55', glow=true) -%}
+<svg class="gem" viewBox="0 0 240 190" xmlns="http://www.w3.org/2000/svg">
+  {% if glow %}<g stroke="{{ color }}" stroke-width=".5" opacity=".45">
+    <path d="M120 0 V14 M120 176 V190 M0 64 H14 M226 64 H240"/>
+    <path d="M40 8 l8 8 M200 8 l-8 8"/>
+  </g>{% endif %}
+  <g fill="none" stroke="{{ color }}" stroke-linejoin="round">
+    <path d="M70 30 H170 L218 64 L120 178 L22 64 Z" stroke-width="1.6"/>
+    <path d="M22 64 H218" stroke-width="1.1"/>
+    <g stroke-width=".7">
+      <path d="M70 30 L52 64 M170 30 L188 64 M95 30 L84 64 M145 30 L156 64 M120 30 L120 64"/>
+      <path d="M70 30 L95 46 L120 30 L145 46 L170 30"/>
+      <path d="M52 64 L95 46 L84 64 M156 64 L145 46 L188 64 M95 46 L120 64 L145 46"/>
+      <path d="M22 64 L52 46 L70 30 M218 64 L188 46 L170 30"/>
+      <path d="M52 64 L120 178 L188 64 M84 64 L120 178 L156 64 M120 64 V178"/>
+      <path d="M22 64 L86 120 M218 64 L154 120"/>
+    </g>
+  </g>
+</svg>
+{%- endmacro %}
+
+{# ------------------------------------------------------------------ document blocks #}
+{% macro doc_open(exhibit, title, source='', cls='') -%}
+<div class="doc {{ cls }}">
+  <div class="doc-head">
+    <div><div class="title">{{ title }}</div>{% if source %}<div class="from">{{ source }}</div>{% endif %}</div>
+    <div class="exhibit">{{ exhibit }}</div>
+  </div>
+{%- endmacro %}
+{% macro doc_close() %}</div>{% endmacro %}
+
+{% macro portrait(initials, tag='NO PHOTO') -%}
+<div class="portrait"><span>{{ initials }}</span><small>{{ tag }}</small></div>
+{%- endmacro %}
+
+{% macro answer_boxes(n=4, label='Ledger code') -%}
+<div class="answer-box"><div class="label">{{ label }}</div>
+  <div class="boxes">{% for i in range(n) %}<span></span>{% endfor %}</div>
+</div>
+{%- endmacro %}
+
+{% macro lines(n=4) -%}<div class="lines">{% for i in range(n) %}<div class="line"></div>{% endfor %}</div>{%- endmacro %}
+
+{# ------------------------------------------------------------------ clock face #}
+{% macro clock(h, m, size=100, bg='#16233A', fg='#F4EEE1', accent='#B08F55') -%}
+{% set ma = m * 6 %}{% set ha = ((h % 12) + m / 60) * 30 %}
+<svg viewBox="0 0 100 100" width="{{ size }}" height="{{ size }}" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="50" cy="50" r="46" fill="{{ fg }}" stroke="{{ accent }}" stroke-width="3"/>
+  {% for i in range(60) %}{% set a = i * 6 %}
+  <line x1="50" y1="{{ 7 if i % 5 == 0 else 6 }}" x2="50" y2="{{ 14 if i % 5 == 0 else 9 }}" stroke="#1F232A" stroke-width="{{ 1.6 if i % 5 == 0 else 0.5 }}" transform="rotate({{ a }} 50 50)"/>
+  {% endfor %}
+  {% for n in range(1, 13) %}{% set a = n * 30 %}
+  <text x="50" y="23" font-family="Cormorant Garamond" font-size="8" font-weight="600" text-anchor="middle" fill="#1F232A" transform="rotate({{ a }} 50 50) rotate({{ -a }} 50 20.5)">{{ ['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII'][n-1] }}</text>
+  {% endfor %}
+  <line x1="50" y1="54" x2="50" y2="28" stroke="#1F232A" stroke-width="3.2" stroke-linecap="round" transform="rotate({{ ha }} 50 50)"/>
+  <line x1="50" y1="56" x2="50" y2="12" stroke="#1F232A" stroke-width="1.6" stroke-linecap="round" transform="rotate({{ ma }} 50 50)"/>
+  <circle cx="50" cy="50" r="2.4" fill="{{ accent }}"/>
+</svg>
+{%- endmacro %}
+
+{# ------------------------------------------------------------------ watermark (Collector) #}
+{% macro watermark(stars, bars, size=90) -%}
+<svg viewBox="0 0 100 100" width="{{ size }}" height="{{ size }}" xmlns="http://www.w3.org/2000/svg">
+  <rect x="2" y="2" width="96" height="96" fill="#EFE7D4" stroke="#CFC4AC"/>
+  <g fill="none" stroke="#8B7F66" stroke-width="1.6" stroke-linejoin="round">
+    <path d="M28 52 L32 30 L42 42 L50 24 L58 42 L68 30 L72 52 Z"/>
+  </g>
+  {% for i in range(stars) %}{% set x = 50 - (stars - 1) * 8 + i * 16 %}
+  <path transform="translate({{ x }} 63)" d="M0 -5 L1.5 -1.5 L5 -1.5 L2.2 .8 L3.2 4.5 L0 2.3 L-3.2 4.5 L-2.2 .8 L-5 -1.5 L-1.5 -1.5 Z" fill="#8B7F66"/>
+  {% endfor %}
+  {% for i in range(bars) %}
+  <rect x="26" y="{{ 73 + i * 7 }}" width="48" height="3.2" fill="#8B7F66"/>
+  {% endfor %}
+</svg>
+{%- endmacro %}
+
+{# ------------------------------------------------------------------ alphabet strip #}
+{% macro alphabet_strip() -%}
+<table class="plain mono" style="table-layout:fixed;font-size:8pt;text-align:center;margin:2mm 0">
+  <tr>{% for c in 'ABCDEFGHIJKLMNOPQRSTUVWXYZ' %}<td style="border:.5pt solid #CFC4AC;text-align:center">{{ c }}</td>{% endfor %}</tr>
+  <tr>{% for c in 'ABCDEFGHIJKLMNOPQRSTUVWXYZ' %}<td style="border:.5pt solid #CFC4AC;text-align:center;height:6mm;color:#B08F55">{{ loop.index }}</td>{% endfor %}</tr>
+</table>
+{%- endmacro %}

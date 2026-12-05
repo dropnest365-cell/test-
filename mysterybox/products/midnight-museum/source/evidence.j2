@@ -1,0 +1,343 @@
+{% import 'macros.j2' as m %}
+{% import 'scenes.j2' as sc %}
+
+{# ---------------------------------------------------------------- E1 programme #}
+<section style="margin-top:10mm">
+{{ m.doc_open('E1', 'Gala Programme', 'Printed card handed to every guest') }}
+<div class="letterhead">The Whitlock Museum of Art &amp; Antiquities</div>
+<p class="center" style="font-family:'Cormorant Garamond';font-size:20pt;margin:0">After Dark: The Star of Aster</p>
+<p class="center mute small">Saturday 17 October 2026 · By invitation</p>
+<table class="plain" style="max-width:130mm;margin:4mm auto">
+  <tr><td class="mono">20:30</td><td>Doors open · Champagne in the Grand Hall</td></tr>
+  <tr><td class="mono">21:00</td><td>Welcome from Dr Eleanor Marsh, Chief Curator. Gallery 7 opens: <em>the Star of Aster</em> on view</td></tr>
+  <tr><td class="mono">22:30</td><td>An address from Mr Julian Aster, on behalf of the Aster family</td></tr>
+  <tr><td class="mono">22:58</td><td>Gallery 7 closes to prepare for midnight</td></tr>
+  <tr><td class="mono">23:40</td><td>A toast to the Star · Dr Eleanor Marsh, Grand Hall</td></tr>
+  <tr><td class="mono">00:00</td><td><strong>The Midnight Reveal.</strong> For the first time in sixty years the Star leaves its case, authenticated before your eyes by gemologist Priya Natarajan</td></tr>
+  <tr><td class="mono">01:00</td><td>Carriages</td></tr>
+</table>
+{{ m.doc_close() }}
+
+{# ---------------------------------------------------------------- E2 run sheet #}
+{{ m.doc_open('E2', 'Staff Run-Sheet (internal)', 'Version 4 · issued 17 Oct, 17:00 · Dr E. Marsh') }}
+<table>
+  <tr><th>Time</th><th>Item</th><th>Lead</th><th>Notes</th></tr>
+  <tr><td class="mono">19:30</td><td>Arrival of the Star</td><td>Hale, J. Aster</td><td>Courier case opened in Conservation Room</td></tr>
+  <tr><td class="mono">19:30–19:45</td><td>Verification</td><td>Natarajan</td><td>Witnessed by Hale</td></tr>
+  <tr><td class="mono">19:50</td><td>Placement on Plinth 7</td><td>Marsh (key K-1), Natarajan</td><td>Arm case after placement</td></tr>
+  <tr><td class="mono">21:00</td><td>G7 opens · lighting state GALLERY</td><td>Okafor (Booth)</td><td></td></tr>
+  <tr><td class="mono">22:58</td><td>G7 closes · East Checkpoint register begins</td><td>Brooks, Mehta</td><td>ALL staff sign in/out</td></tr>
+  <tr><td class="mono">23:40–23:45</td><td><em>Starfall</em> rehearsal, G7 (gallery empty)</td><td>Okafor</td><td>Added 17 Oct at S.O.'s request. Approved E.M.</td></tr>
+  <tr><td class="mono">23:58</td><td>Guests escorted to G7</td><td>Marsh</td><td></td></tr>
+  <tr><td class="mono">00:00</td><td>Midnight Reveal</td><td>Marsh, Natarajan</td><td>Lighting state REVEAL (Okafor)</td></tr>
+  <tr><td class="mono">Mon 07:00</td><td>Lighting de-rig: Booth and G7</td><td>Okafor</td><td>Working alone. Booth key from Security.</td></tr>
+  <tr><td class="mono">Mon 10:00</td><td>Courier collection of the Star</td><td>Hale, J. Aster</td><td>Buyer's courier. Case to be disarmed by E.M.</td></tr>
+</table>
+{{ m.doc_close() }}
+</section>
+
+{# ---------------------------------------------------------------- E3 electrician memo #}
+<section>
+{{ m.doc_open('E3', 'Site Memo: Temporary Wiring, Plinth 7', 'Kessler Electrical Ltd · Thursday 15 October 2026') }}
+<div class="typed">
+<p>TO: S. Okafor (Lighting) &nbsp; CC: V. Hale (Security)<br>RE: Gallery 7, Plinth 7 display case</p>
+<p>The dedicated security power feed for Plinth 7 cannot be installed until MONDAY 19 OCTOBER. Until then the case's
+<strong>magnetic lock</strong> and <strong>lid contact</strong> are temporarily fed from house dimmer circuit
+<strong>D-12</strong>, which also powers the case downlight (Fixture 1).</p>
+<p>A magnetic lock holds only while it has power. If D-12 is brought to 0 % the lock RELEASES and the lid can be lifted.
+The lid contact will also lose power and will NOT report the lid opening.</p>
+<p>The plinth's load cell and logger are NOT affected. They run on the security circuit with battery backup.</p>
+<p><strong>D-12 MUST STAY AT 100 % AT ALL TIMES WHILE THE CASE IS ARMED.</strong> Please make sure no lighting cue
+changes this circuit.</p>
+<p>— P. Kessler, Electrical Contractor</p>
+</div>
+{{ m.doc_close() }}
+
+{# ---------------------------------------------------------------- E4 spec #}
+{{ m.doc_open('E4', 'Plinth 7 Security Specification (extract)', 'Handed out at the security briefing, 15 Oct · attended by Marsh, Hale, Okafor') }}
+<table class="facts">
+  <tr><td>Load cell LC-7</td><td>Weighs whatever rests on the cushion. Takes <strong>one reading every second</strong>.</td></tr>
+  <tr><td>Logging</td><td>Logs a reading only when the weight <strong>changes</strong> (by 0.01 g or more), plus a HEARTBEAT line every 10 minutes while armed. Key switch turns are always logged.</td></tr>
+  <tr><td>Baseline</td><td>Stored when the case is armed.</td></tr>
+  <tr><td>Weight alarm</td><td>Sounds if the reading differs from the baseline by <strong>more than 0.50 g for 3 consecutive readings</strong>. (This prevents false alarms from vibration, footsteps and so on.)</td></tr>
+  <tr><td>Lid contact</td><td>Sounds the alarm if the lid is lifted while the case is armed.</td></tr>
+  <tr><td>Magnetic lock</td><td>Holds the lid shut while powered. Releases when the key switch is turned to DISARM, or if power is lost.</td></tr>
+  <tr><td>Key switch K-1</td><td>ARM / DISARM. One key only, held by the Chief Curator.</td></tr>
+  <tr><td>Alarm sounders</td><td>Security Office and East Checkpoint.</td></tr>
+</table>
+{{ m.doc_close() }}
+</section>
+
+{# ---------------------------------------------------------------- E5 load cell log #}
+<section>
+{{ m.doc_open('E5', 'Load Cell LC-7: Event Log', 'Exported by Major Crimes Unit from the plinth logger · times from museum network clock') }}
+<table class="log">
+  <tr><th>Time</th><th>Event</th><th>Value</th><th>Note</th></tr>
+  <tr><td colspan="4" style="text-align:center;color:#6A675F;font-family:'IBM Plex Mono';font-size:7.4pt">17 Oct 2026</td></tr>
+  {% for time, ev, val, note in LOADCELL_LOG %}
+  {% if false %}<tr><td colspan="4" style="text-align:center;color:#6A675F;font-family:'IBM Plex Mono';font-size:7.4pt">17 Oct 2026</td></tr>{% endif %}
+  {% if time == '00:00:00' %}<tr><td colspan="4" style="text-align:center;color:#6A675F;font-family:'IBM Plex Mono';font-size:7.4pt">18 Oct 2026</td></tr>{% endif %}
+  <tr><td>{{ time }}</td><td>{{ ev }}</td><td>{{ val }}</td><td>{{ note }}</td></tr>
+  {% if time == '21:00:00' %}<tr><td colspan="4" style="color:#6A675F;font-family:'IBM Plex Mono';font-size:7.2pt">HEARTBEATS at 20:10, 20:20, 20:30, 20:40 and 20:50 all read 8.26 g (omitted)</td></tr>{% endif %}
+  {% if time == '22:00:00' %}<tr><td colspan="4" style="color:#6A675F;font-family:'IBM Plex Mono';font-size:7.2pt">HEARTBEATS at 21:10–21:50 and 22:10–22:50 all read 8.26 g (omitted)</td></tr>{% endif %}
+  {% endfor %}
+</table>
+<p class="small mute" style="margin:0">End of log. No other entries between 19:50:05 and 00:00:41. Logger clock verified against the network time server by police at 02:40.</p>
+{{ m.doc_close() }}
+</section>
+
+{# ---------------------------------------------------------------- E6 cue sheet #}
+<section>
+{{ m.doc_open('E6', 'STARFALL: Cue Sheet &amp; Fixture Schedule', 'Printed from the lighting console by police, 01:10 · show file STARFALL_v7') }}
+<h4 style="margin-top:0">Cue sheet</h4>
+<table>
+  <tr><th>Cue</th><th>Trigger</th><th>Follow</th><th>What happens</th><th>D-12</th></tr>
+  {% for n, trig, follow, desc, d12 in CUES %}
+  <tr><td class="mono">Q{{ n }}</td><td class="mono">{{ trig }}</td><td class="mono">{% if follow %}{{ '%d:%02d' % (follow // 60, follow % 60) }}{% else %}–{% endif %}</td><td>{{ desc }}</td><td class="mono">{{ d12 }} %</td></tr>
+  {% endfor %}
+</table>
+<p class="small"><strong>GO (manual)</strong>: the operator must press GO on the desk.<br><strong>Follow</strong>: fires automatically when the stated time (min:sec) has passed after the <em>previous</em> cue fired. No operator action is needed.</p>
+<h4>Fixture schedule</h4>
+<table>
+  <tr><th>Fixture</th><th>Type</th><th>Use</th><th>Notes</th></tr>
+  {% for n, typ, use, note in FIXTURES %}
+  <tr><td class="mono">F{{ n }}</td><td>{{ typ }}</td><td>{{ use }}</td><td class="small">{{ note }}</td></tr>
+  {% endfor %}
+</table>
+<p class="small mute" style="margin:0">Fixtures 9–14 hang on the projection bar inside the Lighting Booth and shine through the projection port onto the dome. Each gobo projector has a removable lens tube.</p>
+{{ m.doc_close() }}
+</section>
+
+{# ---------------------------------------------------------------- E7 console log #}
+<section>
+{{ m.doc_open('E7', 'Lighting Console: Event Log', 'Exported by police, 01:10 · console accounts on this desk: SOKAFOR (designer). No other accounts.') }}
+<table class="log">
+  <tr><th>Time</th><th>Event</th><th>User</th></tr>
+  <tr><td>17 Oct 14:02:10</td><td>LOGIN</td><td>SOKAFOR</td></tr>
+  <tr><td>17 Oct 18:47:22</td><td>EDIT Q3 · channel D-12 level 100 % → 0 %</td><td>SOKAFOR</td></tr>
+  <tr><td>17 Oct 18:47:40</td><td>SAVE SHOW "STARFALL_v7"</td><td>SOKAFOR</td></tr>
+  <tr><td>17 Oct 21:00:02</td><td>PLAYBACK "GALLERY"</td><td>SOKAFOR</td></tr>
+  <tr><td>17 Oct 22:58:30</td><td>PLAYBACK "GALLERY CLOSED"</td><td>SOKAFOR</td></tr>
+  {% for n in [1,2,3,4,5] %}
+  <tr><td>17 Oct {{ CUE_TIMES[n] }}</td><td>STARFALL Q{{ n }} EXECUTED</td><td>SOKAFOR</td></tr>
+  {% endfor %}
+  <tr><td>18 Oct 00:00:05</td><td>PLAYBACK "REVEAL"</td><td>SOKAFOR</td></tr>
+  <tr><td>18 Oct 00:04:12</td><td>PLAYBACK "WORKLIGHTS"</td><td>SOKAFOR</td></tr>
+</table>
+<p class="small mute" style="margin:0">Every line is stamped with the logged-in account. The console does not record whether a cue was started by hand or by a follow timer.</p>
+{{ m.doc_close() }}
+</section>
+
+{# ---------------------------------------------------------------- E8 register #}
+<section>
+{{ m.doc_open('E8', 'East Checkpoint Register', 'Kept by D. Brooks &amp; A. Mehta · 17–18 October') }}
+<table class="log">
+  <tr><th>Time</th><th>Name</th><th>In / Out</th><th>Remarks</th></tr>
+  <tr><td>22:58</td><td>—</td><td>—</td><td>G7 closed to guests. Register opened.</td></tr>
+  <tr><td>23:01</td><td>Last 6 guests</td><td>OUT</td><td>East Wing clear of guests</td></tr>
+  <tr><td>23:02</td><td>S. Okafor</td><td>OUT</td><td>"Break"</td></tr>
+  <tr><td>23:03</td><td>—</td><td>—</td><td>Sweep complete. East Wing EMPTY (G6, G7, corridor, Booth, Loading Dock; Conservation Rm locked)</td></tr>
+  <tr><td>23:05</td><td>Dr E. Marsh</td><td>IN</td><td>Reveal preparations</td></tr>
+  <tr><td>23:27</td><td>P. Natarajan</td><td>IN</td><td>Instrument case</td></tr>
+  <tr><td>23:30</td><td>Dr E. Marsh</td><td>OUT</td><td>To Grand Hall</td></tr>
+  <tr><td>23:31</td><td>S. Okafor</td><td>IN</td><td>Rehearsal</td></tr>
+  <tr><td>23:53</td><td>V. Hale</td><td>IN</td><td></td></tr>
+  <tr><td>23:58</td><td>Dr E. Marsh, J. Aster + 38 guests</td><td>IN</td><td>Midnight Reveal</td></tr>
+  <tr><td>00:03</td><td>—</td><td>—</td><td>LOCKDOWN. Checkpoint closed.</td></tr>
+</table>
+<p class="handwritten small" style="margin:0">No other persons passed. — D.B. / A.M.</p>
+{{ m.doc_close() }}
+
+{# ---------------------------------------------------------------- E9 doors #}
+{{ m.doc_open('E9', 'Door Access &amp; Alarm Report', 'Security system export, 17 Oct 22:00 – 18 Oct 00:30') }}
+<table class="log">
+  <tr><th>Door</th><th>Type</th><th>Events</th></tr>
+  <tr><td>CR-1 Conservation Room</td><td>Badge needed to enter AND to leave</td><td>23:28:40 IN P. NATARAJAN<br>23:56:10 OUT P. NATARAJAN<br>No "door held open" alarms</td></tr>
+  <tr><td>SO-1 Security Office</td><td>Badge in and out</td><td>23:00:04 IN M. IYER<br>23:37:12 IN V. HALE<br>23:51:40 OUT V. HALE</td></tr>
+  <tr><td>D-1 Loading Dock (exterior)</td><td>Alarmed, armed 20:00</td><td>No events</td></tr>
+  <tr><td>E-2 Gallery 6 emergency exit</td><td>Alarmed, armed 20:00</td><td>No events</td></tr>
+  <tr><td>Main Entrance</td><td>Doorman, departures logged</td><td>22:40 two guests left · 23:21 two guests left · no departures after 23:21 · LOCKED 00:03</td></tr>
+  <tr><td>West Terrace doors</td><td>Open to terrace only</td><td>The terrace is walled; it has no exit except back into the Grand Hall</td></tr>
+  <tr><td>Lighting Booth, Gallery 7</td><td>Not on the badge system</td><td>Booth: key lock (key held by S. Okafor). G7 main doors: covered by camera C-3</td></tr>
+</table>
+{{ m.doc_close() }}
+</section>
+
+{# ---------------------------------------------------------------- E10 radio #}
+<section>
+{{ m.doc_open('E10', 'Security Radio Log', 'Automatic recorder, Security Office · BASE = fixed transmitter on the Security Office desk; HANDHELD = portable radio') }}
+<table class="log">
+  <tr><th>Time</th><th>Set</th><th>Speaker</th><th>Message</th></tr>
+  <tr><td>21:02:14</td><td>HANDHELD</td><td>Hale</td><td>"Doors are open. All posts check in."</td></tr>
+  <tr><td>22:25:40</td><td>HANDHELD</td><td>Hale</td><td>"Note: one handling replica missing from the Rotunda touch table. Probably a guest souvenir. Eyes open."</td></tr>
+  <tr><td>22:58:10</td><td>HANDHELD</td><td>Brooks</td><td>"G7 closed to guests."</td></tr>
+  <tr><td>23:03:30</td><td>HANDHELD</td><td>Brooks</td><td>"Sweep complete. East Wing clear."</td></tr>
+  <tr><td>23:41:52</td><td>BASE</td><td>Hale</td><td>"Control to checkpoint, status?"</td></tr>
+  <tr><td>23:42:01</td><td>HANDHELD</td><td>Brooks</td><td>"Checkpoint. All quiet. Rehearsal under way, gallery's dark."</td></tr>
+  <tr><td>23:44:08</td><td>BASE</td><td>Hale</td><td>"Control to all. Rehearsal ends 23:45. Reveal at midnight, positions at 23:55."</td></tr>
+  <tr><td>23:53:20</td><td>HANDHELD</td><td>Hale</td><td>"Control, I'm in the East Wing."</td></tr>
+  <tr><td>00:03:05</td><td>HANDHELD</td><td>Hale</td><td>"Lockdown. Lockdown. Nobody leaves. Seal all exits."</td></tr>
+  <tr><td>00:03:40</td><td>BASE</td><td>Iyer</td><td>"All exits sealed. Calling police."</td></tr>
+</table>
+{{ m.doc_close() }}
+
+{# ---------------------------------------------------------------- E11 CCTV #}
+{{ m.doc_open('E11', 'CCTV Review Summary', 'Reviewed by DC Farah Siddiqui, 02:15') }}
+<p><strong>Camera C-3, East Corridor</strong> (covers the full corridor and every door opening onto it, including Gallery 7's main doors):</p>
+<table class="log">
+  <tr><td>23:05</td><td>Marsh enters G7 by main doors</td></tr>
+  <tr><td>23:28</td><td>Natarajan enters Conservation Room</td></tr>
+  <tr><td>23:30</td><td>Marsh leaves G7 by main doors, walks to checkpoint</td></tr>
+  <tr><td>23:32</td><td>Okafor unlocks Lighting Booth corridor door and enters</td></tr>
+  <tr><td>23:53</td><td>Hale enters G7 by main doors</td></tr>
+  <tr><td>23:56</td><td>Natarajan leaves Conservation Room, enters G7</td></tr>
+  <tr><td>23:58</td><td>Marsh and guests enter G7</td></tr>
+</table>
+<p>No other person appears in the corridor between 23:03 and 23:58. Nobody uses G7's main doors between 23:30 and 23:53.</p>
+<p><strong>Camera C-7, inside Gallery 7:</strong> Marsh alone 23:05–23:30 arranging the cushion and lectern; she does not touch the case. Empty 23:30–23:40.
+<strong>23:40:00–23:45:10: "LOW LIGHT – NO IMAGE".</strong> Empty 23:45:10–23:53. The booth's service door is in C-7's view when the room is lit; it does not move while there is an image.</p>
+{{ m.doc_close() }}
+</section>
+
+{# ---------------------------------------------------------------- E12 photos #}
+<section>
+{{ m.doc_open('E12', 'Contact Sheet: T. Wren, frames 0407–0421', 'Times are as recorded by the camera · frames reproduced as police sketches', 'flow') }}
+<div class="photo-grid">
+  {% for frame, cam, desc in PHOTOS %}
+  <div class="photo">
+    <div class="img">{% if frame == '0412' %}{{ sc.scene('clock') }}{% elif frame in ['0417','0421'] %}{{ sc.scene('terrace') }}{% elif frame == '0415' %}{{ sc.scene('lectern') }}{% elif frame == '0418' %}{{ sc.scene('doorway') }}{% else %}{{ sc.scene('hall') }}{% endif %}</div>
+    <div class="cap"><b>#{{ frame }}</b> · camera time <b>{{ cam }}</b><br>{{ desc }}</div>
+  </div>
+  {% endfor %}
+</div>
+<p class="small mute" style="margin-top:3mm">Frame 0412 is drawn from the photograph exactly as the clock face appears in it.</p>
+{{ m.doc_close() }}
+</section>
+
+{# ---------------------------------------------------------------- E13 touch table #}
+<section>
+{{ m.doc_open('E13', 'Touch-Table Card &amp; Count Sheet', 'Rotunda · placed on the table for guests; counts initialled by L. Ferreira') }}
+<div class="grid-2">
+<div>
+<p class="center" style="font-family:'Cormorant Garamond';font-size:15pt;margin:0 0 2mm">Please touch!</p>
+<p class="small center">Three replicas of the Star, cut to the same shape and size in different materials. Feel the difference.</p>
+<table>
+  <tr><th>Replica</th><th>Material</th><th>Weight</th></tr>
+  {% for k, mat, ct in REPLICAS %}<tr><td class="mono">{{ k }}</td><td>{{ mat }}</td><td class="mono">{{ '%.2f' % ct }} ct</td></tr>{% endfor %}
+  <tr><td class="mono">★</td><td><em>The Star of Aster (in Gallery 7)</em></td><td class="mono">41.30 ct</td></tr>
+</table>
+<p class="small">Gem weights are measured in carats. <strong>1 carat (ct) = 0.2 grams.</strong></p>
+</div>
+<div>
+<table class="log">
+  <tr><th>Count</th><th>A</th><th>B</th><th>C</th><th>Init.</th></tr>
+  <tr><td>21:00</td><td>✓</td><td>✓</td><td>✓</td><td>LF</td></tr>
+  <tr><td>21:30</td><td>✓</td><td>✓</td><td>✓</td><td>LF</td></tr>
+  <tr><td>22:00</td><td>✓</td><td>✓</td><td>✓</td><td>LF</td></tr>
+  <tr><td>22:20</td><td>✓</td><td style="color:#7B2F2B">✗</td><td>✓</td><td>LF</td></tr>
+  <tr><td>22:30</td><td>✓</td><td style="color:#7B2F2B">✗</td><td>✓</td><td>LF</td></tr>
+  <tr><td>23:00</td><td>✓</td><td style="color:#7B2F2B">✗</td><td>✓</td><td>LF · table closed</td></tr>
+</table>
+<p class="handwritten small">22:20 — B missing! Told V.H. — L.F.</p>
+</div>
+</div>
+{{ m.doc_close() }}
+
+{# ---------------------------------------------------------------- E14 torn letter #}
+{{ m.doc_open('E14', 'Torn Letter: Eight Fragments', 'Recovered from the waste bin in the Lighting Booth, 00:52 · handwritten in ink · fragments numbered by police in the order they were picked up', 'flow') }}
+<div class="fragments">
+  {% for f in FRAGMENTS %}
+  <div class="fragment"><span class="no">FRAGMENT {{ f.num }}</span>{{ f.text }}<span class="corner">{{ f.letter }}</span></div>
+  {% endfor %}
+</div>
+<p class="small mute" style="margin-top:3mm">Each fragment carries one ink letter in its corner, as if the page had once been marked. Words that were torn in half are printed exactly as they appear on each piece.</p>
+{{ m.doc_close() }}
+</section>
+
+{# ---------------------------------------------------------------- E15 notebook #}
+<section>
+{{ m.doc_open('E15', 'Notebook of Samuel Okafor (page 31)', 'Found in his tool bag during the search, 00:47 · black ink, squared paper') }}
+<div style="background-image:linear-gradient(#E3DAC5 .5pt,transparent .5pt),linear-gradient(90deg,#E3DAC5 .5pt,transparent .5pt);background-size:5mm 5mm;padding:5mm;border:.6pt solid #CFC4AC">
+<p class="handwritten" style="margin:0 0 3mm">STARFALL v7, final notes</p>
+<p class="handwritten" style="font-size:1.05em;margin:0 0 1mm">· Q1 GO on the toast. Q2–Q4 follow (45 / 45 / 90). Q5 GO.</p>
+<p class="handwritten" style="font-size:1.05em;margin:0 0 1mm">· F14 lamp dead? Leave unpatched. Lens tube OK.</p>
+<p class="handwritten" style="font-size:1.05em;margin:0 0 5mm">· Gaffer tape, gloves, small hex key.</p>
+<p class="handwritten" style="font-size:.95em;margin:0 0 1mm">(key = the cue that puts out the Star)</p>
+<p class="mono" style="font-size:11pt;letter-spacing:.12em;line-height:1.7;margin:0;color:#1F232A">{{ CIPHERTEXT }}</p>
+</div>
+{{ m.doc_close() }}
+
+{# ---------------------------------------------------------------- E16 emails #}
+{{ m.doc_open('E16', 'Correspondence: Starfall', 'Printed from Dr Marsh\'s museum email account') }}
+<div class="typed">
+<p><strong>From:</strong> Dr Eleanor Marsh &nbsp; <strong>To:</strong> Samuel Okafor<br><strong>Date:</strong> Fri 9 Oct 2026, 11:20 &nbsp; <strong>Subject:</strong> Starfall: approved</p>
+<p>Samuel, the plan is lovely and I approve it with one condition, which is not negotiable: the Star remains lit throughout. Its own downlight must never go out. The whole point is that it should look like the last star left in the sky. E.</p>
+<hr class="rule">
+<p><strong>From:</strong> Samuel Okafor &nbsp; <strong>To:</strong> Dr Eleanor Marsh<br><strong>Date:</strong> Sat 17 Oct 2026, 16:10 &nbsp; <strong>Subject:</strong> One last run?</p>
+<p>Eleanor, could I have a full run of Starfall at 23:40 tonight, while the guests are at your toast? The gallery will be empty, which is perfect for a clean test. Five minutes, no more. S.</p>
+<hr class="rule">
+<p><strong>From:</strong> Dr Eleanor Marsh &nbsp; <strong>To:</strong> Samuel Okafor<br><strong>Date:</strong> Sat 17 Oct 2026, 16:32 &nbsp; <strong>Subject:</strong> Re: One last run?</p>
+<p>Fine, five minutes. And the Star stays lit. E.</p>
+</div>
+{{ m.doc_close() }}
+</section>
+
+{# ---------------------------------------------------------------- E17 provenance #}
+<section>
+{{ m.doc_open('E17', 'Exhibition Label: The Star of Aster', 'Wall text, Gallery 7') }}
+<p style="font-family:'Cormorant Garamond';font-size:18pt;margin:0">The Star of Aster</p>
+<p class="mono small">Pale blue diamond · 41.30 carats · cut 1958</p>
+<p>Found as a rough stone in 1957 and cut the following year in Antwerp by the master lapidary <strong>Tobias Lund</strong>, whose small
+workshop on the Vestingstraat was famous for its patience. Lund is said to have spent eleven months on the stone and called it
+"my star".</p>
+<p>The Star was acquired by the industrialist <strong>Cornelius Aster</strong> in <strong>1961</strong>, <em>in settlement of a debt</em>.
+Lund disputed the debt for the rest of his life; he died in 1979. The stone has remained in the Aster family's private collection
+ever since and has not been publicly exhibited until tonight.</p>
+<p class="small mute">Lent by the Aster Family.</p>
+{{ m.doc_close() }}
+
+{# ---------------------------------------------------------------- E18 bank #}
+{{ m.doc_open('E18', 'Letter: Halberd Private Bank', 'Found in Julian Aster\'s jacket during the search · dated 2 October 2026') }}
+<div class="letter small">
+<p>Dear Mr Aster,</p>
+<p>Further to our meeting, we confirm that the family's loan facility of 4.8 million falls due for repayment on <strong>30 November 2026</strong>.
+We note the agreed private sale of the Star of Aster at 6.5 million, completing on 19 October, and we expect repayment in full from the proceeds.</p>
+<p>For completeness: the Star is insured against theft for 6.2 million. Please be aware that any insurance claim would be subject to investigation
+and, in our experience, settlement typically takes six to nine months.</p>
+<p>Yours sincerely,<br>R. Okonkwo-Hart, Private Client Director</p>
+</div>
+{{ m.doc_close() }}
+</section>
+
+{# ---------------------------------------------------------------- E19 certificate #}
+<section>
+{{ m.doc_open('E19', 'Verification Record', 'P. Natarajan, Gemologist · countersigned V. Hale') }}
+<table class="facts">
+  <tr><td>Part 1 · Arrival</td><td>Saturday 17 October 2026, Conservation Room. Examined 19:31–19:41.</td></tr>
+  <tr><td>Weight</td><td>41.30 ct (8.26 g)</td></tr>
+  <tr><td>Thermal test</td><td>DIAMOND</td></tr>
+  <tr><td>Electrical test</td><td>Consistent with natural blue diamond</td></tr>
+  <tr><td>Result</td><td><strong>Genuine. The Star of Aster.</strong> Signed 19:41 · P.N. / V.H.</td></tr>
+  <tr><td>Part 2 · Midnight Reveal</td><td>Sunday 18 October 2026, Gallery 7. Stone lifted 00:00:41.</td></tr>
+  <tr><td>Thermal test</td><td><strong>SIMULANT</strong> (00:01:30)</td></tr>
+  <tr><td>Observation</td><td>High lustre, warm to the touch, no blue body colour under the loupe. Cut matches the Star's shape. <strong>Lead-glass type simulant.</strong></td></tr>
+  <tr><td>Result</td><td><strong>NOT the Star of Aster.</strong> Announced 00:02 · P.N.</td></tr>
+</table>
+{{ m.doc_close() }}
+
+{# ---------------------------------------------------------------- E20 search #}
+{{ m.doc_open('E20', 'Search Record', 'Major Crimes Unit · 00:40 – 01:30') }}
+<table>
+  <tr><th>Searched</th><th>Items of note</th></tr>
+  <tr><td>Dr E. Marsh</td><td>Key K-1 on a ribbon; reading glasses; toast notes.</td></tr>
+  <tr><td>V. Hale</td><td>Handheld radio; keys; phone.</td></tr>
+  <tr><td>P. Natarajan</td><td>Instrument case: thermal tester, loupe, UV torch, scales. Reference set of 12 simulant stones, 0.50–2.10 ct, sealed case, all present.</td></tr>
+  <tr><td>J. Aster</td><td>Phone; wallet; car key; letter from Halberd Private Bank (E18).</td></tr>
+  <tr><td>S. Okafor</td><td>Tool bag: multi-tool, hex keys, cotton gloves, gaffer tape, torch, <strong>notebook (E15)</strong>. Lighting Booth key.</td></tr>
+  <tr><td>Lighting Booth</td><td>Waste bin: <strong>torn letter (E14)</strong>. Console, desk and cupboards searched. Fixtures on the projection bar inspected from the floor only: opening them needs the designer's tools and a safety isolation of the power.</td></tr>
+  <tr><td>Gallery 7</td><td>The fake stone, taken from the cushion into evidence. Cushion, plinth and floor searched.</td></tr>
+  <tr><td>Conservation Room, Security Office</td><td>Searched. Nothing of note.</td></tr>
+</table>
+<p class="small" style="margin:0"><strong>Result:</strong> The Star of Aster was not found on any person or in any area searched. Nobody has left the building since the lockdown at 00:03 (E9).</p>
+{{ m.doc_close() }}
+</section>

@@ -1,0 +1,16 @@
+{% extends '_base.html.j2' %}
+{% block css %}.wrap{position:absolute;inset:120px 100px 110px;display:flex;flex-direction:column;justify-content:space-between}
+.light .d{color:#0E1726}.light .t{color:#1F232A}.light .k{color:#B08F55}
+.num{font-family:'IBM Plex Mono';font-size:20px;color:#CBB385;letter-spacing:.2em}
+.doc{background:#F4EEE1;border:1px solid #CFC4AC;padding:34px 38px;font-size:32px;line-height:1.45;color:#1F232A}
+.doc .tag{font-family:'IBM Plex Mono';font-size:18px;color:#7B2F2B;border:1.5px solid #7B2F2B;padding:4px 10px;letter-spacing:.14em;display:inline-block;margin-bottom:18px}
+{% endblock %}
+{% block body %}<div class="{{ 'light' if light else '' }}" style="position:absolute;inset:0;background:{{ '#FBF8F1' if light else '#0E1726' }}"><div class="frame"></div>
+<div class="wrap">
+  <div style="display:flex;justify-content:space-between"><span class="k">{{ kicker }}</span><span class="num">{{ n }} / {{ total }}</span></div>
+  <div>{% if headline %}<div class="d" style="font-size:{{ hsize|default(78) }}px">{{ headline }}</div>{% endif %}
+  {% if doc %}<div class="doc" style="margin-top:40px"><span class="tag">{{ doc_tag }}</span><br>{{ doc }}</div>{% endif %}
+  {% if body %}<div class="t" style="font-size:36px;margin-top:40px">{{ body }}</div>{% endif %}
+  {% if logo %}<div style="text-align:center">{{ m.logo_mark(220) }}<div class="wm" style="margin-top:40px;font-size:44px">MYSTERY<span class="gold">BOX</span></div></div>{% endif %}</div>
+  <div class="k" style="font-size:18px;text-align:right">{{ 'Swipe →' if n < total else 'MYSTERYBOX · Every case has a secret' }}</div>
+</div></div>{% endblock %}

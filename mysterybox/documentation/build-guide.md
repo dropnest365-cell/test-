@@ -42,3 +42,9 @@ e.g. `col_` (all Collector files), `solution`, `free_sample`, `brand_guide`.
 3. Encode every fact in `case_data.py` with assertions **before** writing prose.
 4. Add the documents to `DOCS` in `tools/build.py` and the manifest in `tools/validate.py`.
 5. Copy `quality-assurance/product-validation-checklist.md` and work through it.
+
+## Playtest kit
+`python3 tools/build.py --playtest && python3 tools/package.py` builds the Standard edition stamped
+"PLAYTEST COPY · NOT FOR SALE" (version `1.0-playtest`) plus a tester feedback form into `playtest/`,
+and zips it as `dist/MYSTERYBOX_MidnightMuseum_PLAYTEST.zip`. Sale files are never overwritten.
+Hand testers the ZIP and follow `quality-assurance/playtest-protocol.md`.

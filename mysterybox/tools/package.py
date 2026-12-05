@@ -27,6 +27,12 @@ packs = {
     ],
     "MYSTERYBOX_Free_Sample_Case_Zero.zip": [(ROOT / "marketing/free-sample", "*.pdf", "")],
 }
+if (ROOT / "playtest").exists():  # built by: python3 tools/build.py --playtest
+    packs["MYSTERYBOX_MidnightMuseum_PLAYTEST.zip"] = [
+        (ROOT / "playtest", "*.pdf", ""),
+        (ROOT / "playtest/SOLUTION - open only after your accusation", "*.pdf",
+         "SOLUTION - open only after your accusation/"),
+    ]
 for name, parts in packs.items():
     with zipfile.ZipFile(DIST / name, "w", zipfile.ZIP_DEFLATED) as z:
         n = 0

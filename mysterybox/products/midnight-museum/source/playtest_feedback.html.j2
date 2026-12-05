@@ -1,0 +1,47 @@
+{% extends 'base.html.j2' %}
+{% import 'macros.j2' as m %}
+{% block body %}
+<section style="text-align:center">
+  {{ m.logo_mark(40) }}
+  <span class="kicker">Playtest · The Midnight Museum Mystery · v{{ version }}</span>
+  <h1 style="margin-bottom:2mm">Tester Feedback Form</h1>
+  <p class="small">Thank you for testing! Please be blunt. Confusing bits are exactly what we need to find.<br>
+  Fill in <strong>Part 1 while you play</strong> and <strong>Part 2 after you've read the solution</strong>.</p>
+</section>
+<table class="facts">
+<tr><td>Names / initials</td><td></td></tr>
+<tr><td>Players in group</td><td>&nbsp;</td></tr>
+<tr><td>Version used</td><td>&#9744; A4 print &nbsp; &#9744; Letter print &nbsp; &#9744; Screen (phone / tablet / laptop)</td></tr>
+<tr><td>Do you play puzzles often?</td><td>&#9744; Never &nbsp; &#9744; Sometimes &nbsp; &#9744; A lot</td></tr>
+</table>
+
+<h2>Part 1 · While you play</h2>
+<table>
+<tr><th style="width:24%">Moment</th><th style="width:20%">Clock time</th><th>Hints used (tier 1/2/3)</th><th>Wrong codes tried</th></tr>
+<tr><td>Started reading</td><td></td><td>—</td><td>—</td></tr>
+{% for i in range(1,7) %}<tr><td>Puzzle {{ i }} CONFIRMED</td><td></td><td></td><td></td></tr>
+{% endfor %}<tr><td>Accusation signed</td><td></td><td>—</td><td>—</td></tr>
+</table>
+<p class="small">Anything that confused you, slowed you down or felt unfair? Note the page or exhibit:</p>
+{{ m.lines(5) }}
+
+<h2 style="break-before:page">Part 2 · After the solution</h2>
+<table class="facts">
+<tr><td>Did you name the right culprit?</td><td>&#9744; Yes &nbsp; &#9744; No &nbsp; &#9744; Partly</td></tr>
+<tr><td>Your score (out of 10)</td><td></td></tr>
+<tr><td>How fun was it? (1–5)</td><td>&#9744; 1 &nbsp; &#9744; 2 &nbsp; &#9744; 3 &nbsp; &#9744; 4 &nbsp; &#9744; 5</td></tr>
+<tr><td>How fair did the solution feel? (1–5)</td><td>&#9744; 1 &nbsp; &#9744; 2 &nbsp; &#9744; 3 &nbsp; &#9744; 4 &nbsp; &#9744; 5</td></tr>
+<tr><td>Difficulty</td><td>&#9744; Too easy &nbsp; &#9744; About right &nbsp; &#9744; Too hard</td></tr>
+<tr><td>Length</td><td>&#9744; Too short &nbsp; &#9744; About right &nbsp; &#9744; Too long</td></tr>
+</table>
+<p><strong>Did anything in the case contradict itself?</strong> (a time, name, fact or clue that didn't add up)</p>
+{{ m.lines(4) }}
+<p><strong>Favourite moment or puzzle?</strong></p>
+{{ m.lines(2) }}
+<p><strong>Least favourite, and why?</strong></p>
+{{ m.lines(3) }}
+<p><strong>Would you pay for a case like this?</strong> &#9744; Yes &nbsp; &#9744; Maybe &nbsp; &#9744; No &nbsp;&nbsp; A fair price would be: ____________</p>
+<p><strong>Anything else?</strong></p>
+{{ m.lines(3) }}
+<div class="callout"><p class="small" style="margin:0">Your answers are used only to improve this case. We will not quote you publicly without asking first. Please don't share the case or its solution with anyone else.</p></div>
+{% endblock %}

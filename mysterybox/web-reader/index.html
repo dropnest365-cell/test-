@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Midnight Museum Playtest</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: hushed, after-hours museum; a case file handed over under a desk lamp
+   IDEA: an evidence box — tabbed folders, pages laid out on a dark desk
+   PICTURE: the case pages themselves, large, one under another
+   COLOUR and TYPE: midnight navy desk, ivory paper, muted gold; Cormorant titles, Source Serif text
+   LAYOUT: header with tabs, one reading column; ledger checker beside it on wide screens */
+:root{color-scheme:dark;--bg:#0E1726;--desk:#16233A;--ink:#F4EEE1;--mute:#B9B2A2;--gold:#CBB385;--gold2:#B08F55;--red:#C9675F;--ok:#9FC39A}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(ellipse at 50% -10%,#1d2e4b 0,var(--bg) 60%) fixed;color:var(--ink);font:16px/1.55 "Source Serif 4",Georgia,serif;overflow-x:clip}
+header{padding:28px max(5vw,16px) 0;max-width:1240px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.brand svg{flex:none}
+h1{font:600 clamp(32px,5vw,48px)/1.05 "Cormorant Garamond",Georgia,serif;margin:6px 0 4px;text-wrap:balance}
+.sub{color:var(--mute);margin:0 0 18px;max-width:62ch}
+.stamp{display:inline-block;border:1.5px solid var(--red);color:var(--red);padding:2px 10px;font-size:13px;transform:rotate(-2deg);border-radius:3px}
+nav{display:flex;gap:6px;flex-wrap:wrap;border-bottom:1px solid #2d3d58}
+nav button{font:600 16px "Source Serif 4",serif;color:var(--mute);background:transparent;border:1px solid transparent;border-bottom:0;padding:10px 16px;min-height:44px;border-radius:6px 6px 0 0;cursor:pointer}
+nav button[aria-selected=true]{color:var(--ink);background:var(--desk);border-color:#2d3d58}
+nav button.sol[aria-selected=true]{color:#f2c9c4}
+nav button:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+main{max-width:1240px;margin:0 auto;padding:24px max(5vw,16px) 80px;display:grid;grid-template-columns:minmax(0,1fr);gap:28px}
+@media(min-width:1000px){main.withside{grid-template-columns:minmax(0,1fr) 320px}}
+.pages{display:flex;flex-direction:column;align-items:center;gap:18px}
+.pg{position:relative;width:100%;max-width:560px;background:#FBF8F1;border-radius:2px;box-shadow:0 1px 0 #fff3 inset,0 18px 40px -12px #000a,0 2px 6px #0006}
+.pg.a4{max-width:720px}
+.pg img{display:block;width:100%;height:auto}
+.pg .n{position:absolute;right:-8px;top:10px;transform:translateX(100%);color:var(--mute);font-size:13px}
+@media(max-width:700px){.pg .n{position:static;transform:none;display:block;text-align:center;padding:4px 0;background:var(--desk)}}
+aside{align-self:start}
+@media(min-width:1000px){aside{position:sticky;top:20px}}
+.card{background:var(--desk);border:1px solid #2d3d58;border-radius:8px;padding:18px}
+.card h2{font:600 26px/1.1 "Cormorant Garamond",serif;margin:0 0 6px;color:var(--gold)}
+.card p{margin:0 0 12px;color:var(--mute);font-size:15px}
+.row{display:flex;gap:8px}
+input{font:600 22px/1 ui-monospace,monospace;letter-spacing:.3em;width:100%;padding:10px 12px;min-height:48px;border-radius:6px;border:1px solid #3a4b68;background:#0E1726;color:var(--ink);text-align:center}
+.btn{font:600 16px "Source Serif 4",serif;padding:10px 16px;min-height:44px;border-radius:6px;border:1px solid var(--gold2);background:var(--gold2);color:#0E1726;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--gold)}
+#res{margin-top:12px;font-size:15px;min-height:3em}
+#res.ok{color:var(--ok)}#res.no{color:#E8B47A}#res.bad{color:var(--red)}
+ol.found{padding-left:1.3em;margin:12px 0 0;color:var(--mute);font-size:15px}
+.jump{display:flex;gap:8px;align-items:center;margin-top:16px;color:var(--mute);font-size:15px}
+.jump input{font-size:16px;letter-spacing:0;width:5em;min-height:44px}
+.gate{max-width:560px;margin:40px auto;text-align:center}
+.gate h2{font:600 36px/1.05 "Cormorant Garamond",serif;margin:0 0 10px}
+.gate p{color:var(--mute)}
+.gate .row{justify-content:center;flex-wrap:wrap;margin-top:18px}
+footer{color:var(--mute);font-size:13px;text-align:center;padding:0 16px 40px}
+</style></head><body>
+<header>
+  <div class="brand">
+    <svg width="44" height="44" viewBox="0 0 64 64" aria-hidden="true"><rect x="10" y="20" width="44" height="36" fill="none" stroke="#CBB385" stroke-width="2.5"/><path d="M6 20h52M14 12h36l4 8H10z" fill="none" stroke="#CBB385" stroke-width="2.5"/><path d="M32 30l7 7-7 9-7-9z" fill="#B08F55"/></svg>
+    <div><span style="font:600 18px 'Cormorant Garamond',serif;letter-spacing:.2em">MYSTERYBOX</span> <span class="stamp">Playtest copy · not for sale</span></div>
+  </div>
+  <h1>The Midnight Museum Mystery</h1>
+  <p class="sub">Case File 001. A 41.30-carat diamond is revealed as a fake at midnight. Five suspects, twenty exhibits, six puzzles. Read Start Here, work the Case File, then fill in the feedback form.</p>
+  <nav role="tablist" id="tabs"></nav>
+</header>
+<main id="main"><div class="pages" id="pages"></div><aside id="side"></aside></main>
+<footer>Playtest version 1.0-playtest · Screen edition pages · Please don't share the case or its solution.</footer>
+<script>
+{
+const DOCS=[
+ {id:"start",label:"Start here",n:2},
+ {id:"case",label:"Case file",n:75,side:true},
+ {id:"form",label:"Feedback form",n:2,a4:true},
+ {id:"sol",label:"Solution",n:18,gate:true}];
+const LEDGER={"4217": "CONFIRMED. Puzzle 1 is solved. You have the exact second the Star left its plinth. Write it on your worksheet; Puzzles 2 and 5 depend on it.", "4143": "CONFIRMED. Puzzle 2 is solved. You know when the case was unlocked, and how few cues needed a human hand.", "4312": "CONFIRMED. Puzzle 3 is solved. Correct every photograph by the same amount and see who the camera really saw.", "6381": "CONFIRMED. Puzzle 4 is solved. Read the letter again, slowly. Who is Samuel's grandfather, and what did he make?", "4225": "CONFIRMED. Puzzle 5 is solved. You know which replica sits on the plinth. Who was near the touch table when it vanished?", "1403": "CONFIRMED. Puzzle 6 is solved. You know where the Star is sleeping. Complete your accusation.", "4219": "NOT QUITE. That is the moment the new weight settled. When did the plinth first read zero?", "4218": "NOT QUITE. That is the second zero reading. When did the first one appear?", "4000": "NOT QUITE. Heartbeats only confirm the weight at that moment. Look for a change between heartbeats.", "0041": "NOT QUITE. At midnight the case was disarmed and the stone lifted in front of the guests. Look earlier.", "4043": "NOT QUITE. Cue 1 darkens the room but leaves D-12 at 100 %. Which cue sets D-12 to 0 %?", "4145": "NOT QUITE. Cue 5 is the end of the show. Which cue returns D-12 to 100 %?", "4041": "NOT QUITE. Check the follow times. Each follow cue starts after the previous cue, not after Cue 1.", "4345": "NOT QUITE. The case was locked again before the show ended. Check Cue 4.", "5512": "NOT QUITE. That is the camera's time. Subtract the error to get the real time.", "4712": "NOT QUITE. Use frame 0421, the second photograph of Julian Aster.", "4012": "NOT QUITE. That is the first terrace photograph. Use frame 0421.", "4324": "NOT QUITE. The clock face shows the hour hand just past 11. Read the minute hand carefully.", "1381": "NOT QUITE. Put the fragments in the order the sentences run; words broken at the tears must join.", "8136": "NOT QUITE. You may have the letter backwards. The date comes first.", "3655": "NOT QUITE. Replica A weighs 7.31 g: too light. The alarm would have sounded.", "6810": "NOT QUITE. Replica C weighs 13.62 g: far too heavy. The alarm would have sounded.", "4130": "NOT QUITE. 41.30 ct is the Star itself. Which replica matches the new weight?", "0845": "NOT QUITE. Right weight, wrong unit. Convert grams to carats and enter the carats.", "1303": "NOT QUITE. Fixture 13 is the Queen. Who is the Swan?", "1003": "NOT QUITE. Fixture 10 is the Lyre. Who is the Swan?", "0903": "NOT QUITE. Fixture 9 is the Hunter. Who is the Swan?", "1401": "NOT QUITE. Right fixture. Now add the shift you used to decode the note."};
+const tabs=document.getElementById("tabs"),pages=document.getElementById("pages"),side=document.getElementById("side"),main=document.getElementById("main");
+let unlocked=false;try{unlocked=sessionStorage.getItem("mm-sol")==="1"}catch(e){}
+const found=new Set();try{(JSON.parse(localStorage.getItem("mm-found")||"[]")).forEach(c=>found.add(c))}catch(e){}
+tabs.innerHTML=DOCS.map(d=>`<button role="tab" id="t-${d.id}" class="${d.gate?"sol":""}" aria-selected="false">${d.label}</button>`).join("");
+DOCS.forEach(d=>document.getElementById("t-"+d.id).addEventListener("click",()=>{location.hash=d.id}));
+function pad(i){return String(i).padStart(2,"0")}
+function renderPages(d){
+  pages.innerHTML=Array.from({length:d.n},(_,k)=>`<div class="pg${d.a4?" a4":""}" id="p${k+1}"><img loading="${k<2?"eager":"lazy"}" src="p/${d.id}-${pad(k+1)}.webp" alt="${d.label}, page ${k+1} of ${d.n}" width="${d.a4?662:692}" height="${d.a4?936:1228}"><span class="n">${k+1}</span></div>`).join("");
+}
+function renderGate(){
+  pages.innerHTML=`<div class="gate"><svg width="70" height="70" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="28" fill="none" stroke="#C9675F" stroke-width="2.5"/><path d="M32 16v22M32 46v3" stroke="#C9675F" stroke-width="4" stroke-linecap="round"/></svg>
+  <h2>Stop, investigator.</h2><p>The Solution Guide starts with hints, then names the thief. Open it only if you're stuck, or once you've signed your accusation.</p>
+  <div class="row"><button class="btn" id="open">I've signed my accusation, open it</button><button class="btn ghost" id="back">Back to the case</button></div></div>`;
+  document.getElementById("open").addEventListener("click",()=>{unlocked=true;try{sessionStorage.setItem("mm-sol","1")}catch(e){};show("sol")});
+  document.getElementById("back").addEventListener("click",()=>{location.hash="case"});
+}
+function renderSide(){
+  side.innerHTML=`<div class="card"><h2>Confirmation Ledger</h2><p>Type a 4-digit puzzle code to check it, same as the ledger at the back of the case file.</p>
+  <form class="row" id="f"><input id="code" inputmode="numeric" maxlength="4" autocomplete="off" aria-label="4-digit code" placeholder="0000"><button class="btn">Check</button></form>
+  <div id="res" aria-live="polite"></div><ol class="found" id="found"></ol>
+  <div class="jump"><label for="pj">Go to page</label><input id="pj" type="number" min="1" max="75" inputmode="numeric"><button class="btn ghost" id="go">Go</button></div></div>`;
+  const res=document.getElementById("res"),code=document.getElementById("code");
+  const list=()=>{document.getElementById("found").innerHTML=[...found].sort((a,b)=>LEDGER[a].match(/Puzzle (\d)/)[1]-LEDGER[b].match(/Puzzle (\d)/)[1]).map(c=>`<li>${LEDGER[c].match(/Puzzle \d/)[0]}: <strong>${c}</strong></li>`).join("")};
+  list();
+  document.getElementById("f").addEventListener("submit",e=>{e.preventDefault();const c=code.value.replace(/\D/g,"");
+    if(c.length!==4){res.className="bad";res.textContent="Codes are exactly four digits.";return}
+    const m=LEDGER[c];
+    if(!m){res.className="bad";res.textContent=c+": not in the ledger. Check your working and try again.";return}
+    res.className=m.startsWith("CONFIRMED")?"ok":"no";res.textContent=c+": "+m;
+    if(m.startsWith("CONFIRMED")){found.add(c);try{localStorage.setItem("mm-found",JSON.stringify([...found]))}catch(e){};list()}});
+  document.getElementById("go").addEventListener("click",()=>{const n=+document.getElementById("pj").value;const el=document.getElementById("p"+n);if(el)el.scrollIntoView({behavior:"smooth"})});
+}
+function show(id){
+  const d=DOCS.find(x=>x.id===id)||DOCS[0];
+  DOCS.forEach(x=>document.getElementById("t-"+x.id).setAttribute("aria-selected",String(x.id===d.id)));
+  main.classList.toggle("withside",!!d.side);
+  if(d.gate&&!unlocked)renderGate();else renderPages(d);
+  if(d.side)renderSide();else side.innerHTML="";
+  window.scrollTo(0,0);
+}
+const route=()=>show(location.hash.slice(1)||"start");
+addEventListener("hashchange",route);route();
+}
+</script></body></html>

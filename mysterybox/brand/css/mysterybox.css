@@ -179,5 +179,7 @@ figcaption{font-family:var(--mono);font-size:7.4pt;color:var(--mute);margin-top:
 .card{width:63mm;height:88mm;border:.3pt dashed #9a9a9a;padding:4mm;position:relative;overflow:hidden;break-inside:avoid}
 .opener + .suspect{break-before:auto;margin-top:8mm}
 td.mono,table.log td:first-child{white-space:nowrap}
+table.log td[colspan]{white-space:normal}
 .portrait small{white-space:nowrap}
 .doc + .doc{margin-top:0}
+.files td:first-child strong{overflow-wrap:anywhere}

@@ -1,0 +1,14 @@
+{% import 'macros.j2' as m %}<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+{{ fonts_css }}
+*{box-sizing:border-box;margin:0}
+html,body{width:{{ W }}px;height:{{ H }}px;overflow:hidden}
+body{font-family:'Source Serif 4';color:#1F232A;background:{{ bg|default('#0E1726') }}}
+.frame{position:absolute;inset:36px;border:1.5px solid rgba(176,143,85,.6)}
+.frame2{position:absolute;inset:44px;border:.8px solid rgba(176,143,85,.3)}
+.k{font-family:'IBM Plex Mono';letter-spacing:.3em;text-transform:uppercase;color:#CBB385;font-size:22px}
+.d{font-family:'Cormorant Garamond';font-weight:500;color:#F4EEE1;line-height:1.05}
+.t{color:#E9E0CB;line-height:1.45}
+.gold{color:#B08F55}
+.wm{font-family:'Cormorant Garamond';font-weight:600;letter-spacing:.32em;color:#F4EEE1;font-size:26px}
+{% block css %}{% endblock %}
+</style></head><body>{% block body %}{% endblock %}</body></html>

@@ -1,0 +1,8 @@
+{% extends '_base.html.j2' %}
+{% block css %}.stage{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,#1D2C47 0%,#0E1726 70%)}
+.pg{position:absolute;box-shadow:0 30px 60px rgba(0,0,0,.55),0 4px 10px rgba(0,0,0,.4)}
+.cap{position:absolute;left:0;right:0;text-align:center}{% endblock %}
+{% block body %}<div class="stage"></div>
+{% for p in pages %}<img class="pg" src="{{ p.src }}" style="left:{{ p.x }}px;top:{{ p.y }}px;width:{{ p.w }}px;transform:rotate({{ p.r|default(0) }}deg)">{% endfor %}
+{% if headline %}<div class="cap" style="bottom:{{ cap_bottom|default(60) }}px"><div class="d" style="font-size:{{ hsize|default(54) }}px">{{ headline }}</div><div class="k" style="font-size:18px;margin-top:14px">{{ sub }}</div></div>{% endif %}
+{% endblock %}

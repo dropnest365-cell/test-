@@ -1,0 +1,74 @@
+{% extends 'base.html.j2' %}
+{% import 'macros.j2' as m %}
+{% block body %}
+<section class="cover">
+  <div><div class="brandline">MYSTERY<span style="color:#B08F55">BOX</span></div><div class="casenum center">FREE SAMPLE · CASE ZERO</div></div>
+  <div style="display:flex;flex-direction:column;align-items:center">
+    {{ m.logo_mark(110) }}
+    <h1 style="margin-top:12mm"><span class="the">Case Zero</span>The Curator's<br>Key</h1>
+    <div class="sub">A ten-minute mystery from the Whitlock Museum.<br>One question. Four clues. One answer.</div>
+    <div class="edition">Free sample · Share freely</div>
+  </div>
+  <div class="meta"><span>1+ investigators</span><span>10 minutes</span><span>Ages 10+</span></div>
+</section>
+
+<section>
+<span class="kicker">Case Zero · The Whitlock Museum · Monday 12 October 2026</span>
+<h1>The Curator's Key</h1>
+<p class="lede">Five days before the most important night of her career, Dr Eleanor Marsh has lost a key.</p>
+<p class="dropcap">The brass key to the glass cabinet in Dr Marsh's office, Room 204, lives in her desk drawer. At five o'clock on Monday afternoon she opened the drawer and found it empty.
+Half an hour later the key turned up in the lost-property tray in the corridor outside the Archive, wrapped in a sheet of white tissue paper. Nothing was missing from the cabinet.</p>
+<p>Three colleagues visited her office that afternoon while she was in and out. Each of them signed the visitor book by the door. One of them borrowed the key without asking. Who?</p>
+<h3>The three visitors</h3>
+<table class="facts">
+<tr><td>Felix Grant</td><td>Museum intern, 22. Brought Dr Marsh the gala guest list.</td></tr>
+<tr><td>Kabir Sethi</td><td>Exhibition designer, 41. Came to discuss the label for the Star of Aster.</td></tr>
+<tr><td>Odette Lamb</td><td>Archivist, 56. Came to return a borrowed book. Works in the Archive, next to the lost-property tray.</td></tr>
+</table>
+<div class="callout dark"><h4>Rules of fair play</h4><p style="margin:0">Dr Marsh and the facilities team tell the truth. The visitor book is signed using the corridor clock, which is on the museum's network time and is correct.</p></div>
+</section>
+
+<section style="break-before:page">
+<span class="kicker">The evidence</span>
+{{ m.doc_open('Clue 1', 'Visitor Book, Room 204', 'Monday 12 October 2026 · times from the corridor clock') }}
+<table class="log"><tr><th>Name</th><th>In</th><th>Out</th></tr>
+<tr><td>Felix Grant</td><td>16:05</td><td>16:15</td></tr>
+<tr><td>Kabir Sethi</td><td>16:35</td><td>16:42</td></tr>
+<tr><td>Odette Lamb</td><td>16:50</td><td>16:56</td></tr></table>
+{{ m.doc_close() }}
+{{ m.doc_open('Clue 2', 'Note from Dr Eleanor Marsh', 'Handwritten, 17:40') }}
+<p class="handwritten">I took my reading glasses out of that drawer when the clock on my office wall said exactly half past four, and the key was definitely there. Then I went straight to the board meeting downstairs. I came back when the museum bell rang five o'clock, and the key was gone. — E.M.</p>
+{{ m.doc_close() }}
+{{ m.doc_open('Clue 3', 'Facilities Ticket #2291', 'Opened Friday 9 October 2026') }}
+<p class="typed">ROOM 204 (Dr Marsh). Wall clock running 15 MINUTES SLOW. Battery fault. Replacement booked for Thursday 15 October. Other clocks in the corridor are network-synced and correct.</p>
+{{ m.doc_close() }}
+{{ m.doc_open('Clue 4', 'Lost-Property Tray, Archive Corridor', 'Found 17:30 by Dr Marsh') }}
+<p>The key was wrapped in a sheet of <strong>acid-free tissue paper</strong>, the kind used for storing old documents. The Archive is the only department that keeps it.</p>
+{{ m.doc_close() }}
+<div class="question"><h4>Your question</h4><ol><li>At what <strong>real</strong> time did Dr Marsh last see the key?</li><li>Which visitor was in Room 204 after that moment?</li><li>Who borrowed the key?</li></ol></div>
+<p class="small mute">Write down your answer, then turn the page.</p>
+</section>
+
+<section style="break-before:page">
+<span class="kicker">Solution · Case Zero</span>
+<h2>Odette Lamb borrowed the key.</h2>
+<ol>
+<li>Dr Marsh saw the key when <em>her office clock</em> read 16:30. That clock runs <strong>15 minutes slow</strong> (Clue 3), so the real time was <strong>16:45</strong>.</li>
+<li>She went straight to her meeting and returned at 17:00. Between 16:45 and 17:00, only <strong>Odette Lamb</strong> entered the office (16:50–16:56, Clue 1). Felix left at 16:15 and Kabir at 16:42, both before the key was last seen.</li>
+<li>The key came back wrapped in acid-free tissue, which only the Archive keeps, in the tray beside the Archive (Clue 4). That confirms it.</li>
+</ol>
+<p><strong>The trap:</strong> if you trusted the office clock, 16:30 makes Kabir Sethi look guilty too. A detective always asks <em>whose</em> clock.</p>
+<div class="callout"><p style="margin:0"><strong>What happened:</strong> Odette had noticed that a fragile old letter in the cabinet was sitting in afternoon sunlight. She borrowed the key to move it into shade, lost her nerve about asking, and returned the key the only way she could think of. Dr Marsh forgave her, and moved the letter herself.</p></div>
+<hr class="gold" style="margin:8mm 0">
+<div class="grid-2" style="align-items:center">
+<div>{{ m.gem() }}</div>
+<div>
+<span class="kicker">Liked Case Zero?</span>
+<h3 style="margin-top:0">Five days later, at the same museum…</h3>
+<p><em>The Midnight Museum Mystery</em> is a full 45–60 minute investigation: five suspects, twenty evidence documents, six interlocking puzzles and a diamond that vanished in ninety seconds.</p>
+<p class="small">Available in Standard and Collector editions from MYSTERYBOX.</p>
+<p class="kicker">Every case has a secret</p>
+</div></div>
+<p class="small mute" style="margin-top:10mm">© 2026 MYSTERYBOX. This free sample may be shared and printed freely, unaltered. A work of fiction.</p>
+</section>
+{% endblock %}

@@ -1,0 +1,8 @@
+<svg width="512" height="512" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-label="MYSTERYBOX mark">
+  <rect x="6" y="6" width="88" height="88" fill="none" stroke="#B08F55" stroke-width="2.2"/>
+  <rect x="12" y="12" width="76" height="76" fill="none" stroke="#B08F55" stroke-width="0.8"/>
+  <path d="M12 30 H88" stroke="#B08F55" stroke-width="0.8"/>
+  <path d="M50 38 L61 50 L50 62 L39 50 Z" fill="none" stroke="#B08F55" stroke-width="2"/>
+  <path d="M39 50 H61 M50 38 L45 50 L50 62 L55 50 Z" fill="none" stroke="#B08F55" stroke-width="0.8"/>
+  <path d="M46.5 62 L44 76 H56 L53.5 62" fill="none" stroke="#B08F55" stroke-width="2"/>
+</svg>

@@ -1,0 +1,185 @@
+/* MYSTERYBOX design system: one stylesheet for every document.
+   Formats are switched with a class on <body>: .fmt-print (A4 / US Letter) or .fmt-screen.
+   Page size and margins are injected by tools/build.py.                                  */
+
+:root{
+  --midnight:#0E1726;   /* primary dark  */
+  --navy:#16233A;       /* secondary dark */
+  --charcoal:#24272D;   /* text on light, rules */
+  --ink:#1F232A;
+  --ivory:#F4EEE1;      /* document paper */
+  --paper:#FBF8F1;      /* page tint (screen) */
+  --vellum:#E9E0CB;     /* table stripes / panels */
+  --gold:#B08F55;       /* muted gold accent */
+  --gold-soft:#CBB385;
+  --oxblood:#7B2F2B;    /* stamps only, sparingly */
+  --mute:#6A675F;
+  --rule:#CFC4AC;
+  --display:'Cormorant Garamond', 'Liberation Serif', serif;
+  --text:'Source Serif 4', 'Liberation Serif', serif;
+  --mono:'IBM Plex Mono', 'Liberation Mono', monospace;
+}
+
+*{box-sizing:border-box}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0;font-family:var(--text);color:var(--ink);font-size:10.4pt;line-height:1.48;
+  font-variant-numeric:lining-nums;hyphens:auto;orphans:3;widows:3}
+.fmt-screen{font-size:11.6pt;line-height:1.5}
+
+/* ------------------------------------------------------------------ type */
+h1,h2,h3,h4{font-family:var(--display);font-weight:600;color:var(--midnight);line-height:1.1;margin:0 0 .4em;break-after:avoid}
+h1{font-size:30pt;letter-spacing:.01em}
+h2{font-size:21pt;margin-top:.2em}
+h3{font-size:14.5pt;margin-top:1em}
+h4{font-size:12pt;margin-top:.8em}
+p{margin:0 0 .7em}
+em{font-style:italic}
+strong{font-weight:600}
+.label,.kicker{font-family:var(--mono);font-size:7.6pt;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.fmt-screen .label,.fmt-screen .kicker{font-size:8.2pt}
+.kicker{display:block;margin-bottom:.5em}
+.mute{color:var(--mute)}
+.small{font-size:.86em}
+.mono{font-family:var(--mono);font-size:.88em}
+.center{text-align:center}
+.lede{font-size:1.14em;line-height:1.5;color:var(--charcoal)}
+.dropcap::first-letter{font-family:var(--display);float:left;font-size:3.6em;line-height:.82;padding:.06em .08em 0 0;color:var(--gold)}
+hr.rule{border:0;border-top:.6pt solid var(--rule);margin:1.2em 0}
+hr.gold{border:0;border-top:.8pt solid var(--gold);width:28mm;margin:1em 0}
+.page-break{break-before:page}
+.avoid{break-inside:avoid}
+.cols-2{column-count:2;column-gap:7mm}
+.fmt-screen .cols-2{column-count:1}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:5mm}
+.fmt-screen .grid-2{grid-template-columns:1fr}
+
+/* ------------------------------------------------------------------ cover */
+.cover{page:cover;position:relative;height:var(--page-h);width:var(--page-w);background:var(--midnight);color:var(--ivory);
+  display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:20mm 16mm 18mm;overflow:hidden;break-after:page}
+.cover::before{content:"";position:absolute;inset:8mm;border:.6pt solid rgba(176,143,85,.55);pointer-events:none}
+.cover::after{content:"";position:absolute;inset:9.6mm;border:.3pt solid rgba(176,143,85,.3);pointer-events:none}
+.cover .brandline{font-family:var(--mono);font-size:8pt;letter-spacing:.42em;color:var(--gold-soft);text-transform:uppercase;text-align:center}
+.cover .casenum{font-family:var(--mono);font-size:7.5pt;letter-spacing:.28em;color:var(--gold);margin-top:3mm}
+.cover h1{color:var(--ivory);font-size:44pt;font-weight:500;text-align:center;letter-spacing:.02em;margin:0;line-height:1.02}
+.fmt-screen .cover h1{font-size:36pt}
+.cover h1 .the{display:block;font-size:.42em;letter-spacing:.38em;text-transform:uppercase;color:var(--gold-soft);margin-bottom:4mm;font-weight:600}
+.cover .sub{font-family:var(--display);font-style:italic;font-size:15pt;color:var(--gold-soft);text-align:center;margin-top:5mm}
+.cover .gem{width:58%;max-width:110mm}
+.cover .edition{font-family:var(--mono);font-size:7.6pt;letter-spacing:.3em;text-transform:uppercase;color:var(--ivory);border:.6pt solid var(--gold);padding:2.2mm 5mm;margin-top:4mm}
+.cover .tagline{font-family:var(--display);font-size:11pt;letter-spacing:.34em;text-transform:uppercase;color:var(--gold-soft)}
+.cover .meta{display:flex;gap:10mm;font-family:var(--mono);font-size:7pt;letter-spacing:.18em;color:rgba(244,238,225,.7);text-transform:uppercase}
+.cover.warning{background:var(--charcoal)}
+
+/* ------------------------------------------------------------------ section opener */
+.opener{break-before:page;padding-top:6mm;margin-bottom:4mm}
+.opener .lede{margin-bottom:0}
+.opener .num{font-family:var(--display);font-size:48pt;color:var(--gold);line-height:1;font-weight:500}
+.opener h1{font-size:34pt;margin-top:2mm}
+.opener .lede{max-width:120mm}
+
+/* ------------------------------------------------------------------ contents */
+.toc{list-style:none;padding:0;margin:0}
+.toc li{display:flex;align-items:baseline;gap:3mm;padding:1.6mm 0;border-bottom:.4pt solid var(--rule)}
+.toc .n{font-family:var(--mono);font-size:8pt;color:var(--gold);width:10mm}
+.toc .t{flex:1}
+.toc .d{font-family:var(--mono);font-size:8pt;color:var(--mute)}
+
+/* ------------------------------------------------------------------ evidence document */
+.doc{background:var(--ivory);border:.6pt solid var(--rule);padding:6mm 7mm 6mm;margin:0 0 6mm;position:relative;break-inside:avoid}
+.fmt-screen .doc{padding:5mm 4.5mm}
+.doc.flow{break-inside:auto}
+.doc-head{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:.6pt solid var(--charcoal);padding-bottom:2.5mm;margin-bottom:4mm;gap:4mm}
+.doc-head .title{font-family:var(--display);font-size:16pt;font-weight:600;color:var(--midnight);line-height:1.1}
+.doc-head .from{font-family:var(--mono);font-size:7.4pt;letter-spacing:.08em;color:var(--mute);margin-top:1mm}
+.exhibit{font-family:var(--mono);font-size:7.6pt;letter-spacing:.14em;color:var(--oxblood);border:.8pt solid var(--oxblood);padding:1mm 2.2mm;white-space:nowrap;text-transform:uppercase}
+.letterhead{font-family:var(--display);text-align:center;letter-spacing:.24em;text-transform:uppercase;font-size:10pt;color:var(--midnight);border-bottom:.4pt solid var(--rule);padding-bottom:2mm;margin-bottom:4mm}
+.letter{font-family:var(--text)}
+.handwritten{font-family:var(--display);font-style:italic;font-size:1.25em;line-height:1.35;color:#2A2F3A}
+.typed{font-family:var(--mono);font-size:.86em;line-height:1.55}
+.stamp{display:inline-block;font-family:var(--mono);font-size:8pt;letter-spacing:.18em;color:var(--oxblood);border:1.2pt solid var(--oxblood);padding:1mm 3mm;transform:rotate(-4deg);opacity:.85;text-transform:uppercase}
+
+/* ------------------------------------------------------------------ tables */
+table{border-collapse:collapse;width:100%;margin:0 0 4mm;font-size:.92em}
+th{font-family:var(--mono);font-size:7.2pt;letter-spacing:.1em;text-transform:uppercase;text-align:left;color:var(--charcoal);border-bottom:.8pt solid var(--charcoal);padding:1.4mm 2mm}
+td{padding:1.4mm 2mm;border-bottom:.4pt solid var(--rule);vertical-align:top}
+table.log td{font-family:var(--mono);font-size:8pt}
+.fmt-screen table.log td{font-size:8.4pt}
+table.log tr.hl td{background:transparent}
+tr{break-inside:avoid}
+table.facts td:first-child{font-family:var(--mono);font-size:7.4pt;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);width:32%}
+table.plain td,table.plain th{border:0;padding:.8mm 1.5mm}
+
+/* ------------------------------------------------------------------ suspect profile */
+.suspect{break-before:page}
+.suspect-head{display:flex;gap:6mm;align-items:center;margin-bottom:5mm}
+.portrait{width:30mm;height:38mm;flex:none;background:var(--midnight);border:.6pt solid var(--gold);display:flex;align-items:center;justify-content:center;position:relative}
+.portrait span{font-family:var(--display);font-size:30pt;color:var(--gold-soft);letter-spacing:.04em}
+.portrait small{position:absolute;bottom:2mm;font-family:var(--mono);font-size:5.6pt;letter-spacing:.2em;color:rgba(244,238,225,.6)}
+.suspect-head h2{margin:0;font-size:24pt}
+.suspect-head .role{font-family:var(--mono);font-size:8pt;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-top:1mm}
+.statement{border-left:1.2pt solid var(--gold);padding:1mm 0 1mm 5mm;margin:3mm 0 5mm}
+.statement p{font-style:italic}
+.qa p{margin-bottom:.45em}
+.qa .q{font-family:var(--mono);font-size:.82em;color:var(--mute);margin-bottom:.1em}
+
+/* ------------------------------------------------------------------ puzzle */
+.puzzle{break-before:page}
+.puzzle-head{display:flex;align-items:flex-end;justify-content:space-between;border-bottom:.8pt solid var(--gold);padding-bottom:2mm;margin-bottom:5mm}
+.puzzle-head .pn{font-family:var(--display);font-size:46pt;line-height:.9;color:var(--gold);font-weight:500}
+.puzzle-head h2{margin:0}
+.need{font-family:var(--mono);font-size:7.6pt;letter-spacing:.06em;color:var(--mute)}
+.question{background:var(--midnight);color:var(--ivory);padding:5mm 6mm;margin:4mm 0;break-inside:avoid}
+.question h4{color:var(--gold-soft);font-size:11pt;letter-spacing:.2em;text-transform:uppercase;font-family:var(--mono);font-weight:500;margin:0 0 2mm}
+.question ol{margin:0;padding-left:5mm}
+.question li{margin-bottom:1.5mm}
+.answer-box{border:.8pt solid var(--charcoal);padding:3mm 4mm;margin:3mm 0;break-inside:avoid}
+.answer-box .boxes{display:flex;gap:2mm;margin-top:2mm}
+.answer-box .boxes span{width:9mm;height:11mm;border:.8pt solid var(--charcoal);display:inline-block}
+.hint-row{font-family:var(--mono);font-size:7.6pt;color:var(--mute)}
+
+/* ------------------------------------------------------------------ worksheet / forms */
+.line{border-bottom:.6pt solid var(--charcoal);height:8mm}
+.lines .line{height:7.5mm}
+.field{display:flex;gap:3mm;align-items:flex-end;margin-bottom:3mm}
+.field .k{font-family:var(--mono);font-size:7.6pt;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
+.field .v{flex:1;border-bottom:.6pt solid var(--charcoal);height:7mm}
+table.grid td,table.grid th{border:.6pt solid var(--charcoal);height:10mm}
+table.grid th{background:var(--vellum)}
+.checkbox{display:inline-block;width:3.6mm;height:3.6mm;border:.7pt solid var(--charcoal);vertical-align:-.5mm;margin-right:1.5mm}
+
+/* ------------------------------------------------------------------ ledger */
+.ledger td:first-child{font-family:var(--mono);font-weight:600;width:16mm;color:var(--midnight)}
+.ledger td{font-size:.94em}
+
+/* ------------------------------------------------------------------ floor plan & figures */
+figure{margin:0 0 5mm}
+figure svg,figure img{width:100%;height:auto;display:block}
+figcaption{font-family:var(--mono);font-size:7.4pt;color:var(--mute);margin-top:2mm;letter-spacing:.04em}
+.photo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm}
+.fmt-screen .photo-grid{grid-template-columns:repeat(2,1fr)}
+.photo{background:#fff;border:.6pt solid var(--rule);padding:2mm 2mm 3mm;break-inside:avoid}
+.photo .img{aspect-ratio:4/3;background:var(--navy);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.photo .img svg{width:100%;height:100%}
+.photo .cap{font-family:var(--mono);font-size:6.8pt;margin-top:1.5mm;line-height:1.4}
+.photo .cap b{color:var(--oxblood);font-weight:500}
+
+.fragments{display:grid;grid-template-columns:1fr 1fr;gap:4mm}
+.fmt-screen .fragments{grid-template-columns:1fr}
+.fragment{background:#FFFDF7;border:.6pt dashed var(--mute);padding:4mm 4mm 5mm;position:relative;break-inside:avoid;font-family:var(--display);font-style:italic;font-size:12pt;line-height:1.35;white-space:pre-wrap}
+.fragment .no{position:absolute;top:-2.6mm;left:3mm;background:var(--midnight);color:var(--ivory);font-family:var(--mono);font-style:normal;font-size:7pt;padding:.6mm 2mm;letter-spacing:.1em}
+.fragment .corner{position:absolute;bottom:1.5mm;right:2.5mm;font-family:var(--mono);font-style:normal;font-size:8pt;color:var(--oxblood);border:.6pt solid var(--oxblood);border-radius:50%;width:5.5mm;height:5.5mm;display:flex;align-items:center;justify-content:center}
+
+.callout{border:.6pt solid var(--gold);padding:4mm 5mm;margin:4mm 0;break-inside:avoid}
+.callout.dark{background:var(--midnight);color:var(--ivory);border-color:var(--gold)}
+.callout.dark h3,.callout.dark h4{color:var(--gold-soft)}
+.spoiler{background:var(--charcoal);color:var(--ivory);padding:10mm;text-align:center}
+
+/* ------------------------------------------------------------------ cards (suspect cards, tags) */
+.sheet{display:grid;grid-template-columns:repeat(3,63mm);grid-auto-rows:88mm;gap:0;justify-content:center}
+.card{width:63mm;height:88mm;border:.3pt dashed #9a9a9a;padding:4mm;position:relative;overflow:hidden;break-inside:avoid}
+.opener + .suspect{break-before:auto;margin-top:8mm}
+td.mono,table.log td:first-child{white-space:nowrap}
+table.log td[colspan]{white-space:normal}
+.portrait small{white-space:nowrap}
+.doc + .doc{margin-top:0}
+.files td:first-child strong{overflow-wrap:anywhere}

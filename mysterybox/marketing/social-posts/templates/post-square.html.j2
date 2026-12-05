@@ -1,0 +1,9 @@
+{% extends '_base.html.j2' %}
+{% block css %}.wrap{position:absolute;inset:110px 100px;display:flex;flex-direction:column;justify-content:space-between}{% endblock %}
+{% block body %}<div class="frame"></div><div class="frame2"></div>
+<div class="wrap">
+  <div class="k">{{ kicker }}</div>
+  <div><div class="d" style="font-size:{{ hsize|default(64) }}px">{{ headline }}</div>
+  {% if body %}<div class="t" style="font-size:{{ bsize|default(34) }}px;margin-top:36px">{{ body }}</div>{% endif %}</div>
+  <div style="display:flex;justify-content:space-between;align-items:center">{{ m.logo_mark(56) }}<span class="wm">MYSTERY<span class="gold">BOX</span></span><span class="k" style="font-size:16px">{{ footer|default('Every case has a secret') }}</span></div>
+</div>{% endblock %}

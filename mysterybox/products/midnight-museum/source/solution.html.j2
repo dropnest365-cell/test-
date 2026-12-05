@@ -1,0 +1,212 @@
+{% extends 'base.html.j2' %}
+{% import 'macros.j2' as m %}
+{% block body %}
+<section class="cover warning">
+  <div class="brandline">MYSTERY<span style="color:#B08F55">BOX</span></div>
+  <div style="text-align:center">
+    <div class="stamp" style="color:#CBB385;border-color:#CBB385;font-size:11pt">Spoilers inside</div>
+    <h1 style="margin-top:10mm"><span class="the">The Midnight Museum Mystery</span>{% if collector %}Collector<br>Solution Guide{% else %}Solution<br>Guide{% endif %}</h1>
+    <div class="sub">Hints first. The solution follows behind a second warning page.</div>
+    <div class="edition">{{ edition_label }}</div>
+  </div>
+  <div class="tagline">Every case has a secret</div>
+</section>
+
+<section>
+  <span class="kicker">How to use this guide</span>
+  <h1>Stop. Have you signed your accusation?</h1>
+  <p class="lede">This file explains everything. Read only as far as you need to.</p>
+  <table class="facts">
+    <tr><td>Part A · Hints</td><td>Three hints for every puzzle, from a gentle nudge to almost the answer. Read one at a time. Cover the rest with a sheet of paper.</td></tr>
+    <tr><td>Part B · Puzzle answers</td><td>Worked answers to Puzzles 1–6{% if collector %} and the Collector puzzles 7–10{% endif %}.</td></tr>
+    <tr><td>Part C · The solution</td><td>Who, how, when, why and where, with the complete chain of evidence.</td></tr>
+    <tr><td>Part D · Scoring</td><td>Mark your accusation out of 10.</td></tr>
+    <tr><td>Part E · Epilogue</td><td>What happened next.</td></tr>
+  </table>
+</section>
+
+{# ============================================================ HINTS #}
+<section class="opener"><div class="num">A</div><h1>Hints</h1><p class="lede">Hint 1 nudges. Hint 2 points. Hint 3 nearly tells you.</p></section>
+{% set hints = [
+ ('Puzzle 1 · The Weight of a Star', [
+   'The log only records changes. Look for the first moment the weight is not 8.26 g after the case was armed.',
+   'There are two lines reading 0.00 g after 23:40. The first one is when the Star left the cushion.',
+   'The alarm needs three readings in a row that differ by more than 0.50 g. Count the zero readings, then compare 8.45 g with 8.26 g.']),
+ ('Puzzle 2 · Starfall', [
+   'E3 says what happens to the case when D-12 reaches 0 %. Find the cue that does that in E6.',
+   'Each Follow cue fires a set time after the cue before it. Add the follow times starting from Cue 1 at 23:40:00, or simply read the times in E7.',
+   'Cue 3 fires at 23:41:30 and Cue 4, which restores D-12, fires at 23:43:00. Now count the cues marked GO (manual).']),
+ ('Puzzle 3 · The Photographer\'s Clock', [
+   'The Grand Hall clock is on the museum\'s synchronised time. Compare what it shows with the camera time of the same frame.',
+   'The hour hand is between XI and XII and the minute hand points at VII. That is 23:35. The camera says 23:47.',
+   'The camera is 12 minutes fast. Subtract 12 minutes from every frame.']),
+ ('Puzzle 4 · The Torn Letter', [
+   'Start with the fragment that begins with a date.',
+   'Each tear splits a word. If one fragment ends "fooli", the next must begin "sh".',
+   'The order begins with fragments 6, 3, 8 and 1. The corner letters spell a family word.']),
+ ('Puzzle 5 · The Touch Table', [
+   'Multiply each replica\'s carat weight by 0.2 to get grams.',
+   'Only one replica is within 0.50 g of 8.26 g. The other two would trigger the alarm.',
+   '8.45 g ÷ 0.2 = 42.25 ct. Now read Lucia Ferreira\'s statement about 22:14.']),
+ ('Puzzle 6 · The Swan', [
+   'The key is a cue number. You found the cue that turns off the Star\'s downlight in Puzzle 2.',
+   'Shift each letter back by 3: D becomes A, E becomes B, A becomes X.',
+   'The message mentions a swan. Check the "Use" column of the fixture schedule in E6.']),
+] %}
+{% for title, hs in hints %}
+<div class="avoid" style="margin-top:5mm">
+<h3>{{ title }}</h3>
+<table class="facts">{% for h in hs %}<tr><td>Hint {{ loop.index }}</td><td>{{ h }}</td></tr>{% endfor %}</table>
+</div>
+{% endfor %}
+{% if collector %}
+{% set chints = [
+ ('Puzzle 7 · Ninety Seconds', ['Every card\'s event has an exact time in E5, E6/E7 or E10.', 'The radio call (23:41:52) and the reply (23:42:01) come between Cue 3 and the plinth reading zero.', 'The letters spell something Samuel Okafor works with. Add them up with A = 1.']),
+ ('Puzzle 8 · The Watermark', ['Use the mill\'s rule exactly as printed in C2.', 'Test the rule on the genuine 1958 letter first: 3 stars and 1 bar.', 'The IOU shows 1 star and 2 bars: 1950 + 1 + 10.']),
+ ('Puzzle 9 · The Dead Witness', ['The newspaper says Maes died "on Tuesday last". Use the calendar strip.', 'The newspaper is dated Saturday 7 February 1959. Count back to the Tuesday before.', 'Tuesday 3 February 1959. Compare it with the date on the IOU.']),
+ ('Puzzle 10 · The Ledger', ['Start with the agreed price, then go through each line.', 'Payments received reduce what Aster owes; the extra work he asked for increases it.', '64,000 − 20,000 − 15,000 + 4,400 − 15,000.']),
+] %}
+{% for title, hs in chints %}
+<div class="avoid" style="margin-top:5mm"><h3>{{ title }}</h3>
+<table class="facts">{% for h in hs %}<tr><td>Hint {{ loop.index }}</td><td>{{ h }}</td></tr>{% endfor %}</table></div>
+{% endfor %}
+{% endif %}
+
+{# ============================================================ WARNING #}
+<section class="cover warning" style="page:full">
+  <div></div>
+  <div style="text-align:center;max-width:120mm">
+    <div class="stamp" style="color:#CBB385;border-color:#CBB385;font-size:12pt">Second warning</div>
+    <h1 style="margin-top:10mm;font-size:34pt">The solution begins<br>on the next page</h1>
+    <p class="sub">If you have not signed your accusation, close this file now.</p>
+  </div>
+  <div class="tagline">Every case has a secret</div>
+</section>
+
+{# ============================================================ ANSWERS #}
+<section class="opener" style="break-before:auto"><div class="num">B</div><h1>Puzzle Answers</h1></section>
+
+<h3>Puzzle 1 · The Weight of a Star · code {{ ANSWERS[1] }}</h3>
+<p>The log is silent between heartbeats unless the weight changes. At <strong>23:42:17</strong> the plinth reads 0.00 g: the Star has been lifted.
+At 23:42:18 it still reads zero. At <strong>23:42:19</strong> it reads <strong>8.45 g</strong>, so a different object has been set down, <strong>0.19 g heavier</strong> than the Star.
+The alarm needs three consecutive readings more than 0.50 g away from the 8.26 g baseline. There were only <strong>two</strong> such readings (the zeros), and
+8.45 g is only 0.19 g from the baseline, so the alarm never triggered. The thief knew the rule (E4 was handed out at the briefing attended by Marsh, Hale and Okafor) and made the swap in under three seconds.</p>
+
+<h3>Puzzle 2 · Starfall · code {{ ANSWERS[2] }}</h3>
+<p><strong>Cue 3</strong> sets D-12 to 0 %. E3 says that releases the magnetic lock and silences the lid contact. Cue 1 was started at 23:40:00; Cue 2 followed 45 s later (23:40:45);
+Cue 3 followed 45 s after that (<strong>23:41:30</strong>); Cue 4, which restores D-12 to 100 %, followed 90 s later (<strong>23:43:00</strong>). The case was unlocked from
+23:41:30 to 23:43:00, and Puzzle 1's 23:42:17 falls inside that window. Only <strong>two cues</strong> (1 and 5) needed someone to press GO, so the operator was free from 23:40:00 to 23:45:10.
+Samuel Okafor's claim that he "ran every cue myself" is false. E7 also shows that he alone edited Cue 3 at 18:47:22, against Dr Marsh's written condition that the Star stay lit (E16),
+and his claim that Marsh "wanted the case dark" is contradicted by her emails.</p>
+
+<h3>Puzzle 3 · The Photographer's Clock · code {{ ANSWERS[3] }}</h3>
+<p>Frame 0412 shows the Grand Hall clock at <strong>11:35</strong> (hour hand between XI and XII, minute hand on VII). The camera recorded <strong>23:47</strong>. The museum's clocks are correct (W1), so the camera is <strong>12 minutes fast</strong>.</p>
+<table><tr><th>Frame</th><th>Camera</th><th>Real</th><th>Shows</th></tr>
+{% for f, cam, desc in PHOTOS %}<tr><td class="mono">{{ f }}</td><td class="mono">{{ cam }}</td><td class="mono"><strong>{{ PHOTO_REAL[f] }}</strong></td><td>{{ desc }}</td></tr>{% endfor %}</table>
+<p>At 23:42, <strong>Julian Aster</strong> was on the West Terrace (photographed at 23:40 and 23:43) and <strong>Dr Marsh</strong> was mid-toast in the Grand Hall (0418 at 23:42).
+The terrace is walled, its only exit is back into the Grand Hall, and Gallery 7 is over 100 m away behind a guarded checkpoint that never logged Aster before 23:58. Neither of them could have been in Gallery 7.</p>
+
+<h3>Puzzle 4 · The Torn Letter · code {{ ANSWERS[4] }}</h3>
+<p>Reading order: fragments <strong>{{ FRAGMENT_NUMBERS_IN_ORDER | join(' – ') }}</strong>. Corner letters: <strong>{{ FRAGMENT_LETTERS }}</strong>. The full letter:</p>
+<div class="doc"><p class="handwritten" style="white-space:pre-wrap;font-size:1.05em;margin:0">{{ LETTER }}</p></div>
+<p>The letter is from Samuel Okafor's mother, signed "Mum". It was found in the Lighting Booth, which only Okafor had a key to. "Your grandfather <strong>Tobias</strong> cut that stone with his own hands in 1958, in the little workshop on the Vestingstraat."
+E17 names the Star's cutter: <strong>Tobias Lund</strong>, 1958, Vestingstraat, Antwerp. Okafor was born in Antwerp. <strong>Samuel Okafor is Tobias Lund's grandson</strong>, and believes the Aster family took the Star from his family.</p>
+
+<h3>Puzzle 5 · The Touch Table · code {{ ANSWERS[5] }}</h3>
+<table><tr><th>Replica</th><th>Carats</th><th>Grams</th><th>Difference</th><th>Alarm?</th></tr>
+{% for k, mat, ct in REPLICAS %}<tr><td class="mono">{{ k }} · {{ mat }}</td><td class="mono">{{ '%.2f' % ct }}</td><td class="mono">{{ '%.2f' % REPLICA_G[k] }}</td><td class="mono">{{ '%+.2f' % (REPLICA_G[k] - STAR_G) }} g</td><td>{{ 'No' if (REPLICA_G[k] - STAR_G)|abs <= 0.5 else 'Yes' }}</td></tr>{% endfor %}</table>
+<p><strong>Replica B</strong> (high-lead crystal, 42.25 ct = 8.45 g) is the only one that would not trigger the alarm, and it matches the new reading exactly. It vanished between the 22:00 and 22:20 counts.
+At about 22:14 Samuel Okafor spent two or three minutes on a stepladder right beside the table while the docent's back was turned (W3). E19 confirms the fake is a lead-glass type simulant.</p>
+
+<h3>Puzzle 6 · The Swan · code {{ ANSWERS[6] }}</h3>
+<p>"The cue that puts out the Star" is <strong>Cue 3</strong>, so the shift is <strong>3</strong>. Decoded:</p>
+<p class="mono" style="letter-spacing:.06em">{{ CIPHERTEXT }}<br>→ <strong>{{ PLAINTEXT }}</strong></p>
+<p>The fixture schedule (E6) lists <strong>Fixture 14</strong> as the gobo projector for <strong>Cygnus (the Swan)</strong>: a spare, used in no cue, its lamp off all evening, so it stayed cold. It hangs on the projection bar
+inside the Lighting Booth and has a removable lens tube (E6). Okafor's notebook adds "F14 lamp dead? Leave unpatched. Lens tube OK" and lists a small hex key. The police search inspected the fixtures only from the floor (E20).
+Monday 07:00 is Okafor's de-rig, when he would be working alone (E2), three hours before the courier.</p>
+
+{% if collector %}{% include 'collector_answers.j2' %}{% endif %}
+
+{# ============================================================ SOLUTION #}
+<section class="opener"><div class="num">C</div><h1>The Solution</h1>
+<p class="lede">Samuel Okafor stole the Star of Aster. It is inside the lens tube of Fixture 14, the Swan projector, in the Lighting Booth.</p></section>
+
+<div class="callout dark">
+<h4>In one paragraph</h4>
+<p style="margin:0">At 18:47 Samuel Okafor secretly edited Cue 3 of <em>Starfall</em> so that circuit D-12 would drop to 0 %. He knew from the electrician's memo that this would release the case's magnetic lock and silence the lid alarm.
+He asked for a rehearsal at 23:40, while every guest was at the toast. At about 22:14 he had pocketed Replica B from the touch table. He pressed GO on Cue 1 at 23:40:00 and slipped through the service door into the dark gallery while
+Cues 2 to 4 ran on their own. When Cue 3 released the lock at 23:41:30 he lifted the lid, and at 23:42:17 he swapped the Star for the replica in under three seconds, too quickly and too closely matched in weight for the load cell to raise the alarm.
+Cue 4 locked the case again at 23:43:00. Back in the booth he hid the Star in the lens tube of the unused Fixture 14, meaning to collect it at the Monday-morning de-rig. His motive was his grandfather, Tobias Lund, who cut the Star and lost it to Cornelius Aster.</p>
+</div>
+
+<h2>How each suspect is eliminated</h2>
+<table>
+<tr><th style="width:18%">Suspect</th><th style="width:20%">At 23:42:17</th><th>Independent proof</th><th style="width:11%">Verdict</th></tr>
+<tr><td>Dr Eleanor Marsh</td><td>Grand Hall lectern</td><td>Photo 0418 corrected to 23:42 (P3); W5 saw the whole toast 23:38–23:47; E8 shows her outside the East Wing 23:30–23:58. Her time alone in G7 (23:05–23:30) is before the theft (E5), and C-7 shows her never touching the case (E11). Key K-1 was not turned between 19:52:20 and 00:00:20 (E5).</td><td>Cleared</td></tr>
+<tr><td>Victor Hale</td><td>Security Office</td><td>Badge in 23:37:12, out 23:51:40 (E9); BASE radio at 23:41:52 and 23:44:08 (E10); Meera Iyer with him throughout (W1); E8 shows him outside the East Wing until 23:53. "The money by Monday" was his daughter's fees.</td><td>Cleared</td></tr>
+<tr><td>Priya Natarajan</td><td>Conservation Room</td><td>Single-door room with badge in and badge out (E9): in 23:28:40, out 23:56:10, no door-held alarms; no windows (plan); C-3 shows no exit until 23:56 (E11). Her reference stones are 0.5–2.1 ct, all present (E20).</td><td>Cleared</td></tr>
+<tr><td>Julian Aster</td><td>West Terrace</td><td>Photographed there at 23:40 and 23:43 (P3, W4); the terrace has no exit but the Grand Hall (E9); not in the checkpoint register until 23:58 (E8, W2). Theft would have cost him money (E18).</td><td>Cleared</td></tr>
+<tr><td><strong>Samuel Okafor</strong></td><td><strong>Booth → Gallery 7</strong></td><td><strong>No independent proof.</strong> His alibi rests on the claim that he pressed every cue, which is false (P2). He was the only person in the East Wing who was not locked in a badge-controlled room, and the booth's service door was the only unwatched way into Gallery 7 (plan, E11).</td><td><strong>Guilty</strong></td></tr>
+</table>
+
+<h2>The case against Samuel Okafor</h2>
+<table class="facts">
+  <tr><td>Knowledge</td><td>Recipient of the Kessler memo (E3); attended the briefing where the alarm rule was explained (E4).</td></tr>
+  <tr><td>Means</td><td>The only console account; edited Cue 3 at 18:47:22 (E7), breaking Marsh's written condition (E16); lied that Marsh asked for it.</td></tr>
+  <tr><td>Opportunity</td><td>Asked for the 23:40 slot himself (E16); only person in the booth (E8, E11); free from 23:40:00 to 23:45:10 (P2); the swap at 23:42:17 falls in the lock window (P1, P2); the service door is the only route not on camera (E11).</td></tr>
+  <tr><td>The replica</td><td>Replica B matches the plinth weight exactly (P5) and disappeared while he stood beside the table (W3, E13).</td></tr>
+  <tr><td>Motive</td><td>Grandson of Tobias Lund (P4, E17); took the Whitlock job to get near the Star (E14).</td></tr>
+  <tr><td>Hiding place</td><td>Cipher in his notebook (P6, E15) → Fixture 14, Cygnus, the Swan (E6); collection planned for the 07:00 de-rig he would do alone (E2).</td></tr>
+</table>
+
+<h2>Red herrings</h2>
+<ul>
+<li><strong>Julian Aster's debts.</strong> Real, but the sale paid more and paid sooner than any insurance claim (E18). He was on the terrace.</li>
+<li><strong>"I'll have the money by Monday."</strong> Hale was talking to his daughter about her fees, and he has a two-witness alibi.</li>
+<li><strong>Dr Marsh alone with the Star.</strong> The load cell proves the Star was still on the plinth for twelve minutes after she left.</li>
+<li><strong>The gemologist's fake stones.</strong> Far too small, all accounted for, and she is the one who exposed the swap.</li>
+<li><strong>The dark camera in Gallery 7.</strong> Expected for the rehearsal, but it hid the one door nobody else was watching.</li>
+</ul>
+
+<h2>Master timeline: what really happened</h2>
+<table class="log">
+<tr><th>Time</th><th>Event</th></tr>
+<tr><td>18:47:22</td><td>Okafor edits Cue 3: D-12 to 0 %.</td></tr>
+<tr><td>~22:14</td><td>Okafor pockets Replica B at the touch table.</td></tr>
+<tr><td>23:31–23:32</td><td>Okafor passes the checkpoint and enters the booth.</td></tr>
+<tr><td>23:40:00</td><td>Okafor presses GO on Cue 1, then leaves the booth by the service door.</td></tr>
+<tr><td>23:41:30</td><td>Cue 3 fires. Lock released, lid contact dead.</td></tr>
+<tr><td>23:42:17</td><td>Okafor lifts the Star.</td></tr>
+<tr><td>23:42:19</td><td>Replica B set down (8.45 g).</td></tr>
+<tr><td>23:43:00</td><td>Cue 4 fires. Lock re-engaged.</td></tr>
+<tr><td>23:43–23:45</td><td>Star hidden in the lens tube of Fixture 14.</td></tr>
+<tr><td>23:45:10</td><td>Okafor presses GO on Cue 5. Lights up, back at the desk.</td></tr>
+<tr><td>00:02</td><td>Natarajan exposes the fake.</td></tr>
+</table>
+
+{# ============================================================ SCORING #}
+<section class="opener"><div class="num">D</div><h1>Score Your Accusation</h1></section>
+<table>
+<tr><th>Part</th><th>Full marks for…</th><th>Points</th></tr>
+<tr><td>1 · Who</td><td>Samuel Okafor</td><td class="mono">2</td></tr>
+<tr><td>2 · How</td><td>Cue 3 dropped circuit D-12 to 0 %, releasing the magnetic lock and disabling the lid contact. (1 point for "the light show / lighting circuit opened the case" without naming the cue.)</td><td class="mono">2</td></tr>
+<tr><td>3 · When</td><td>23:42:17 (½ point for any time in the 23:41:30–23:43:00 window)</td><td class="mono">1</td></tr>
+<tr><td>4 · Replacement</td><td>Replica B, the lead-crystal replica from the Rotunda touch table</td><td class="mono">1</td></tr>
+<tr><td>5 · Why</td><td>He is the grandson of Tobias Lund, who cut the Star and lost it to Cornelius Aster over a disputed debt. (1 point for "a family grudge" without naming Lund.)</td><td class="mono">2</td></tr>
+<tr><td>6 · Where</td><td>Inside Fixture 14, the Cygnus (Swan) projector, on the projection bar in the Lighting Booth. (1 point for "the Lighting Booth" alone.)</td><td class="mono">2</td></tr>
+</table>
+<table class="facts">
+<tr><td>10</td><td><strong>Chief Inspector.</strong> Desai offers you a permanent desk.</td></tr>
+<tr><td>8–9½</td><td><strong>Detective Inspector.</strong> The Star is home before breakfast.</td></tr>
+<tr><td>5–7½</td><td><strong>Detective Sergeant.</strong> Right instincts, a detail or two adrift.</td></tr>
+<tr><td>0–4½</td><td><strong>Detective Constable.</strong> Every great detective has a first case. Re-read Part C.</td></tr>
+</table>
+
+{# ============================================================ EPILOGUE #}
+<section class="opener"><div class="num">E</div><h1>Epilogue</h1></section>
+<p class="dropcap">At 09:40 on Sunday morning an electrician isolated the power to the projection bar, and Inspector Desai unscrewed the lens tube of Fixture 14 herself. Wrapped in a cotton glove, cold as only a diamond can be, lay the Star of Aster.</p>
+<p>Samuel Okafor did not deny it. "My grandfather spent eleven months on that stone," he told Desai. "I only wanted it for eleven minutes before I decided what to do with it. I suppose I never did decide." He was charged that afternoon.</p>
+<p>The courier arrived at ten o'clock on Monday as planned. Julian Aster asked him to wait. Then, for the first time, he asked Dr Marsh to show him the letters Tobias Lund had written about the Star.</p>
+{% if collector %}<p class="callout"><strong>Collector Edition:</strong> what those letters revealed is the subject of <em>The Lund Papers</em>, and its solution is in Part B above.</p>{% endif %}
+<p class="center" style="margin-top:12mm">{{ m.logo_mark(46) }}<br><span class="kicker" style="margin-top:3mm">Case closed · Every case has a secret</span></p>
+{% endblock %}

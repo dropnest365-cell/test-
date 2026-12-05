@@ -1,0 +1,114 @@
+{% extends 'base.html.j2' %}
+{% import 'macros.j2' as m %}
+{% block extra_css %}
+.board{border:1pt solid var(--charcoal);height:205mm;position:relative;background:var(--ivory)}
+.slot{position:absolute;border:.6pt dashed var(--mute);padding:2mm;font-family:var(--mono);font-size:6.6pt;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);background:#fff}
+.tags{display:grid;grid-template-columns:1fr 1fr;gap:5mm}
+.tag{border:.6pt solid var(--charcoal);padding:3mm 4mm 3mm 14mm;position:relative;height:44mm;background:var(--ivory)}
+.tag::before{content:"";position:absolute;left:4.5mm;top:50%;width:5mm;height:5mm;margin-top:-2.5mm;border-radius:50%;border:.6pt solid var(--charcoal);background:#fff}
+.envelope{border:.6pt dashed var(--mute);height:58mm;padding:6mm;display:flex;flex-direction:column;justify-content:space-between;background:#fff}
+.cert{border:1.4pt solid var(--gold);outline:.5pt solid var(--gold);outline-offset:-3mm;padding:18mm 16mm;text-align:center;min-height:230mm;display:flex;flex-direction:column;justify-content:space-between}
+{% endblock %}
+{% block body %}
+<section style="text-align:center;padding-top:18mm">
+  {{ m.logo_mark(50) }}
+  <h1 style="margin-top:6mm">Bonus Printables</h1>
+  <p class="lede">Collector Edition · The Midnight Museum Mystery</p>
+  <hr class="gold" style="margin:6mm auto">
+  <table class="facts" style="max-width:155mm;margin:0 auto;text-align:left">
+    <tr><td>Page 2</td><td><strong>Host's guide</strong>: running the case as a game night for 2–6 players.</td></tr>
+    <tr><td>Page 3</td><td><strong>Case board</strong>: a layout for pinning suspects, evidence and threads.</td></tr>
+    <tr><td>Page 4</td><td><strong>Evidence tags</strong>: label exhibits as you sort them.</td></tr>
+    <tr><td>Pages 5–6</td><td><strong>Envelope labels</strong>: seal each puzzle for a group game.</td></tr>
+    <tr><td>Page 7</td><td><strong>Case Closed certificate</strong>: for the investigator who cracks it.</td></tr>
+    <tr><td>Printing</td><td>Print at 100 % ("actual size"). Plain paper is fine; card stock for the certificate.</td></tr>
+  </table>
+</section>
+
+<section style="break-before:page">
+<span class="kicker">Host's guide</span>
+<h2>Running The Midnight Museum as a game night</h2>
+<p>The case works perfectly on a single screen, but it shines as a table game for 2–6 friends. You can play as host too: nothing here spoils the solution.</p>
+<h3>Before your guests arrive (15 minutes)</h3>
+<ol>
+<li>Print the Collector Case File, the suspect cards and this pack. Print one worksheet (Case File section 09) per player or pair.</li>
+<li>Cut out the suspect and witness cards and lay them face up on the case board.</li>
+<li>Put the evidence pages for each puzzle into six envelopes and stick on the labels from pages 5–6. Each label lists the exhibits that go inside.</li>
+<li>Keep the Solution Guide out of reach, ideally on your phone, closed.</li>
+</ol>
+<h3>Running the evening (60–90 minutes)</h3>
+<ol>
+<li>Read Inspector Desai's briefing aloud. Hand round the suspect profiles and witness statements and let everyone read for ten minutes.</li>
+<li>Open Envelope 1. Players can split up and work on different envelopes once Puzzles 1 and 2 are done.</li>
+<li>When a group thinks it has a code, the host checks it in the Confirmation Ledger and reads out the entry.</li>
+<li>Collector extra: hand out Puzzle 7 (<em>Ninety Seconds</em>) after Envelope 2 for anyone who wants a speed challenge.</li>
+<li>At the end, everyone fills in an accusation form secretly. Reveal them together, then read Part C of the Solution Guide aloud.</li>
+<li>Score with Part D and award the certificate.</li>
+</ol>
+<h3>Dessert course: The Lund Papers</h3>
+<p>Once the thief is unmasked, open Part Two of the Collector Dossier together. It makes a fine closing debate: the puzzles have fixed answers, but the final question is yours to argue about.</p>
+<div class="callout"><strong>Tip.</strong> Players love being stuck <em>briefly</em>. If a table has been silent for five minutes, read them Hint 1 from the Solution Guide.</div>
+</section>
+
+<section style="break-before:page">
+<span class="kicker">Case board</span>
+<h2 style="margin-bottom:3mm">The Star of Aster: Case Board</h2>
+<div class="board">
+  <div class="slot" style="left:50%;top:6mm;width:60mm;height:40mm;margin-left:-30mm;text-align:center;background:var(--midnight);color:var(--gold-soft);border-style:solid">The Star of Aster<br><br>41.30 ct · 8.26 g<br>Plinth 7, Gallery 7</div>
+  {% for i, s in [(0,'Suspect 1'),(1,'Suspect 2'),(2,'Suspect 3'),(3,'Suspect 4'),(4,'Suspect 5')] %}
+  <div class="slot" style="left:{{ 4 + i*34 }}mm;top:58mm;width:33mm;height:46mm">{{ s }}<br>(card)</div>
+  {% endfor %}
+  <div class="slot" style="left:4mm;top:112mm;width:84mm;height:40mm">When · the theft window</div>
+  <div class="slot" style="left:92mm;top:112mm;width:84mm;height:40mm">How · the lock</div>
+  <div class="slot" style="left:4mm;top:158mm;width:56mm;height:42mm">Why · motive</div>
+  <div class="slot" style="left:63mm;top:158mm;width:56mm;height:42mm">What · the replacement</div>
+  <div class="slot" style="left:122mm;top:158mm;width:54mm;height:42mm">Where · the Star now</div>
+</div>
+</section>
+
+<section style="break-before:page">
+<span class="kicker">Evidence tags</span>
+<h2>Evidence tags</h2>
+<p class="small">Cut out. Punch the circle, tie with string, or simply lay a tag on each exhibit as you sort it.</p>
+<div class="tags">
+{% for i in range(8) %}
+<div class="tag"><div class="label">Whitlock Museum · Exhibit</div><div class="field" style="margin-top:3mm"><span class="k">No.</span><span class="v"></span></div><div class="field"><span class="k">Proves</span><span class="v"></span></div><div class="field"><span class="k">Links to</span><span class="v"></span></div></div>
+{% endfor %}
+</div>
+</section>
+
+{% set env = [
+ (1,'The Weight of a Star','E4, E5'),(2,'Starfall','E3, E6, E7'),(3,'The Photographer\'s Clock','E12, W1, W4, W5'),
+ (4,'The Torn Letter','E14, E17'),(5,'The Touch Table','E13, W3'),(6,'The Swan','E15, E6 (copy)')] %}
+{% for chunk in [env[:3], env[3:]] %}
+<section style="break-before:page">
+<span class="kicker">Envelope labels {{ loop.index }} of 2</span>
+{% for n, t, ex in chunk %}
+<div class="envelope" style="margin-bottom:5mm">
+  <div style="display:flex;justify-content:space-between"><span class="label">MYSTERYBOX · Case File 001</span><span class="exhibit">Envelope {{ n }}</span></div>
+  <div><div style="font-family:'Cormorant Garamond';font-size:22pt;color:var(--midnight)">{{ t }}</div><div class="mono small">Contains: Puzzle {{ n }} page · {{ ex }}</div></div>
+  <div class="small mute">Open when the investigators are ready. Check the code with the host.</div>
+</div>
+{% endfor %}
+</section>
+{% endfor %}
+
+<section style="break-before:page">
+<div class="cert">
+  <div>{{ m.logo_mark(54) }}<p class="kicker" style="margin-top:4mm">City Police · Major Crimes Unit</p></div>
+  <div>
+    <p style="font-family:'Cormorant Garamond';font-size:15pt;letter-spacing:.3em;text-transform:uppercase;color:var(--gold)">Case Closed</p>
+    <h1 style="font-size:32pt">The Midnight Museum Mystery</h1>
+    <p class="lede">This is to certify that</p>
+    <div class="line" style="width:120mm;margin:10mm auto 4mm"></div>
+    <p>recovered the Star of Aster, unmasked its thief,<br>and earned the rank of</p>
+    <div class="line" style="width:90mm;margin:8mm auto 4mm"></div>
+  </div>
+  <div style="display:flex;justify-content:space-between;align-items:flex-end">
+    <div style="text-align:left"><p class="handwritten">Rhea Desai</p><p class="small mute" style="margin:0">Inspector Rhea Desai</p></div>
+    <div class="stamp">Case 001 · Solved</div>
+    <div style="text-align:right"><div class="line" style="width:40mm"></div><p class="small mute" style="margin:0">Date</p></div>
+  </div>
+</div>
+</section>
+{% endblock %}

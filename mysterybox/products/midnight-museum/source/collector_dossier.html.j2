@@ -1,0 +1,184 @@
+{% extends 'base.html.j2' %}
+{% import 'macros.j2' as m %}
+{% block body %}
+<section class="cover">
+  <div><div class="brandline">MYSTERY<span style="color:#B08F55">BOX</span></div><div class="casenum center">CASE FILE 001 · COLLECTOR DOSSIER</div></div>
+  <div style="display:flex;flex-direction:column;align-items:center">
+    {{ m.gem() }}
+    <h1 style="margin-top:10mm"><span class="the">The Midnight Museum Mystery</span>The Collector<br>Dossier</h1>
+    <div class="sub">One more puzzle for the night itself.<br>Then a sixty-year-old secret in the Lund Papers.</div>
+    <div class="edition">Collector Edition</div>
+  </div>
+  <div class="meta"><span>Part One · during the case</span><span>Part Two · after your accusation</span></div>
+</section>
+
+<section>
+  <span class="kicker">Collector Dossier</span>
+  <h1>How to use this dossier</h1>
+  <hr class="gold">
+  <table class="facts">
+    <tr><td>Part One</td><td><strong>Field Puzzle 7: Ninety Seconds.</strong> Play it alongside the main Case File, any time after Puzzles 1 and 2. It contains no spoilers.</td></tr>
+    <tr><td>Part Two</td><td><strong>The Lund Papers.</strong> An extra investigation with six archive documents (C1–C6), three puzzles (8, 9 and 10) and a verdict to deliver. <strong>Its first page reveals the thief</strong>, so open it only after you have signed your accusation in the Case File.</td></tr>
+    <tr><td>Checking answers</td><td>The Collector Ledger at the back works just like the one in the Case File.</td></tr>
+    <tr><td>Solutions</td><td>In <em>{{ solution_filename }}</em>, which contains the full main-case solution and the Collector solutions.</td></tr>
+    <tr><td>Time</td><td>Part One: about 10 minutes. Part Two: 25 to 40 minutes.</td></tr>
+  </table>
+</section>
+
+{# =========================================================== PART ONE #}
+<section class="puzzle">
+  <div class="puzzle-head"><div><span class="kicker">Part One · Field Puzzle · safe to play during the main case · Collector Puzzle 7</span><h2>Ninety Seconds</h2></div><div class="pn">7</div></div>
+  <p class="need">YOU NEED: E5 Load Cell Log · E6 Cue Sheet · E7 Console Log · E10 Radio Log</p>
+  <p>Inspector Desai wants the heart of the rehearsal reconstructed second by second. The nine cards below describe nine moments,
+  but the police clerk dropped them. Put them back in the order they happened. Every time you need is somewhere in the evidence.</p>
+  <div class="grid-2" style="grid-template-columns:1fr 1fr 1fr;gap:3mm">
+  {% for c in SEQ_CARDS %}
+  <div class="doc" style="margin:0;padding:2.5mm 3mm;min-height:20mm"><div class="exhibit" style="display:inline-block;margin-bottom:2mm">Card {{ c.card }} · {{ c.letter }}</div><div class="small">{{ c.text }}</div></div>
+  {% endfor %}
+  </div>
+  <div class="question" style="margin:3mm 0"><h4>Questions</h4><ol>
+    <li>Find the exact time of each card's event in the evidence.</li>
+    <li>Place the cards in chronological order and read their letters. What word do they spell?</li>
+  </ol></div>
+  <table class="grid" style="table-layout:fixed"><tr><th>Order</th>{% for i in range(1,10) %}<th class="center">{{ i }}</th>{% endfor %}</tr>
+  <tr><td class="mono small">Card</td>{% for i in range(9) %}<td></td>{% endfor %}</tr><tr><td class="mono small">Letter</td>{% for i in range(9) %}<td></td>{% endfor %}</tr></table>
+  <h4>Make your code</h4>
+  <p>Add up the letters of your word using A = 1, B = 2 … Z = 26. Write the total as four digits. <span class="mute">(For example, CASE = 3 + 1 + 19 + 5 = 28, giving 0028.)</span></p>
+  {{ m.answer_boxes() }}
+</section>
+
+{# =========================================================== PART TWO #}
+<section class="cover warning" style="page:full">
+  <div class="brandline">MYSTERY<span style="color:#B08F55">BOX</span></div>
+  <div style="text-align:center;max-width:125mm">
+    <div class="stamp" style="color:#CBB385;border-color:#CBB385">Spoiler gate</div>
+    <h1 style="margin-top:8mm;font-size:34pt">Part Two:<br>The Lund Papers</h1>
+    <p class="sub">The next page names the thief.<br>Turn over only after you have signed your accusation.</p>
+  </div>
+  <div class="tagline">Every case has a secret</div>
+</section>
+
+<section>
+{{ m.doc_open('Briefing II', 'City Police: Major Crimes Unit', 'From Inspector Rhea Desai · Tuesday 20 October 2026', 'flow') }}
+<div class="letter">
+<p>Investigator,</p>
+<p class="dropcap">The Star of Aster is safe. We recovered it from the lens tube of Fixture 14 exactly where you said, and Samuel Okafor has admitted the theft.
+That would be the end of it, except for one thing he keeps repeating: <em>"Ask who robbed whom first."</em></p>
+<p>Okafor is the grandson of Tobias Lund, the lapidary who cut the Star in 1958. The Aster family says Cornelius Aster took the Star in 1961 because Lund owed him money and
+had pledged the stone against the loan. They have produced the IOU. Okafor's mother has sent us her father's papers, which tell a different story.</p>
+<p>Theft is theft, and the courts will deal with Samuel Okafor. But Julian Aster has asked me privately whether his family's claim to the Star is honest. I would like an answer
+that rests on evidence, not on family loyalty. Both sets of papers are enclosed as <strong>C1 to C6</strong>.</p>
+<p><strong>Is the 1959 IOU genuine?</strong> If it is not, show me why, and tell me who really owed whom.</p>
+<p class="handwritten" style="margin-top:5mm">Rhea Desai</p>
+</div>
+{{ m.doc_close() }}
+</section>
+
+<section style="break-before:page">
+{{ m.doc_open('C1', 'The IOU (Aster family archive)', 'Original document, ink on paper · produced by Cornelius Aster in 1961') }}
+<div class="grid-2" style="grid-template-columns:2fr 1fr">
+<div class="letter">
+<p class="small mono">Antwerp, Tuesday 12 May 1959</p>
+<p class="handwritten" style="font-size:1.12em">I, the undersigned Tobias Lund, lapidary, of the Vestingstraat, Antwerp, acknowledge that I owe Mr Cornelius Aster the sum of
+<strong>twenty-five thousand Belgian francs (25,000 BEF)</strong>, lent to me for the purchase of workshop equipment.</p>
+<p class="handwritten" style="font-size:1.12em">Should this sum not be repaid by 31 December 1960, I agree that the cut stone known as the Star shall pass to Mr Aster in full settlement.</p>
+<p class="handwritten" style="font-size:1.12em">Signed: <em>T. Lund</em><br>Witnessed: <em>H. Maes</em>, notary's clerk</p>
+</div>
+<div class="center">{{ m.watermark(1, 2, 120) }}<p class="small mute">Watermark, visible when the sheet is held up to the light</p></div>
+</div>
+{{ m.doc_close() }}
+
+{{ m.doc_open('C2', 'Haverkamp Paper Mill: Watermark Year Codes', 'Page from the mill\'s trade catalogue, 1965 edition') }}
+<p>Since 1950 every sheet of Haverkamp writing paper has carried our crown, with stars and bars beneath it showing the <strong>year the paper was made</strong>:</p>
+<p class="center" style="font-family:'Cormorant Garamond';font-size:16pt;margin:4mm 0">Year of manufacture = 1950 + number of stars + 5 × number of bars</p>
+<p class="small">Stars appear in a row under the crown; bars appear beneath the stars. A sheet cannot carry a year before it was made.</p>
+<div style="display:flex;gap:8mm;justify-content:center">
+  <div class="center">{{ m.watermark(2, 0, 70) }}<p class="small mono">2 stars, 0 bars = 1952</p></div>
+  <div class="center">{{ m.watermark(4, 1, 70) }}<p class="small mono">4 stars, 1 bar = 1959</p></div>
+</div>
+{{ m.doc_close() }}
+</section>
+
+<section style="break-before:page">
+{{ m.doc_open('C3', 'Antwerp Evening Post: Notices', 'Saturday 7 February 1959 · page 11 (English translation)') }}
+<div class="cols-2" style="font-size:.95em">
+<p><strong>MAES.</strong> Hendrik, notary's clerk of the Meir chambers for forty years, passed away peacefully <strong>on Tuesday last</strong>, aged 71.
+Beloved husband of Johanna. Funeral at St Paul's, Thursday 12 February, at ten o'clock. No flowers, by request.</p>
+<p><strong>VERHOEVEN.</strong> Anna and Pieter announce the birth of a daughter, Lies, on Monday 2 February.</p>
+<p><strong>LOST.</strong> A brown leather case of jeweller's loupes, near the Pelikaanstraat, on Wednesday. Reward.</p>
+<p><strong>DE WITTE.</strong> The diamond exchange will close at noon on Friday 13 February for the annual inventory.</p>
+</div>
+<p class="small mono" style="margin-top:3mm">February 1959</p>
+<table class="grid center" style="table-layout:fixed;font-family:'IBM Plex Mono';font-size:8pt">
+<tr>{% for d in ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'] %}<th class="center">{{ d }}</th>{% endfor %}</tr>
+{% for week in range(4) %}<tr>{% for d in range(7) %}<td class="center" style="height:7mm">{{ week*7 + d + 1 }}</td>{% endfor %}</tr>{% endfor %}
+</table>
+{{ m.doc_close() }}
+
+{{ m.doc_open('C4', 'Letter of Agreement, with Workshop Ledger', 'T. Lund, Lapidary · Lund family papers') }}
+<div class="grid-2" style="grid-template-columns:3fr 1fr">
+<div class="letter small">
+<p class="mono">Antwerp, 10 May 1958</p>
+<p>Dear Mr Aster, I confirm our agreement. I shall cut the stone from <strong>my own rough, no. 58/114</strong>, and sell the finished stone to you for <strong>64,000 BEF</strong>,
+payable in instalments. <strong>The stone remains in my keeping, and becomes yours only when the price is paid in full.</strong> I record every payment in my book below. With respect, T. Lund</p>
+</div>
+<div class="center">{{ m.watermark(3, 1, 90) }}<p class="small mute">Watermark of this sheet</p></div>
+</div>
+<table class="log">
+<tr><th>Date</th><th>Entry</th><th style="text-align:right">BEF</th></tr>
+{% for d, desc, amt in LUND_LEDGER %}<tr><td>{{ d }}</td><td style="white-space:normal">{{ desc }}</td><td style="text-align:right">{{ '{:,}'.format(amt|abs) }} {{ 'owed' if amt > 0 else 'paid' }}</td></tr>{% endfor %}
+<tr><td></td><td style="white-space:normal"><em>(No further entries. The page is ruled off in 1961 with the words "Taken by C.A.")</em></td><td></td></tr>
+</table>
+{{ m.doc_close() }}
+</section>
+
+<section style="break-before:page">
+{{ m.doc_open('C5', 'Letter from Cornelius Aster', 'Aster family archive · 3 March 1961') }}
+<p class="letter">Lund, your note of 12 May 1959 fell due on the last day of December and you have not paid one franc of it. I hold your signature and that of a witness.
+I shall send for the Star on Friday. Consider the matter closed. C. Aster</p>
+{{ m.doc_close() }}
+{{ m.doc_open('C6', 'Letter from Tobias Lund', 'To his daughter Ingrid · Lund family papers · 1962') }}
+<p class="handwritten" style="font-size:1.1em">My dear Ingrid, they ask me why I do not let it go. I never signed that paper, and I never borrowed a single franc from that man.
+He paid me part of the price and took the rest of the stone with a lie. My own book shows who owed whom. One day somebody will read it properly. Your loving Papa.</p>
+{{ m.doc_close() }}
+</section>
+
+{% set pz = [
+ (8, 'The Watermark', 'C1 IOU · C2 Watermark codes · C4 (to test the rule)', 'Paper cannot be older than the year it was made.', ['Test the mill\'s rule on the genuine 1958 letter in C4. Does it give the right year?', 'Read the IOU\'s watermark. In what year was its paper made?', 'Could the IOU have been written on the date it bears?'], 'Write the year the IOU\'s paper was made.', '(For example, a sheet made in 1957 would give 1957.)'),
+ (9, 'The Dead Witness', 'C1 IOU · C3 Antwerp Evening Post', 'A witness must be alive to sign.', ['On what date did Hendrik Maes die? Use the calendar strip.', 'Who witnessed the IOU, and on what date?', 'What does that tell you?'], 'Write the day and month Hendrik Maes died as four digits (DDMM).', '(For example, 21 March would give 2103.)'),
+ (10, 'The Ledger', 'C4 Letter &amp; Ledger · C1 IOU · C5', 'Lund kept a careful book.', ['Starting from the agreed price, work through every entry. What was still owed when the page was ruled off?', 'Who owed that money to whom?', 'Compare it with what the IOU and Aster\'s letter claim.'], 'Write the first four digits of the balance still owed.', '(For example, 12,345 would give 1234.)'),
+] %}
+{% for n, title, need, intro, qs, code, ex in pz %}
+<section class="puzzle">
+  <div class="puzzle-head"><div><span class="kicker">Collector Puzzle {{ n }}</span><h2>{{ title }}</h2></div><div class="pn">{{ n }}</div></div>
+  <p class="need">YOU NEED: {{ need }}</p>
+  <p>{{ intro }}</p>
+  <div class="question"><h4>Questions</h4><ol>{% for q in qs %}<li>{{ q }}</li>{% endfor %}</ol></div>
+  <h4>Make your code</h4><p>{{ code }} <span class="mute">{{ ex }}</span></p>
+  {{ m.answer_boxes() }}
+  <h4>Your working</h4>{{ m.lines(6) }}
+</section>
+{% endfor %}
+
+<section style="break-before:page">
+{{ m.doc_open('Form V-1', 'The Extra Investigation Challenge: Your Verdict', 'To: Inspector Rhea Desai · Re: the Aster claim to the Star') }}
+<h4>1 · Is the IOU of 12 May 1959 genuine?</h4>
+<p><span class="checkbox"></span> Genuine &nbsp;&nbsp;&nbsp; <span class="checkbox"></span> Forged</p>
+<h4>2 · Give three independent proofs</h4>{{ m.lines(3) }}
+<h4>3 · Who really owed money to whom, and how much?</h4>{{ m.lines(1) }}
+<h4>4 · For discussion (not scored): what should happen to the Star now?</h4>
+<p class="small mute">There is no fixed answer to this one. Talk it over: the law, the families, the museum, the public.</p>
+{{ m.lines(3) }}
+{{ m.doc_close() }}
+</section>
+
+<section style="break-before:page">
+  <span class="kicker">Collector Ledger · Puzzles 7–10</span>
+  <h2>Collector Confirmation Ledger</h2>
+  <p class="small">Find your four-digit code. If it is not listed, your answer is incorrect.</p>
+  <table class="ledger"><tr><th>Code</th><th>Entry</th></tr>
+  {% for code, text in COLLECTOR_LEDGER_SORTED %}<tr><td>{{ code }}</td><td>{{ text }}</td></tr>{% endfor %}</table>
+  <p class="center" style="margin-top:12mm">{{ m.logo_mark(40) }}</p>
+  <p class="small mute center">© 2026 MYSTERYBOX · Personal-use licence · Collector Edition v{{ version }}. A work of fiction.</p>
+</section>
+{% endblock %}

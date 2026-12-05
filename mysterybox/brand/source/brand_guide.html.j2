@@ -1,0 +1,127 @@
+{% extends 'base.html.j2' %}
+{% import 'macros.j2' as m %}
+{% block extra_css %}
+.sw{display:grid;grid-template-columns:repeat(4,1fr);gap:4mm}
+.sw div{height:30mm;border:.5pt solid #CFC4AC;padding:2.5mm;display:flex;flex-direction:column;justify-content:flex-end;font-family:var(--mono);font-size:7pt}
+.mini-cover{width:52mm;height:74mm;background:var(--midnight);color:var(--ivory);position:relative;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:6mm 4mm;text-align:center}
+.mini-cover::before{content:"";position:absolute;inset:2.5mm;border:.5pt solid rgba(176,143,85,.6)}
+.mini-cover .t{font-family:var(--display);font-size:14pt;line-height:1.05}
+.mini-cover .e{font-family:var(--mono);font-size:5pt;letter-spacing:.2em;border:.5pt solid var(--gold);padding:1mm 2mm}
+.mini-cover svg.gem{width:30mm}
+.dont{border:.6pt solid var(--oxblood);padding:3mm;font-size:.9em}
+{% endblock %}
+{% block body %}
+<section class="cover">
+  <div class="brandline">Brand guide · v{{ version }}</div>
+  <div style="display:flex;flex-direction:column;align-items:center">
+    {{ m.logo_mark(130) }}
+    <p style="margin-top:10mm">{{ m.wordmark('#F4EEE1', '#B08F55', 30) }}</p>
+    <div class="tagline" style="margin-top:6mm">Every case has a secret</div>
+  </div>
+  <div class="meta"><span>Identity</span><span>Typography</span><span>Covers</span><span>Templates</span></div>
+</section>
+
+<section>
+<span class="kicker">01 · Essence</span>
+<h1>What MYSTERYBOX is</h1>
+<p class="lede">MYSTERYBOX publishes original, downloadable detective investigations. Each case is a complete evidence file the customer solves themselves: fair, logical, beautifully made, and printable at home.</p>
+<table class="facts">
+<tr><td>Promise</td><td>Every case has one provable answer, and every clue needed to reach it is in the file.</td></tr>
+<tr><td>Audience</td><td>Puzzle lovers, couples, families with teens, friends planning a game night. India and international, English-language.</td></tr>
+<tr><td>Personality</td><td>Composed, literate, quietly theatrical. A good museum after hours, not a haunted house.</td></tr>
+<tr><td>Voice</td><td>Short sentences. Concrete nouns. Confidence without hype. We invite; we never shout.</td></tr>
+<tr><td>Honesty rules</td><td>No invented reviews, testimonials, sales numbers, awards or "as seen in". No fake urgency. Describe what is in the file, exactly.</td></tr>
+</table>
+<h3>Voice in practice</h3>
+<div class="grid-2">
+<div class="callout"><span class="kicker">We write</span>"A diamond vanished in ninety seconds. Five people were in the building. One of them is lying."</div>
+<div class="dont"><span class="kicker" style="color:#7B2F2B">We don't write</span>"The MOST MIND-BLOWING mystery EVER!!! Thousands of 5-star reviews! Only 3 left!"</div>
+</div>
+</section>
+
+<section style="break-before:page">
+<span class="kicker">02 · Logo</span>
+<h1>The mark and the wordmark</h1>
+<div class="grid-2" style="align-items:center">
+<div class="center" style="background:var(--midnight);padding:12mm">{{ m.logo_mark(110) }}<p style="margin-top:6mm">{{ m.wordmark('#F4EEE1','#B08F55',17) }}</p></div>
+<div class="center" style="background:var(--ivory);padding:12mm;border:.5pt solid #CFC4AC">{{ m.logo_mark(110,'#0E1726') }}<p style="margin-top:6mm">{{ m.wordmark('#0E1726','#B08F55',17) }}</p></div>
+</div>
+<h3>Concept</h3>
+<p>The mark is a box seen face-on, with a lid line near the top, and a keyhole whose head is a cut gem. It reads as <em>a sealed case</em> and <em>a treasure inside</em> at once. Double rules echo archival document borders. The wordmark is Cormorant Garamond SemiBold, set in capitals with +320 tracking; "BOX" takes the accent colour.</p>
+<table class="facts">
+<tr><td>Clear space</td><td>At least the height of the keyhole on all sides.</td></tr>
+<tr><td>Minimum size</td><td>Mark: 10 mm / 40 px. Wordmark: 30 mm / 120 px wide.</td></tr>
+<tr><td>Colourways</td><td>Gold on midnight (primary) · midnight on ivory · single-colour black for faxes, stamps and ink-saving prints.</td></tr>
+<tr><td>Files</td><td><span class="mono">brand/logo/mysterybox-mark.svg</span>, <span class="mono">mysterybox-lockup.svg</span>, PNG exports in <span class="mono">brand/logo/png/</span>.</td></tr>
+</table>
+<div class="dont"><strong>Don't</strong> stretch, rotate, add shadows or glows, recolour the gem, or put the mark on busy photography.</div>
+</section>
+
+<section style="break-before:page">
+<span class="kicker">03 · Colour</span>
+<h1>Palette</h1>
+<div class="sw">
+{% for name, hex, fg, use in [('Midnight','#0E1726','#F4EEE1','Covers, dark panels'),('Navy','#16233A','#F4EEE1','Illustrations'),('Charcoal','#24272D','#F4EEE1','Solution covers, text'),('Ink','#1F232A','#F4EEE1','Body text'),('Ivory','#F4EEE1','#1F232A','Evidence paper'),('Paper','#FBF8F1','#1F232A','Screen page'),('Vellum','#E9E0CB','#1F232A','Table headers'),('Rule','#CFC4AC','#1F232A','Hairlines'),('Gold','#B08F55','#0E1726','Accent: sparingly'),('Gold soft','#CBB385','#0E1726','Accent on dark'),('Oxblood','#7B2F2B','#F4EEE1','Stamps & exhibit tags only'),('Mute','#6A675F','#F4EEE1','Captions')] %}
+<div style="background:{{ hex }};color:{{ fg }}"><strong style="font-family:'Source Serif 4';font-size:9pt">{{ name }}</strong>{{ hex }}<br>{{ use }}</div>
+{% endfor %}
+</div>
+<p style="margin-top:5mm">Proportion: about 70 % ivory/paper, 25 % midnight/charcoal, 5 % gold. Oxblood never exceeds a stamp. Every clue must stay readable in black-and-white printing, so colour is never the only carrier of information.</p>
+
+<span class="kicker" style="margin-top:8mm">04 · Typography</span>
+<h1>Three typefaces, three jobs</h1>
+<table>
+<tr><th>Role</th><th>Typeface</th><th>Sample</th></tr>
+<tr><td>Display</td><td>Cormorant Garamond 500–700</td><td style="font-family:'Cormorant Garamond';font-size:20pt">The Midnight Museum</td></tr>
+<tr><td>Text</td><td>Source Serif 4, 400/600, italic</td><td>Gemologist Priya Natarajan lifted the Star from its case.</td></tr>
+<tr><td>Evidence &amp; labels</td><td>IBM Plex Mono 400–600</td><td class="mono">23:42:17 READING 0.00 g</td></tr>
+</table>
+<p class="small">All three are free under the SIL Open Font License (files and licences in <span class="mono">brand/fonts/</span>) and embedded in every PDF. Scale: body 10.4 pt print / 11.6 pt screen; H1 30 pt; H2 21 pt; labels 7.6 pt mono, +16 % tracking, capitals.</p>
+</section>
+
+<section style="break-before:page">
+<span class="kicker">05 · Product cover system</span>
+<h1>One frame, many cases</h1>
+<p>Every case uses the same cover architecture: brand line and case number at the top; one line-drawn object in gold at the optical centre; title in Cormorant with a spaced "The"; a one-line hook in italic; an edition plate; and three facts at the foot. Only the object and the title change from case to case.</p>
+<div style="display:flex;gap:6mm;justify-content:center;margin:6mm 0">
+  <div class="mini-cover"><div class="mono" style="font-size:5pt;letter-spacing:.3em;color:#CBB385">MYSTERYBOX · 001</div>{{ m.gem() }}<div class="t">The Midnight<br>Museum Mystery</div><div class="e">STANDARD EDITION</div></div>
+  <div class="mini-cover" style="outline:1.2pt solid #B08F55;outline-offset:-1.2mm"><div class="mono" style="font-size:5pt;letter-spacing:.3em;color:#CBB385">MYSTERYBOX · 001</div>{{ m.gem() }}<div class="t">The Midnight<br>Museum Mystery</div><div class="e" style="background:#B08F55;color:#0E1726">COLLECTOR EDITION</div></div>
+  <div class="mini-cover" style="background:#24272D"><div class="mono" style="font-size:5pt;letter-spacing:.3em;color:#CBB385">MYSTERYBOX · 002</div>{{ m.clock(9, 47, 90) }}<div class="t">The Vanishing<br>Hour</div><div class="e">COMING LATER</div></div>
+</div>
+<table class="facts">
+<tr><td>Standard</td><td>Midnight ground, gold outline edition plate.</td></tr>
+<tr><td>Collector</td><td>Adds an inner gold frame and a filled gold edition plate.</td></tr>
+<tr><td>Solution guides</td><td>Charcoal ground, "Spoilers inside" stamp. Never midnight, so they are never mistaken for a case file.</td></tr>
+<tr><td>Free samples</td><td>The logo mark replaces the object, "Free sample · Share freely" plate.</td></tr>
+</table>
+
+<span class="kicker" style="margin-top:6mm">06 · Document templates</span>
+<h2>The evidence kit</h2>
+<p>Reusable components live in <span class="mono">templates/macros.j2</span> and <span class="mono">brand/css/mysterybox.css</span>: evidence document (ivory sheet, title, source line, oxblood exhibit tag), letter, typed memo, machine log, suspect profile, puzzle page (number, "You need", dark question panel, code boxes), worksheet grid, accusation form, ledger, section opener, cover.</p>
+{{ m.doc_open('E00', 'Example Evidence Document', 'Source line in IBM Plex Mono · who made it, when') }}
+<table class="log"><tr><th>Time</th><th>Event</th></tr><tr><td>23:42:17</td><td>Machine logs use the mono face and hairline rules.</td></tr></table>
+{{ m.doc_close() }}
+</section>
+
+<section style="break-before:page">
+<span class="kicker">07 · Social &amp; previews</span>
+<h1>Templates for social and store pages</h1>
+<table>
+<tr><th>Template</th><th>Size</th><th>File</th></tr>
+<tr><td>Square post (riddle, quote, announcement)</td><td>1080 × 1080</td><td class="mono">marketing/social-posts/templates/post-square.html.j2</td></tr>
+<tr><td>Carousel slide</td><td>1080 × 1350</td><td class="mono">…/templates/carousel.html.j2</td></tr>
+<tr><td>Story / Reel cover</td><td>1080 × 1920</td><td class="mono">…/templates/story.html.j2</td></tr>
+<tr><td>Store preview images</td><td>1600 × 1200 and 1200 × 1200</td><td class="mono">previews/</td></tr>
+</table>
+<p>Rendered examples are in <span class="mono">marketing/social-posts/rendered/</span> and <span class="mono">previews/</span>. Regenerate with <span class="mono">python3 tools/social.py</span>.</p>
+<h3>Rules for previews</h3>
+<ul>
+<li>Show real pages from the product. Never mock up content that isn't in the file.</li>
+<li>Blur or crop anything that would spoil a puzzle answer or the solution.</li>
+<li>One headline, one supporting line, the logo. Generous margins (≥ 80 px at 1080 wide).</li>
+<li>Captions describe contents factually: page counts, number of puzzles, play time.</li>
+</ul>
+<h3>Photography and illustration</h3>
+<p>No stock photography of "detectives". Illustration is line work in gold or midnight: gems, clocks, floor plans, keys, envelopes. Evidence "photographs" inside cases are drawn as police sketches so that every product stays original and free of licensing risk.</p>
+<p class="center" style="margin-top:14mm">{{ m.logo_mark(40,'#0E1726') }}</p>
+</section>
+{% endblock %}

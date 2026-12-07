@@ -38,11 +38,13 @@ A short-video formula: a ridiculous rule is treated as normal, a fast kid narrat
 ```
 
 - `caption`: wrap the one key word in `*asterisks*` for yellow.
-- `scene`: street, plaza, park, shop, house, school.
+- `scene`: street, plaza, park, shop, house, school, haunted (outside the haunted house), inside (its dark interior).
+- `mood`: per shot or plan-wide: sunset (default), night, inside.
+- `black: true`: a black title card (for "10 YEARS LATER"). `flash: "red"` or `"white"`: a hit flash on the cut.
 - `cam`: push, pull, orbit, low, top, pan, side, close, shake.
-- `anim`: idle, walk, run, wave, dance, point, shock, fall, spin, cheer, bow. Optional `travel: [dx, dz]` moves the character over the shot.
-- `mood`: smile, smug, bored, angry, shock. `hair`: spiky, cap, long, short, bald.
-- `props`: cake, car, balloon, sign (with `text`), tree, crate, coin. Use `{ "type": "car", "pos": [x, z], "color": 0xe85d5d }` to place one.
+- `anim`: idle, walk, run, wave, dance, point, shock, fall, spin, cheer, bow, punch, hit, float, reach, cry, creep. Optional `travel: [dx, dz]` moves the character over the shot.
+- Character `mood` (face): smile, smug, bored, angry, shock, sad, blank, demon. `hair`: spiky, cap, long, short, bald. `scale` (kids ~0.8, adults ~1.15), `beard: true`, `demon: true` (horns and dress), skin `pale` or `demon`.
+- `props`: cake, car, balloon, sign (with `text`), tree, crate, coin, cage (`broken: true`), candle, gravestone. Use `{ "type": "car", "pos": [x, z], "color": 0xe85d5d }` to place one.
 - `dur`: seconds, default 1.
 
 ## Building it in Roblox Studio with Claude

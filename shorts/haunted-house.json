@@ -1,0 +1,1041 @@
+{
+ "title": "IN THIS TOWN",
+ "rule": "In this town, there's a haunted house. If you go in, you never come out.",
+ "mood": "night",
+ "cast": {
+  "max": {
+   "skin": "tan",
+   "hair": "spiky",
+   "hairColor": 7028509,
+   "shirt": 3895256,
+   "scale": 0.8,
+   "mood": "smile"
+  },
+  "leo": {
+   "skin": "light",
+   "hair": "cap",
+   "hairColor": 13777723,
+   "shirt": 4831133,
+   "scale": 0.8,
+   "mood": "smile"
+  },
+  "bigmax": {
+   "skin": "tan",
+   "hair": "spiky",
+   "hairColor": 7028509,
+   "shirt": 2962768,
+   "pants": 1908004,
+   "scale": 1.15,
+   "beard": true,
+   "mood": "bored"
+  },
+  "mother": {
+   "demon": true,
+   "skin": "demon",
+   "hairColor": 723723,
+   "shirt": 5904454,
+   "pants": 5904454,
+   "scale": 1.9,
+   "mood": "demon",
+   "hair": "bald"
+  },
+  "lost": {
+   "skin": "pale",
+   "hair": "short",
+   "hairColor": 3816004,
+   "shirt": 10134453,
+   "scale": 0.8,
+   "mood": "blank"
+  },
+  "mom": {
+   "skin": "brown",
+   "hair": "long",
+   "hairColor": 2759184,
+   "shirt": 15765185,
+   "mood": "smile"
+  }
+ },
+ "shots": [
+  {
+   "caption": "In this *town*",
+   "scene": "haunted",
+   "cam": "push",
+   "chars": [
+    {
+     "who": "max",
+     "anim": "idle"
+    },
+    {
+     "who": "leo",
+     "anim": "idle"
+    }
+   ],
+   "mood": "night"
+  },
+  {
+   "caption": "there's a *haunted* house",
+   "scene": "haunted",
+   "cam": "low",
+   "chars": [],
+   "mood": "night",
+   "dist": 30
+  },
+  {
+   "caption": "if you go *in*",
+   "scene": "haunted",
+   "cam": "close",
+   "chars": [
+    {
+     "who": "leo",
+     "anim": "point",
+     "turn": 160
+    }
+   ],
+   "mood": "night"
+  },
+  {
+   "caption": "you *never* come out",
+   "scene": "haunted",
+   "cam": "low",
+   "chars": [],
+   "mood": "night",
+   "props": [
+    "gravestone"
+   ],
+   "flash": "red",
+   "dist": 30
+  },
+  {
+   "caption": "Max and Leo went *anyway*",
+   "scene": "haunted",
+   "cam": "pull",
+   "chars": [
+    {
+     "who": "max",
+     "anim": "walk",
+     "travel": [
+      0,
+      -6
+     ]
+    },
+    {
+     "who": "leo",
+     "anim": "walk",
+     "travel": [
+      0,
+      -6
+     ]
+    }
+   ],
+   "mood": "night"
+  },
+  {
+   "caption": "The door *slammed*",
+   "scene": "haunted",
+   "cam": "shake",
+   "chars": [
+    {
+     "who": "max",
+     "anim": "shock",
+     "mood": "shock",
+     "turn": 180
+    }
+   ],
+   "mood": "night",
+   "flash": "white"
+  },
+  {
+   "caption": "It was *pitch black*",
+   "scene": "inside",
+   "cam": "pan",
+   "chars": [
+    {
+     "who": "max",
+     "anim": "creep"
+    },
+    {
+     "who": "leo",
+     "anim": "creep"
+    }
+   ],
+   "mood": "inside"
+  },
+  {
+   "caption": "Something *breathed*",
+   "scene": "inside",
+   "cam": "close",
+   "chars": [
+    {
+     "who": "max",
+     "anim": "shock",
+     "mood": "shock"
+    }
+   ],
+   "mood": "inside"
+  },
+  {
+   "caption": "*RUN*",
+   "scene": "inside",
+   "cam": "shake",
+   "chars": [
+    {
+     "who": "max",
+     "anim": "run",
+     "travel": [
+      0,
+      7
+     ]
+    },
+    {
+     "who": "leo",
+     "anim": "run",
+     "travel": [
+      0,
+      3
+     ]
+    }
+   ],
+   "mood": "inside",
+   "flash": "red"
+  },
+  {
+   "caption": "Max *made it out*",
+   "scene": "haunted",
+   "cam": "low",
+   "chars": [
+    {
+     "who": "max",
+     "anim": "run",
+     "travel": [
+      0,
+      10
+     ]
+    }
+   ],
+   "mood": "night"
+  },
+  {
+   "caption": "Leo *didn't*",
+   "scene": "haunted",
+   "cam": "push",
+   "chars": [
+    {
+     "who": "max",
+     "anim": "idle",
+     "mood": "shock",
+     "turn": 180
+    }
+   ],
+   "mood": "night"
+  },
+  {
+   "caption": "Nobody *believed* him",
+   "scene": "street",
+   "cam": "orbit",
+   "chars": [
+    {
+     "who": "max",
+     "anim": "cry",
+     "mood": "sad"
+    },
+    {
+     "who": "mom",
+     "anim": "idle",
+     "mood": "bored"
+    }
+   ],
+   "mood": "night"
+  },
+  {
+   "caption": "Every night he *waited*",
+   "scene": "haunted",
+   "cam": "side",
+   "chars": [
+    {
+     "who": "max",
+     "anim": "idle",
+     "mood": "sad"
+    }
+   ],
+   "mood": "night"
+  },
+  {
+   "caption": "*10 YEARS LATER*",
+   "scene": "street",
+   "cam": "push",
+   "chars": [],
+   "mood": "night",
+   "black": true
+  },
+  {
+   "caption": "Max *grew up*",
+   "scene": "street",
+   "cam": "low",
+   "chars": [
+    {
+     "who": "bigmax",
+     "anim": "walk"
+    }
+   ],
+   "mood": "night"
+  },
+  {
+   "caption": "but he *never forgot*",
+   "scene": "street",
+   "cam": "close",
+   "chars": [
+    {
+     "who": "bigmax",
+     "anim": "idle",
+     "mood": "sad"
+    }
+   ],
+   "mood": "night"
+  },
+  {
+   "caption": "He went *back*",
+   "scene": "haunted",
+   "cam": "pull",
+   "chars": [
+    {
+     "who": "bigmax",
+     "anim": "walk",
+     "travel": [
+      0,
+      -7
+     ]
+    }
+   ],
+   "mood": "night"
+  },
+  {
+   "caption": "The door *opened itself*",
+   "scene": "haunted",
+   "cam": "push",
+   "chars": [
+    {
+     "who": "bigmax",
+     "anim": "shock",
+     "mood": "shock",
+     "turn": 180
+    }
+   ],
+   "mood": "night",
+   "flash": "white"
+  },
+  {
+   "caption": "Inside... a kid *laughing*",
+   "scene": "inside",
+   "cam": "pan",
+   "chars": [
+    {
+     "who": "bigmax",
+     "anim": "creep"
+    }
+   ],
+   "mood": "inside"
+  },
+  {
+   "caption": "It was *Leo*",
+   "scene": "inside",
+   "cam": "close",
+   "chars": [
+    {
+     "who": "leo",
+     "anim": "wave",
+     "mood": "smile"
+    }
+   ],
+   "mood": "inside"
+  },
+  {
+   "caption": "*Still* a kid",
+   "scene": "inside",
+   "cam": "orbit",
+   "chars": [
+    {
+     "who": "bigmax",
+     "anim": "shock",
+     "mood": "shock",
+     "pos": [
+      -2.2,
+      0
+     ]
+    },
+    {
+     "who": "leo",
+     "anim": "idle",
+     "pos": [
+      2.2,
+      0
+     ]
+    }
+   ],
+   "mood": "inside"
+  },
+  {
+   "caption": "Leo: *you got old*",
+   "scene": "inside",
+   "cam": "close",
+   "chars": [
+    {
+     "who": "leo",
+     "anim": "point",
+     "mood": "smug"
+    }
+   ],
+   "mood": "inside"
+  },
+  {
+   "caption": "*Not just Leo*",
+   "scene": "inside",
+   "cam": "top",
+   "chars": [
+    {
+     "who": "lost",
+     "anim": "idle",
+     "pos": [
+      -9,
+      -6
+     ],
+     "shirt": 10134453
+    },
+    {
+     "who": "lost",
+     "anim": "idle",
+     "pos": [
+      9,
+      -6
+     ],
+     "shirt": 11122848
+    },
+    {
+     "who": "lost",
+     "anim": "idle",
+     "pos": [
+      -5,
+      2
+     ],
+     "shirt": 11903152
+    },
+    {
+     "who": "lost",
+     "anim": "idle",
+     "pos": [
+      5,
+      2
+     ],
+     "shirt": 10529464
+    },
+    {
+     "who": "lost",
+     "anim": "idle",
+     "pos": [
+      0,
+      -4
+     ],
+     "shirt": 12103840
+    }
+   ],
+   "mood": "inside",
+   "props": [
+    {
+     "type": "cage",
+     "pos": [
+      -9,
+      -6
+     ],
+     "broken": false
+    },
+    {
+     "type": "cage",
+     "pos": [
+      9,
+      -6
+     ],
+     "broken": false
+    }
+   ]
+  },
+  {
+   "caption": "*Every* lost kid",
+   "scene": "inside",
+   "cam": "pan",
+   "chars": [
+    {
+     "who": "lost",
+     "anim": "idle",
+     "pos": [
+      -6,
+      0
+     ],
+     "shirt": 10134453
+    },
+    {
+     "who": "lost",
+     "anim": "idle",
+     "pos": [
+      -3,
+      1
+     ],
+     "shirt": 11122848
+    },
+    {
+     "who": "lost",
+     "anim": "idle",
+     "pos": [
+      0,
+      0
+     ],
+     "shirt": 11903152
+    },
+    {
+     "who": "lost",
+     "anim": "idle",
+     "pos": [
+      3,
+      1
+     ],
+     "shirt": 10529464
+    },
+    {
+     "who": "lost",
+     "anim": "idle",
+     "pos": [
+      6,
+      0
+     ],
+     "shirt": 12103840
+    }
+   ],
+   "mood": "inside"
+  },
+  {
+   "caption": "Then *Mother* came",
+   "scene": "inside",
+   "cam": "low",
+   "chars": [
+    {
+     "who": "mother",
+     "anim": "float",
+     "pos": [
+      0,
+      -6
+     ]
+    }
+   ],
+   "mood": "inside",
+   "flash": "red"
+  },
+  {
+   "caption": "She *takes* children",
+   "scene": "inside",
+   "cam": "close",
+   "chars": [
+    {
+     "who": "mother",
+     "anim": "reach"
+    }
+   ],
+   "mood": "inside"
+  },
+  {
+   "caption": "and keeps them *forever*",
+   "scene": "inside",
+   "cam": "orbit",
+   "chars": [
+    {
+     "who": "mother",
+     "anim": "float",
+     "pos": [
+      0,
+      -6
+     ]
+    },
+    {
+     "who": "lost",
+     "anim": "idle",
+     "pos": [
+      -5,
+      1
+     ],
+     "shirt": 10134453
+    },
+    {
+     "who": "lost",
+     "anim": "idle",
+     "pos": [
+      5,
+      1
+     ],
+     "shirt": 11122848
+    },
+    {
+     "who": "lost",
+     "anim": "idle",
+     "pos": [
+      -2,
+      3
+     ],
+     "shirt": 11903152
+    },
+    {
+     "who": "lost",
+     "anim": "idle",
+     "pos": [
+      2,
+      3
+     ],
+     "shirt": 10529464
+    }
+   ],
+   "mood": "inside"
+  },
+  {
+   "caption": "\u201c*MINE*\u201d",
+   "scene": "inside",
+   "cam": "shake",
+   "chars": [
+    {
+     "who": "mother",
+     "anim": "float",
+     "pos": [
+      0,
+      -3
+     ]
+    }
+   ],
+   "mood": "inside",
+   "flash": "red"
+  },
+  {
+   "caption": "Max said *no*",
+   "scene": "inside",
+   "cam": "close",
+   "chars": [
+    {
+     "who": "bigmax",
+     "anim": "idle",
+     "mood": "angry"
+    }
+   ],
+   "mood": "inside"
+  },
+  {
+   "caption": "*FIGHT*",
+   "scene": "inside",
+   "cam": "shake",
+   "chars": [
+    {
+     "who": "bigmax",
+     "anim": "punch",
+     "mood": "angry",
+     "pos": [
+      -3,
+      2
+     ],
+     "turn": 60
+    },
+    {
+     "who": "mother",
+     "anim": "punch",
+     "pos": [
+      3,
+      -2
+     ],
+     "turn": -60
+    }
+   ],
+   "mood": "inside",
+   "flash": "white"
+  },
+  {
+   "caption": "Max *punches*",
+   "scene": "inside",
+   "cam": "orbit",
+   "chars": [
+    {
+     "who": "bigmax",
+     "anim": "punch",
+     "mood": "angry",
+     "pos": [
+      0,
+      3
+     ]
+    },
+    {
+     "who": "mother",
+     "anim": "hit",
+     "pos": [
+      0,
+      -3
+     ],
+     "turn": 180
+    }
+   ],
+   "mood": "inside",
+   "flash": "white"
+  },
+  {
+   "caption": "She *throws* him",
+   "scene": "inside",
+   "cam": "pull",
+   "chars": [
+    {
+     "who": "mother",
+     "anim": "punch",
+     "pos": [
+      0,
+      -5
+     ]
+    },
+    {
+     "who": "bigmax",
+     "anim": "hit",
+     "travel": [
+      0,
+      7
+     ],
+     "mood": "shock"
+    }
+   ],
+   "mood": "inside",
+   "flash": "red"
+  },
+  {
+   "caption": "Leo *jumps in*",
+   "scene": "inside",
+   "cam": "low",
+   "chars": [
+    {
+     "who": "leo",
+     "anim": "punch",
+     "mood": "angry",
+     "pos": [
+      -2,
+      0
+     ]
+    },
+    {
+     "who": "bigmax",
+     "anim": "punch",
+     "mood": "angry",
+     "pos": [
+      2,
+      0
+     ]
+    }
+   ],
+   "mood": "inside"
+  },
+  {
+   "caption": "Every kid *joins*",
+   "scene": "inside",
+   "cam": "top",
+   "chars": [
+    {
+     "who": "mother",
+     "anim": "shock",
+     "pos": [
+      0,
+      -3
+     ]
+    },
+    {
+     "who": "lost",
+     "anim": "punch",
+     "pos": [
+      -6,
+      1
+     ],
+     "shirt": 10134453
+    },
+    {
+     "who": "lost",
+     "anim": "punch",
+     "pos": [
+      6,
+      1
+     ],
+     "shirt": 11122848
+    },
+    {
+     "who": "lost",
+     "anim": "punch",
+     "pos": [
+      -4,
+      4
+     ],
+     "shirt": 11903152
+    },
+    {
+     "who": "lost",
+     "anim": "punch",
+     "pos": [
+      4,
+      4
+     ],
+     "shirt": 10529464
+    },
+    {
+     "who": "lost",
+     "anim": "punch",
+     "pos": [
+      0,
+      5
+     ],
+     "shirt": 12103840
+    }
+   ],
+   "mood": "inside"
+  },
+  {
+   "caption": "Mother *falls*",
+   "scene": "inside",
+   "cam": "pan",
+   "chars": [
+    {
+     "who": "mother",
+     "anim": "fall",
+     "pos": [
+      0,
+      -4
+     ]
+    }
+   ],
+   "mood": "inside",
+   "flash": "red"
+  },
+  {
+   "caption": "The cages *break*",
+   "scene": "inside",
+   "cam": "orbit",
+   "chars": [
+    {
+     "who": "lost",
+     "anim": "cheer",
+     "pos": [
+      -9,
+      -6
+     ],
+     "shirt": 10134453
+    },
+    {
+     "who": "lost",
+     "anim": "cheer",
+     "pos": [
+      9,
+      -6
+     ],
+     "shirt": 11122848
+    },
+    {
+     "who": "lost",
+     "anim": "cheer",
+     "pos": [
+      0,
+      2
+     ],
+     "shirt": 11903152
+    }
+   ],
+   "mood": "inside",
+   "props": [
+    {
+     "type": "cage",
+     "pos": [
+      -9,
+      -6
+     ],
+     "broken": true
+    },
+    {
+     "type": "cage",
+     "pos": [
+      9,
+      -6
+     ],
+     "broken": true
+    }
+   ],
+   "flash": "white"
+  },
+  {
+   "caption": "Everyone is *free*",
+   "scene": "haunted",
+   "cam": "pull",
+   "chars": [
+    {
+     "who": "leo",
+     "anim": "run",
+     "travel": [
+      0,
+      5
+     ]
+    },
+    {
+     "who": "bigmax",
+     "anim": "run",
+     "travel": [
+      0,
+      5
+     ]
+    },
+    {
+     "who": "lost",
+     "anim": "run",
+     "pos": [
+      -5,
+      -2
+     ],
+     "shirt": 10134453,
+     "travel": [
+      0,
+      5
+     ]
+    },
+    {
+     "who": "lost",
+     "anim": "run",
+     "pos": [
+      5,
+      -2
+     ],
+     "shirt": 11122848,
+     "travel": [
+      0,
+      5
+     ]
+    },
+    {
+     "who": "lost",
+     "anim": "run",
+     "pos": [
+      -3,
+      -5
+     ],
+     "shirt": 11903152,
+     "travel": [
+      0,
+      5
+     ]
+    }
+   ],
+   "mood": "night"
+  },
+  {
+   "caption": "*Sunrise*",
+   "scene": "street",
+   "cam": "top",
+   "chars": [
+    {
+     "who": "leo",
+     "anim": "cheer"
+    },
+    {
+     "who": "bigmax",
+     "anim": "cheer"
+    },
+    {
+     "who": "lost",
+     "anim": "cheer",
+     "pos": [
+      -5,
+      3
+     ],
+     "shirt": 10134453
+    },
+    {
+     "who": "lost",
+     "anim": "cheer",
+     "pos": [
+      5,
+      3
+     ],
+     "shirt": 11122848
+    }
+   ],
+   "mood": "sunset",
+   "props": [
+    "balloon"
+   ]
+  },
+  {
+   "caption": "Leo is *home*",
+   "scene": "house",
+   "cam": "orbit",
+   "chars": [
+    {
+     "who": "leo",
+     "anim": "cheer"
+    },
+    {
+     "who": "mom",
+     "anim": "cheer",
+     "mood": "smile"
+    }
+   ],
+   "mood": "sunset"
+  },
+  {
+   "caption": "Still *10* years old",
+   "scene": "house",
+   "cam": "close",
+   "chars": [
+    {
+     "who": "leo",
+     "anim": "idle",
+     "mood": "smug"
+    }
+   ],
+   "mood": "sunset"
+  },
+  {
+   "caption": "Max is *26*",
+   "scene": "house",
+   "cam": "push",
+   "chars": [
+    {
+     "who": "bigmax",
+     "anim": "idle",
+     "mood": "bored"
+    }
+   ],
+   "mood": "sunset"
+  },
+  {
+   "caption": "The house is *empty* now",
+   "scene": "haunted",
+   "cam": "push",
+   "chars": [],
+   "mood": "night",
+   "dist": 30
+  },
+  {
+   "caption": "...or *is it?*",
+   "scene": "haunted",
+   "cam": "close",
+   "chars": [
+    {
+     "who": "mother",
+     "anim": "float",
+     "pos": [
+      0,
+      -6
+     ],
+     "mood": "demon"
+    }
+   ],
+   "mood": "night",
+   "flash": "red"
+  },
+  {
+   "caption": "Follow for *part 2*",
+   "scene": "street",
+   "cam": "push",
+   "chars": [],
+   "mood": "night",
+   "black": true
+  }
+ ]
+}

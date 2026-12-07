@@ -1,12 +1,13 @@
 #!/usr/bin/env node
 // Usage: node renderer/render.cjs <shots.json> <out.mp4> [fps=24]
+//        node renderer/render.cjs <shots.json> --stills <dir>   (one PNG per shot, for checking)
 // Renders a 1080x1920 (9:16) short from a shot list, deterministically, frame by frame.
 const http = require('http'), fs = require('fs'), path = require('path'), { spawn } = require('child_process');
 const { chromium } = require('playwright');
 
 const [planFile, out, fpsArg] = process.argv.slice(2);
 if (!planFile || !out) { console.error('usage: node renderer/render.cjs <shots.json> <out.mp4> [fps]'); process.exit(1); }
-const fps = Number(fpsArg || 24);
+const fps = out === '--stills' ? 1 : Number(fpsArg || 24);
 const root = __dirname;
 const plan = JSON.parse(fs.readFileSync(planFile, 'utf8'));
 
@@ -27,6 +28,14 @@ const server = http.createServer((req, res) => {
   await page.goto(`http://127.0.0.1:${port}/index.html`);
   await page.waitForFunction('window.__ready === true');
   const total = await page.evaluate(p => window.loadPlan(p), plan);
+  if (out === '--stills') {
+    const dir = fpsArg || 'stills'; fs.mkdirSync(dir, { recursive: true }); let t = 0;
+    for (let i = 0; i < plan.shots.length; i++) {
+      const d = plan.shots[i].dur ?? 1; await page.evaluate(x => window.renderAt(x), t + d * .7); t += d;
+      await page.locator('#stage').screenshot({ path: path.join(dir, `shot${String(i + 1).padStart(2, '0')}.png`) });
+    }
+    await browser.close(); server.close(); return console.log(`wrote ${plan.shots.length} stills to ${dir}`);
+  }
   const frames = Math.round(total * fps);
   console.log(`${plan.shots.length} shots, ${total.toFixed(1)}s, ${frames} frames @ ${fps}fps`);
 

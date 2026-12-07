@@ -196,7 +196,8 @@
     }
    ],
    "mood": "inside",
-   "flash": "red"
+   "flash": "red",
+   "say": "Run!"
   },
   {
    "caption": "Max *made it out*",
@@ -265,7 +266,8 @@
    "cam": "push",
    "chars": [],
    "mood": "night",
-   "black": true
+   "black": true,
+   "say": "Ten years later."
   },
   {
    "caption": "Max *grew up*",
@@ -333,7 +335,8 @@
      "anim": "creep"
     }
    ],
-   "mood": "inside"
+   "mood": "inside",
+   "say": "Inside... a kid laughing."
   },
   {
    "caption": "It was *Leo*",
@@ -384,7 +387,8 @@
      "mood": "smug"
     }
    ],
-   "mood": "inside"
+   "mood": "inside",
+   "say": "Leo said: you got old!"
   },
   {
    "caption": "*Not just Leo*",
@@ -606,7 +610,9 @@
     }
    ],
    "mood": "inside",
-   "flash": "red"
+   "flash": "red",
+   "say": "Mine!",
+   "voice": "demon"
   },
   {
    "caption": "Max said *no*",
@@ -647,7 +653,8 @@
     }
    ],
    "mood": "inside",
-   "flash": "white"
+   "flash": "white",
+   "say": "Fight!"
   },
   {
    "caption": "Max *punches*",
@@ -958,7 +965,8 @@
    "mood": "sunset",
    "props": [
     "balloon"
-   ]
+   ],
+   "say": "Sunrise."
   },
   {
    "caption": "Leo is *home*",
@@ -988,7 +996,8 @@
      "mood": "smug"
     }
    ],
-   "mood": "sunset"
+   "mood": "sunset",
+   "say": "Still ten years old."
   },
   {
    "caption": "Max is *26*",
@@ -1001,7 +1010,8 @@
      "mood": "bored"
     }
    ],
-   "mood": "sunset"
+   "mood": "sunset",
+   "say": "Max is twenty six."
   },
   {
    "caption": "The house is *empty* now",
@@ -1027,7 +1037,8 @@
     }
    ],
    "mood": "night",
-   "flash": "red"
+   "flash": "red",
+   "say": "...or is it?"
   },
   {
    "caption": "Follow for *part 2*",
@@ -1035,7 +1046,9 @@
    "cam": "push",
    "chars": [],
    "mood": "night",
-   "black": true
+   "black": true,
+   "say": "Follow for part two!"
   }
- ]
+ ],
+ "voice": "kid"
 }

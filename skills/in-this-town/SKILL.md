@@ -20,8 +20,9 @@ A short-video formula: a ridiculous rule is treated as normal, a fast kid narrat
 1. Get the rule from the user. If they give a topic instead, propose 3 rules and pick the funniest.
 2. Write the shot list as JSON in the format below. Aim for 40+ shots.
 3. Lint it: `node skills/in-this-town/check-shots.cjs shots.json`. Fix everything it reports.
-4. Render a preview: `node renderer/render.cjs shots.json out.mp4 24` (see README). This is a stand-in made with simple blocks, good for checking pacing and captions.
-5. For the real thing, build and film it in Roblox Studio (next section).
+4. Add voice: `narrate.py` then `soundtrack.py` (README), and render the `.timed.json` it writes.
+5. Render a preview: `node renderer/render.cjs shots.json out.mp4 24` (see README). This is a stand-in made with simple blocks, good for checking pacing and captions.
+6. For the real thing, build and film it in Roblox Studio (next section).
 
 ## Shot list format
 
@@ -46,6 +47,7 @@ A short-video formula: a ridiculous rule is treated as normal, a fast kid narrat
 - Character `mood` (face): smile, smug, bored, angry, shock, sad, blank, demon. `hair`: spiky, cap, long, short, bald. `scale` (kids ~0.8, adults ~1.15), `beard: true`, `demon: true` (horns and dress), skin `pale` or `demon`.
 - `props`: cake, car, balloon, sign (with `text`), tree, crate, coin, cage (`broken: true`), candle, gravestone. Use `{ "type": "car", "pos": [x, z], "color": 0xe85d5d }` to place one.
 - `dur`: seconds, default 1.
+- `say`: what the narrator speaks, if different from the caption (`""` for silence). `voice`: kid (default), demon, adult, or a Kokoro voice id.
 
 ## Building it in Roblox Studio with Claude
 
@@ -55,7 +57,7 @@ This needs Roblox Studio on the user's own computer, so it can't run in a cloud 
 2. Add that MCP server to Claude (for Claude Code: `claude mcp add`, using the command or URL Studio shows).
 3. Give Claude the shot list. For each shot, have it: place the characters and props for the `scene`, apply the `anim`, set the camera path for `cam`, and record about one second.
 4. Render the clips, join them in order, and add the captions and narration.
-5. The spoken narration is not produced by this repo. Read each caption line aloud (a text-to-speech voice or a person), fast and upbeat.
+5. Narration: `renderer/narrate.py` voices every caption offline with Kokoro (pitched-up kid narrator, deep demon voice) and `renderer/soundtrack.py` adds a drone/pad and hit booms. See the README for the commands.
 
 ## Rule ideas that work
 

@@ -1,0 +1,381 @@
+{
+ "title": "IN THIS TOWN",
+ "rule": "In this town, you must dance every time a car honks.",
+ "cast": {
+  "kid": {
+   "skin": "tan",
+   "hair": "spiky",
+   "hairColor": 6830877,
+   "shirt": 3894232,
+   "mood": "smug"
+  },
+  "mayor": {
+   "skin": "light",
+   "hair": "cap",
+   "hairColor": 2829099,
+   "shirt": 15227211,
+   "mood": "bored"
+  },
+  "baker": {
+   "skin": "brown",
+   "hair": "short",
+   "hairColor": 1710618,
+   "shirt": 16777215,
+   "mood": "smile"
+  },
+  "karen": {
+   "skin": "yellow",
+   "hair": "long",
+   "hairColor": 10509341,
+   "shirt": 15227345,
+   "mood": "angry"
+  }
+ },
+ "shots": [
+  {
+   "caption": "In this *town*",
+   "scene": "street",
+   "cam": "push",
+   "chars": [
+    {
+     "who": "kid",
+     "anim": "wave"
+    }
+   ]
+  },
+  {
+   "caption": "you must dance when a car honks",
+   "scene": "street",
+   "cam": "pull",
+   "chars": [
+    {
+     "who": "kid",
+     "anim": "point"
+    }
+   ],
+   "props": [
+    "car"
+   ]
+  },
+  {
+   "caption": "*every* time",
+   "scene": "street",
+   "cam": "close",
+   "chars": [
+    {
+     "who": "kid",
+     "anim": "idle"
+    }
+   ]
+  },
+  {
+   "caption": "Beep.",
+   "scene": "street",
+   "cam": "low",
+   "chars": [
+    {
+     "who": "mayor",
+     "anim": "idle"
+    }
+   ],
+   "props": [
+    {
+     "type": "car",
+     "pos": [
+      -6,
+      6
+     ],
+     "color": 15227211
+    }
+   ]
+  },
+  {
+   "caption": "Mayor Dave starts *vibing*",
+   "scene": "street",
+   "cam": "orbit",
+   "chars": [
+    {
+     "who": "mayor",
+     "anim": "dance"
+    }
+   ]
+  },
+  {
+   "caption": "Nobody blinks",
+   "scene": "plaza",
+   "cam": "pan",
+   "chars": [
+    {
+     "who": "baker",
+     "anim": "idle"
+    },
+    {
+     "who": "karen",
+     "anim": "idle"
+    }
+   ]
+  },
+  {
+   "caption": "it's just *Tuesday*",
+   "scene": "plaza",
+   "cam": "push",
+   "chars": [
+    {
+     "who": "karen",
+     "anim": "idle",
+     "mood": "bored"
+    }
+   ]
+  },
+  {
+   "caption": "Beep beep",
+   "scene": "street",
+   "cam": "shake",
+   "chars": [
+    {
+     "who": "kid",
+     "anim": "shock"
+    }
+   ],
+   "props": [
+    "car"
+   ]
+  },
+  {
+   "caption": "Everyone *dances*",
+   "scene": "plaza",
+   "cam": "top",
+   "chars": [
+    {
+     "who": "baker",
+     "anim": "dance"
+    },
+    {
+     "who": "karen",
+     "anim": "dance"
+    },
+    {
+     "who": "mayor",
+     "anim": "dance"
+    }
+   ]
+  },
+  {
+   "caption": "Even the *baker*",
+   "scene": "shop",
+   "cam": "push",
+   "chars": [
+    {
+     "who": "baker",
+     "anim": "dance"
+    }
+   ],
+   "props": [
+    "cake"
+   ]
+  },
+  {
+   "caption": "Cake hits the *floor*",
+   "scene": "shop",
+   "cam": "low",
+   "chars": [
+    {
+     "who": "baker",
+     "anim": "shock"
+    }
+   ],
+   "props": [
+    "cake"
+   ]
+  },
+  {
+   "caption": "Karen is *furious*",
+   "scene": "plaza",
+   "cam": "close",
+   "chars": [
+    {
+     "who": "karen",
+     "anim": "idle",
+     "mood": "angry"
+    }
+   ]
+  },
+  {
+   "caption": "Karen honks *back*",
+   "scene": "plaza",
+   "cam": "side",
+   "chars": [
+    {
+     "who": "karen",
+     "anim": "point"
+    }
+   ],
+   "props": [
+    "car"
+   ]
+  },
+  {
+   "caption": "Big mistake",
+   "scene": "plaza",
+   "cam": "pull",
+   "chars": [
+    {
+     "who": "karen",
+     "anim": "shock",
+     "mood": "shock"
+    }
+   ]
+  },
+  {
+   "caption": "Whole town *joins*",
+   "scene": "plaza",
+   "cam": "orbit",
+   "chars": [
+    {
+     "who": "karen",
+     "anim": "dance"
+    },
+    {
+     "who": "mayor",
+     "anim": "dance"
+    },
+    {
+     "who": "baker",
+     "anim": "dance"
+    },
+    {
+     "who": "kid",
+     "anim": "dance"
+    }
+   ],
+   "props": [
+    "balloon"
+   ]
+  },
+  {
+   "caption": "Balloons *everywhere*",
+   "scene": "park",
+   "cam": "push",
+   "chars": [
+    {
+     "who": "kid",
+     "anim": "cheer"
+    }
+   ],
+   "props": [
+    "balloon",
+    "tree"
+   ]
+  },
+  {
+   "caption": "A car *drives by*",
+   "scene": "street",
+   "cam": "pan",
+   "chars": [
+    {
+     "who": "mayor",
+     "anim": "run",
+     "travel": [
+      0,
+      -9
+     ]
+    }
+   ],
+   "props": [
+    {
+     "type": "car",
+     "pos": [
+      4,
+      8
+     ],
+     "color": 4837863
+    }
+   ]
+  },
+  {
+   "caption": "Honks *twice*",
+   "scene": "street",
+   "cam": "low",
+   "chars": [
+    {
+     "who": "kid",
+     "anim": "idle",
+     "mood": "shock"
+    }
+   ]
+  },
+  {
+   "caption": "Mayor *faints*",
+   "scene": "street",
+   "cam": "top",
+   "chars": [
+    {
+     "who": "mayor",
+     "anim": "fall"
+    }
+   ]
+  },
+  {
+   "caption": "Kid: *worth it*",
+   "scene": "park",
+   "cam": "close",
+   "chars": [
+    {
+     "who": "kid",
+     "anim": "wave",
+     "mood": "smug"
+    }
+   ]
+  },
+  {
+   "caption": "Rule: *always dance*",
+   "scene": "school",
+   "cam": "push",
+   "chars": [
+    {
+     "who": "kid",
+     "anim": "point"
+    }
+   ],
+   "props": [
+    {
+     "type": "sign",
+     "text": "MUST DANCE",
+     "pos": [
+      4,
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "caption": "Welcome to the *town*",
+   "scene": "house",
+   "cam": "orbit",
+   "chars": [
+    {
+     "who": "kid",
+     "anim": "spin"
+    },
+    {
+     "who": "baker",
+     "anim": "cheer"
+    }
+   ],
+   "props": [
+    "balloon"
+   ]
+  },
+  {
+   "caption": "Follow for *more rules*",
+   "scene": "plaza",
+   "cam": "pull",
+   "chars": [
+    {
+     "who": "kid",
+     "anim": "wave"
+    }
+   ]
+  }
+ ]
+}
